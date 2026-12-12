@@ -1,0 +1,5 @@
+# Downloads: every source is public and README.md says how to fetch it again.
+raw/
+__pycache__/
+.claude/
+.DS_Store

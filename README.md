@@ -1,2 +1,119 @@
-# breach-coordination
-Public breach sources for October to December 2026, the scripts that fetch them, and the tables built from them
+# Cyber incident dataset, 1 October to 10 December 2026
+
+One row per incident, built to test whether the December activity looks coordinated and to compare months. `incidents.csv` holds 1 October to 10 December 2026: each month merges Hackmageddon's sheet for that month with the ransomware.live claims Hackmageddon lacks. `month` is the first column, and `analyse.py` runs its tests on December alone.
+
+Every month is scored the same way: `claim_only` and `entry_vector` come from a text rule, never from a hand tag. Hackmageddon's coverage of leak-site claims changed between months (43 in October, 744 in November), so Hackmageddon's own row counts don't compare across months; ransomware.live's do.
+
+## Getting the data again
+
+The tables in this repo were built from downloads made on 11 December 2026. The downloads themselves are not in the repo: every source is public, and the steps below fetch it again into `raw/`, which git ignores. The sources keep changing, so a fresh download gives slightly different numbers from the committed tables.
+
+To have an agent do it, open this folder in Claude Code and say:
+
+> Read README.md and follow "Getting the data again": download every source into raw/ in the order given, then run the build steps. Ask me before you open a browser for the Hackmageddon sheets.
+
+It needs Python 3 (standard library only), curl, and about 300 MB of disk. The scripts wait between requests where a source limits them, so the whole download takes about two hours.
+
+### 1. Download with the scripts
+
+```sh
+mkdir -p raw/backfill raw/kev
+# ransomware.live victims by month (one call a minute)
+for m in 08 09 10 11; do curl -sf -o raw/backfill/rl-2026-$m.json https://api.ransomware.live/v2/victims/2026/$m; sleep 61; done
+curl -sf -o raw/rl-2026-12.json https://api.ransomware.live/v2/victims/2026/12
+curl -sf -o raw/kev/kev.json https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json
+python3 -I fetch/sec.py 2026-10-01 2026-12-11  # EDGAR 8-K search and filing texts -> raw/sec/
+python3 -I fetch/ag.py                  # California and Washington AG notice lists -> raw/ag/
+python3 -I fetch/hhs.py                 # HHS breach portal open cases -> raw/hhs/
+python3 -I fetch/ca_letters.py 2026-10-01 2026-12-10  # California's sample notice letters -> raw/ca-letters/ (about 25 minutes)
+python3 -I fetch/doj.py 2025-01-01      # Justice Department press releases on ransomware or extortion -> raw/doj/ (about 35 minutes)
+python3 -I fetch/rl_groups.py 30        # ransomware.live group list and the 30 busiest groups' posting histories -> raw/rl-groups/ (about 30 minutes)
+```
+
+The SEC asks every client to name a contact in its requests. Before running `fetch/sec.py`, replace the placeholder address in its `UA` line with your own.
+
+### 2. Save Hackmageddon's sheets from a browser
+
+Hackmageddon refuses scripted requests for its sheets (HTTP 403), so these three files come from a real browser. Open each month's timeline post, press its "CSV export" button, and save the file under the name shown. An agent can do this with Playwright.
+
+| Month | Timeline post | Save as |
+| --- | --- | --- |
+| October | https://www.hackmageddon.com/2026/10/05/october-2026-cyber-attacks-timeline/ | `raw/hackmageddon-oct.csv` |
+| November | https://www.hackmageddon.com/2026/11/03/november-2026-cyber-attacks-timeline/ | `raw/hackmageddon-nov.csv` |
+| December | https://www.hackmageddon.com/2026/12/02/december-2026-cyber-attacks-timeline/ | `raw/hackmageddon-sheet.csv` |
+
+On 11 December the sheets had 454, 1,372 and 628 rows. Hackmageddon keeps adding rows to the current month, so a later December sheet will be longer.
+
+### 3. Build the tables
+
+```sh
+python3 -I build_confirmations.py       # raw/sec/ + raw/ag/ + raw/hhs/ + raw/ca-letters/ -> confirmations.csv
+python3 -I build.py                     # raw/ + confirmations.csv -> incidents.csv
+python3 -I analyse.py > report-data.md  # the five tests
+python3 -I build_months.py              # raw/backfill/ + raw/rl-2026-12.json -> postings-by-month.csv, monthly-claims.csv
+python3 -I build_actions.py             # raw/doj/ + postings-by-month.csv -> law-enforcement-actions.csv, law-enforcement-by-group.csv
+python3 -I build_profiles.py            # raw/rl-groups/ + postings-by-month.csv -> group-profiles.csv
+```
+
+### What the 11 December downloads held
+
+ransomware.live's December file (`rl-2026-12.json`) had 590 rows. IronSights refused with HTTP 429 and is not included. The October and November Hackmageddon sheets have the same columns as December and are merged into `incidents.csv`; their rows carry `hackmageddon-2026-10#ID` or `hackmageddon-2026-11#ID` in `source`, because each sheet numbers its rows from 1. December rows keep `hackmageddon#ID`.
+
+The mission that planned and tracked this work, with every decision and a timestamped log, is in `mission/`.
+
+## Columns that differ from the plan
+
+- `claim_only`: `yes` when the only evidence is a leak-site or forum listing and the victim has not confirmed anything. On Hackmageddon rows it comes from a text rule: the summary says the group lists the victim on its leak site, or the actor is marked claimed and the victim has not commented. Filter on `no` for test 5.
+- `claim_only_hand`: December's hand correction (`CLAIM_OVERRIDE` in `build.py`), filled only where it differs from the rule: 3 rows, the Alduin leak-site batch and the two Nestle claims, which a person reading them called claims. Not used in any score.
+- `entry_vector`: taken only from Hackmageddon's technique field and the summary text. Claim-only rows are always `unknown`.
+- `entry_vector_hand`: December's hand-corrected entry vector (from `CLAIM_OVERRIDE` and `SUPPLIER`), filled only where it differs from `entry_vector`. Empty on 11 December 2026: the hand tags agree with the rule.
+- `hm_initial_access`: Hackmageddon's MITRE code, kept for reference only. In 87 of 91 groups every row carries the same code, so it records the group's usual method, not evidence about the victim.
+- `cves`: CVE ids named in the summary. `kev_added` is the earliest date CISA added one of them to its Known Exploited Vulnerabilities list (`raw/kev/kev.json`, catalogue of 10 December 2026), and `kev_ransomware` is `Known` when CISA marks any as used in ransomware campaigns. Only advisory rows name CVEs, so these columns describe flaws, not victims.
+- `supplier_name`: tagged by hand in `build.py` (`SUPPLIER`), December only; October and November rows were not read by hand. "victim is the vendor" means the breached company is itself the supplier.
+- `group_status`: `claimed` (the group's own claim), `attributed` (a vendor or press attribution) or `n/a`.
+- `second_source`: empty, ready for vendor reports and ASD or CISA advisories.
+- `notice_sources`, `notice_date`, `notice_gap_days`, `notice_url`: the official notices or filings in `confirmations.csv` that name the victim within 90 days of the row's date, either way. Names match when they are the same after cleaning (lower case, no brackets, domain ending or legal suffix, at least 5 characters) or when every word of one is in the other, with two or more shared. `notice_sources` lists every matching source; the other three describe the nearest notice, and the gap is notice date minus row date. A leak-site claim with a match is no longer `claim_only`, and `confirmed_by_notice` is `yes` on it. `build.py` re-matches on every run, so late notices confirm older claims. On 11 December 2026, 21 rows matched: 17 claims (5 in December) and 4 rows already confirmed.
+- `notice_attack`, `notice_data_types`: the `attack` and `data_types` tags of every matching notice (see `confirmations.csv` below). They describe what the notices say, and sit beside `attack_type`, which is Hackmageddon's technique for its rows and `ransomware` for every ransomware.live row, because the group runs a ransomware leak site, not because the victim says files were encrypted.
+- `data_size`, `data_size_gb`: the size of stolen data the group states on its ransomware.live post, as written and in GB when it gives a number and unit. Hackmageddon rows take it from a ransomware.live post with the same victim name. 402 rows give a size; "Encrypted Only" (8 rows) means the group claims no theft.
+
+## confirmations.csv
+
+One row per official notice or filing that names a breached organisation, kept apart from `incidents.csv` so a claim is never counted as confirmed by accident; `build.py` ties a claim to a notice only by the rule under `notice_sources` above. Columns: `source`, `notice_date`, `organisation`, `ticker`, `detail` (the sentence that says what happened), `people_affected`, `url`, `attack`, `data_types`, `tagged_from`.
+
+`attack` and `data_types` hold semicolon-separated tags from a fixed list (in `notice_text.py`); a blank means the notice does not say. `tagged_from` says where they came from:
+
+- California: the sample letter the attorney general publishes for each report, read by `pdftext.py` (standard library only). Attacks come from the "What Happened?" section and data types from "What Information Was Involved?"; without those headings, only sentences saying information was involved or accessed are read. Clauses that deny ("did not include your Social Security number") are dropped first. `tagged_from` flags the letters whose data list cannot be used: 47 samples leave it as a mail-merge field or blank, 7 are scanned images, 10 more have an image page where the list should be and 4 use fonts that cannot be decoded. That leaves 86 of 154 with a readable list.
+- Washington: the `cyberattacktype` field (Ransomware, Phishing, Malware). "Other" or blank on a cyberattack or unauthorised access becomes `unauthorised access`. Washington gives no data types.
+- HHS: every report is about protected health information, so `data_types` is `medical information`; `attack` is `phishing or email account` when the breached information was in email, otherwise `unauthorised access`.
+- SEC: the 2,500 characters after the item heading.
+
+The tags are found by keyword, not read by a person: a letter's wording can still slip past them, so check the letter (`url`) before quoting one.
+
+- `sec-8k-item-1.05` and `sec-8k-item-8.01`: 8-K filings where the text under that item says the company found an incident. EDGAR full-text search finds candidates with four phrases; merger agreements and risk text that deny an incident are dropped. 1 October to 11 December 2026 gave 9 filings.
+- `ca-ag`: California attorney-general notices by reported date (154 from 1 October to 10 December). The export gives breach dates but no counts.
+- `wa-ag`: Washington attorney-general notices by date submitted, with cause, industry and Washington residents affected (38). Washington publishes weeks late: December has 1 so far.
+- `hhs-ocr`: HHS breach portal reports (US healthcare, 500 or more people), hacking and unauthorised access only, by submission date, with people affected (51). The portal has no API: `fetch/hhs.py` presses its "Export as CSV" button. Its newest report is from 30 October 2026, so November and December are empty for now.
+- Maine's public breach database has been offline since late 2026 (the attorney general cites abuse of the reporting system), so Maine is not included.
+
+## Claims by month
+
+`postings-by-month.csv` holds every ransomware.live listing posted from 1 October to 10 December 2026, one row each, with `month` taken from the posting time (`discovered`). `monthly-claims.csv` sums it per month. ransomware.live's monthly files go by the attack date the group gives, and about one listing in twelve is posted the next month, so `build_months.py` reads the August to December files and drops duplicates. The December-only file (`raw/rl-2026-12.json`, 590 rows) misses 105 December posts filed under earlier attack dates, so `build.py` reads every monthly file the same way for `incidents.csv` and `ransomware-live-postings.csv` (695 December posts).
+
+## Law-enforcement actions
+
+`law-enforcement-actions.csv` lists every US Justice Department press release from 1 January 2025 to 10 December 2026 that mentions ransomware, cyber extortion, data extortion or a leak site: 74 releases, read from the department's press release feed (38,948 releases in all; two with no date were skipped). `primary` marks the 37 whose title is about ransomware or extortion; the rest are resignations, annual round-ups and money-laundering cases that mention it in passing. `case` joins releases that announce the same step, because two offices often publish the same news: the 37 come to 23 steps. A step is one announcement (charged, extradited, pleaded guilty, sentenced, seized), so one defendant moving from extradition to sentence counts three times.
+
+`groups` is the group a step is about: named in the title, or, when the title names none, the group the body names most. `mentioned` holds groups named in passing, such as the other brands a defendant's organisation used. `nationalities` are the words written before "national" or "citizen"; they are usually the defendant's, but nine of the 23 steps name none (the BlackCat negotiators, for example, are called "Americans"), and "American" can be a co-defendant's.
+
+`law-enforcement-by-group.csv` sets each group's steps beside its ransomware.live claims from 1 October to 10 December 2026, matching names as ransomware.live writes them (`INC Ransom` and `incransom` are one group, and so are ALPHV and BlackCat). It covers US federal actions only: arrests or charges by other countries, and sealed cases, are not in it.
+
+## Group profiles
+
+`group-profiles.csv` describes the 30 groups with the most ransomware.live posts from 1 October to 10 December 2026, from ransomware.live's group list and each group's full posting history (read 11 December 2026). The columns are explained at the top of `build_profiles.py`. `first_post` and `months_posting` measure the life of a leak site, not of the people behind it: a group that renames starts again from zero (`lockbit5` is a new LockBit leak site, for example). `initial_access`, `data_theft` and `tools` are the MITRE techniques and tools ransomware.live gathers from published reports, in plain words; they describe the group in general, not any one attack, and are listed for 14 of the 30 groups. A blank means unknown, not none.
+
+## Known gaps
+
+- Dates are reporting or leak-site posting dates, not attack dates.
+- A ransomware.live claim is dropped as already in Hackmageddon when a Hackmageddon row has the same victim name, posted within 31 days. Names are compared in lower case with only letters and digits, a web address cut to its name (`homeinstead.co.uk` is `homeinstead`) and text after " (" or " - " dropped; masked names such as `A... F...` never match. So a few duplicates under different spellings may remain, and a victim two groups claimed within a month (Home Instead: Anubis on 14 November, lockbit5 on 7 December) becomes one row. N0n's anonymised "Company #N" rows may later reappear under a real name.
+- `records_exposed` is parsed from summary text and takes the largest number it finds. Woolworths' 10,000,000 on 8 December is the seller KrimCo's claim, not a confirmed count.
+- Sectors from ransomware.live are mapped onto ISIC letters in `RL_SECTOR`.
