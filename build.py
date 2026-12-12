@@ -1,0 +1,450 @@
+"""Build incidents.csv (one row per incident) from Hackmageddon's October, November and
+December 2026 sheets and the ransomware.live listings posted from 1 October to 10 December 2026.
+
+Claim status and entry vector come from the text rule alone, the same way for every month
+(settled in the mission's "Decide how to treat months without hand tags"). December's hand
+corrections are kept beside them in claim_only_hand and entry_vector_hand, filled only where
+they differ from the rule.
+
+Run from tmp/breach-dataset:  python3 -I build.py
+"""
+import csv
+import json
+import re
+from datetime import date
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+RAW = HERE / "raw"
+
+COLUMNS = [
+    "month", "date", "victim", "country", "sector", "group", "group_status",
+    "claim_only", "claim_only_hand", "advisory", "entry_vector", "entry_vector_hand", "hm_initial_access", "cves", "kev_added", "kev_ransomware", "supplier_name",
+    "attack_type", "records_exposed", "source", "source_url",
+    "second_source", "notice_sources", "notice_date", "notice_gap_days", "notice_url", "confirmed_by_notice",
+    "notice_attack", "notice_data_types", "data_size", "data_size_gb", "summary",
+]
+
+# Hackmageddon's monthly sheets, saved from the "CSV export" button on each timeline post.
+# The December sheet's IDs are written plain in `source`; other months carry their month,
+# because each sheet numbers its rows from 1.
+SHEETS = [("hackmageddon-oct.csv", "2026-10"), ("hackmageddon-nov.csv", "2026-11"), ("hackmageddon-sheet.csv", "2026-12")]
+HAND_MONTH = "2026-12"
+
+# Hand tags from reading the 137 December Hackmageddon rows that are not plain
+# leak-site listings. Key is the Hackmageddon ID. They fill the *_hand columns only.
+SUPPLIER = {
+    "40": "Shivam Medisoft (victim is the vendor; 264 hospitals)",
+    "64": "INIT Cloud Solutions (victim is the vendor; transit ticketing apps)",
+    "154": "unnamed marketing vendor",
+    "171": "unnamed partner-management system operator",
+    "209": "unnamed claim-photo upload vendor",
+    "237": "unnamed third-party service provider",
+    "239": "Acquia (victim is the vendor; customer environments)",
+    "313": "Prodigy Solutions (victim is the vendor; county jails)",
+    "340": "Mixpanel (victim is the vendor) via unnamed open-source component",
+    "362": "unnamed website contractor",
+    "395": "NHN Cloud (victim is the vendor)",
+    "346": "NHN Cloud (victim is the vendor)",
+    "496": "NHN Cloud",
+    "456": "NHN Techorus (victim is the vendor; Cygames)",
+    "449": "HashiCorp (victim is the vendor; release pipeline)",
+    "465": "Fortra (victim is the vendor; Cobalt Strike licences)",
+    "466": "Latitude.sh (victim is the vendor; hosting customers)",
+    "402": "ExtendThemes (WordPress plugin vendor)",
+    "308": "G.SKILL (software download site)",
+    "608": "unnamed loyalty program provider",
+    "611": "unnamed booking platform",
+}
+
+# Rows the regex would misclassify. True = only a leak-site or forum claim,
+# the victim has not confirmed an incident.
+CLAIM_OVERRIDE = {
+    "443": True, "445": True, "446": True, "447": True,  # 2027 Dataleaks, "has not commented"
+    "246": True,   # Alduin leak-site batch
+    "313": True,   # Handala via Reuters, vendor has not confirmed
+    "378": True, "459": True,  # Nestle: two groups claim, Nestle investigating
+    "209": False,  # Liberty Mutual suspended the vendor's access
+    "469": False,  # Woolworths took services offline
+    "109": False, "336": False, "105": False, "154": False, "577": False,
+}
+
+LEAK_PHRASE = re.compile(r"on (its|their) (leak|data leak|dark web|extortion)", re.I)
+
+
+def entry_vector(technique, summary):
+    """Evidence only: the technique Hackmageddon recorded and what the summary says.
+    Hackmageddon's MITRE column is a per-group or default guess, so it is not used."""
+    s = summary
+    if technique in ("Third-Party Breach", "Supply Chain Attack") or re.search(
+        r"third-party (service|platform|vendor|provider)|external contractor|vendor that|loyalty program provider", s, re.I
+    ):
+        return "supplier"
+    if technique == "Vulnerability Exploitation" or re.search(
+        r"vulnerab|flaw|CVE-|SQL injection|SSRF|exploit|webshell|web shell|scraping", s, re.I
+    ):
+        return "vulnerability"
+    if technique in ("Phishing", "Impersonation") or re.search(r"phish|social engineering|ClickFix|lure", s, re.I):
+        return "phishing"
+    if technique in ("Account Takeover", "Credential Theft") or re.search(
+        r"credential|password spray|bot accounts|signing key|hijacked accounts", s, re.I
+    ):
+        return "credentials"
+    return "unknown"
+
+
+# ransomware.live sector names onto Hackmageddon's ISIC Rev.4 letters.
+RL_SECTOR = {
+    "healthcare": "Q - Human health and social work activities",
+    "manufacturing": "C - Manufacturing",
+    "construction": "F - Construction",
+    "education": "P - Education",
+    "financial services": "K - Financial and insurance activities",
+    "technology": "J - Information and communication",
+    "telecommunication": "J - Information and communication",
+    "business services": "M - Professional, scientific and technical activities",
+    "professional services": "M - Professional, scientific and technical activities",
+    "consumer services": "S - Other service activities",
+    "retail": "G - Wholesale and retail trade",
+    "transportation/logistics": "H - Transportation and storage",
+    "public sector": "O - Public administration and defence",
+    "government": "O - Public administration and defence",
+    "agriculture and food production": "A - Agriculture, forestry and fishing",
+    "energy": "D - Electricity, gas, steam and air conditioning supply",
+    "hospitality and tourism": "I - Accommodation and food service activities",
+    "retail & e-commerce": "G - Wholesale and retail trade",
+    "transportation": "H - Transportation and storage",
+    "government & defense": "O - Public administration and defence",
+    "hospitality": "I - Accommodation and food service activities",
+    "energy & utilities": "D - Electricity, gas, steam and air conditioning supply",
+    "other": "UNKNOWN",
+    "not found": "UNKNOWN",
+}
+
+
+def attack_type(technique, summary):
+    if technique == "DDoS":
+        return "DDoS"
+    if technique == "Ransomware":
+        return "ransomware"
+    if technique in ("Defacement", "Remote Device Manipulation"):
+        return "disruption"
+    if re.search(r"offline|outage|disrupt|halts|force majeure", summary, re.I) and not re.search(
+        r"stole|exposed|exposing|accessed|copied|leak", summary, re.I
+    ):
+        return "disruption"
+    if technique in ("Malware", "Phishing", "Financial Fraud", "Crypto Theft", "Prompt Injection"):
+        return technique.lower()
+    return "data theft"
+
+
+RECORDS = re.compile(
+    r"(?<![\d/])(?:about |up to |over |nearly |some )?([\d][\d,.]*)\s*(million)?\s+"
+    r"(?:\w+\s){0,3}?(people|customers|records|patients|users|members|individuals|employees|merchant owners|workers|guests)",
+    re.I,
+)
+
+
+def records(summary):
+    best = 0
+    for num, mil, _ in RECORDS.findall(summary):
+        try:
+            n = float(num.replace(",", ""))
+        except ValueError:
+            continue
+        n = n * 1_000_000 if mil else n
+        best = max(best, int(n))
+    return str(best) if best else ""
+
+
+def clean_group(actor):
+    a = re.sub(r"\s*\(.*?\)\s*", " ", actor).strip()
+    a = re.sub(r"\s+(ransomware group|ransomware|group|Ransom group)$", "", a, flags=re.I).strip()
+    a = re.sub(r"\s+Ransom$", "", a).strip() if a == "INC Ransom" else a
+    return a or "unknown"
+
+
+def claim_rule(actor, summ):
+    """The text rule: a leak-site phrase, or a claimed actor and a victim that has not commented."""
+    return bool(LEAK_PHRASE.search(summ)) or (
+        "claim" in actor.lower() and re.search(r"ha(s|ve) not (commented|confirmed)", summ, re.I) is not None
+    )
+
+
+def from_hackmageddon():
+    rows = []
+    for sheet, month in SHEETS:
+        hand = month == HAND_MONTH
+        for x in csv.DictReader(open(RAW / sheet, encoding="utf-8-sig")):
+            if not x["ID"].strip():
+                continue
+            i = x["ID"].strip()
+            actor = x["Threat Actor"].strip()
+            summ = x["Summary"].strip()
+            tech = x["Technique"].strip()
+            claim_only = claim_rule(actor, summ)
+            ev = "unknown" if claim_only else entry_vector(tech, summ)
+            # December's hand layer: what a person reading the row decided, kept only where it differs.
+            claim_hand, ev_hand = claim_only, ev
+            if hand:
+                claim_hand = CLAIM_OVERRIDE.get(i, claim_only)
+                ev_hand = "unknown" if claim_hand else entry_vector(tech, summ)
+                if i in SUPPLIER and "victim is the vendor" not in SUPPLIER[i]:
+                    ev_hand = "supplier"
+            group = "unknown" if actor.lower().startswith("unknown") else clean_group(actor)
+            dd, mm, yy = x["Date Reported"].split("/")
+            rows.append({
+                "date": f"{yy}-{mm}-{dd}",
+                "victim": x["Target"].strip(),
+                "country": x["Target Country"].strip().replace("\n", ";"),
+                "sector": x["Sector (ISIC Rev.4)"].strip().replace("\n", ";"),
+                "group": group,
+                "group_status": "n/a" if group == "unknown" else ("claimed" if "claim" in actor.lower() else "attributed"),
+                "claim_only": "yes" if claim_only else "no",
+                "claim_only_hand": ("yes" if claim_hand else "no") if claim_hand != claim_only else "",
+                "entry_vector": ev,
+                "entry_vector_hand": ev_hand if ev_hand != ev else "",
+                "hm_initial_access": x["Initial Access (MITRE ATT&CK)"].strip(),
+                "supplier_name": SUPPLIER.get(i, "") if hand else "",
+                "attack_type": attack_type(tech, summ),
+                "records_exposed": records(summ),
+                "source": f"hackmageddon#{i}" if hand else f"hackmageddon-{month}#{i}",
+                "source_url": x["Link"].strip(),
+                "second_source": "",
+                "summary": summ,
+            })
+    return rows
+
+
+FIRST_DAY, LAST_DAY = "2026-10-01", "2026-12-10"
+DEC_FIRST = "2026-12-01"
+
+
+def rl_posted(first=FIRST_DAY, last=LAST_DAY):
+    """ransomware.live listings posted from first to last, from every downloaded monthly file.
+    Its monthly files go by the attack date the group gives, so one month's file alone
+    misses that month's posts filed under earlier attack dates."""
+    files = sorted((RAW / "backfill").glob("rl-2026-*.json")) + [RAW / "rl-2026-12.json"]
+    seen, out = set(), []
+    for f in files:
+        for x in json.load(open(f, encoding="utf-8")):
+            key = (x["group"].lower(), re.sub(r"[^a-z0-9]", "", x["victim"].lower()))
+            if key in seen or not (first <= x["discovered"][:10] <= last):
+                continue
+            seen.add(key)
+            out.append(x)
+    return sorted(out, key=lambda x: x["discovered"])
+
+
+DOMAIN = re.compile(r"^(www\.)?([a-z0-9-]+(\.[a-z0-9-]+)*?)\.[a-z]{2,6}(\.[a-z]{2})?$")
+
+
+def norm(s):
+    """A victim name for matching across sources: a web address keeps only its name
+    ("homeinstead.co.uk" -> "homeinstead"), other names keep every letter and digit, and text
+    after " (" or " - " is dropped ("ironSource Ltd. (a Unity company)" -> "ironsourceltd").
+    Masked names ("A... F...", "M****C") and names under 2 characters match nothing."""
+    s = s.lower().strip()
+    if "..." in s or "*" in s:
+        return ""
+    s = re.split(r"\s+\(|\s+-\s+", s)[0].strip()
+    m = DOMAIN.match(s) if " " not in s else None
+    k = re.sub(r"[^a-z0-9]", "", m.group(2) if m else s)
+    return k if len(k) >= 2 else ""
+
+
+# A ransomware.live claim is already in Hackmageddon when a row there has the same victim
+# name and a date this close to the posting.
+SAME_CLAIM_DAYS = 31
+
+
+def from_ransomware_live(known):
+    """ransomware.live claims Hackmageddon lacks. known maps a victim name to its Hackmageddon dates."""
+    rows = []
+    for x in rl_posted():
+        posted = date.fromisoformat(x["discovered"][:10])
+        k = norm(x["victim"])
+        if k and any(abs((date.fromisoformat(d) - posted).days) <= SAME_CLAIM_DAYS for d in known.get(k, ())):
+            continue
+        rows.append({
+            "date": x["discovered"][:10],
+            "victim": x["victim"],
+            "country": x.get("country") or "UNKNOWN",
+            "sector": RL_SECTOR.get((x.get("activity") or "not found").strip().lower(), x.get("activity")),
+            "group": x["group"],
+            "group_status": "claimed",
+            "claim_only": "yes",
+            "entry_vector": "unknown",
+            "hm_initial_access": "",
+            "supplier_name": "",
+            "attack_type": "ransomware",
+            "records_exposed": "",
+            "source": "ransomware.live",
+            "source_url": x["url"],
+            "second_source": "",
+            "data_size": (x.get("data_size") or "").strip(),
+            "summary": (x.get("description") or "")[:300].replace("\n", " "),
+        })
+    return rows
+
+
+# ransomware.live spells group names its own way; map to Hackmageddon's.
+GROUP_ALIAS = {
+    "thegentlemen": "The Gentlemen", "qilin": "Qilin", "incransom": "INC Ransom",
+    "akira": "Akira", "m3rx": "M3rx", "play": "Play", "safepay": "Safepay",
+    "inc": "INC Ransom", "everest": "Everest", "interlock": "Interlock",
+}
+
+
+# Campaign or advisory rows that name no single victim ("Organizations running X").
+ADVISORY = re.compile(r"^(Organizations running|Organizations listed|Sites running|Developers|Windows users|macOS users|"
+                      r"Android users|Mobile users|Gamers|Roblox|Visitors|Unknown targets|Routers|Cryptocurrency users|"
+                      r"Microsoft (Store|365)|Internet-exposed|German-speaking|Companies targeted|More than|"
+                      r"Facebook account|Users of|State unemployment|US tech|Government, scientific|\d+ (organizations|entities))", re.I)
+
+
+def write_postings():
+    """ransomware.live posting times, for the batch-posting chart."""
+    with open(HERE / "ransomware-live-postings.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["discovered_utc", "group", "victim", "country"])
+        for x in rl_posted(DEC_FIRST):
+            w.writerow([x["discovered"][:19] + "Z", GROUP_ALIAS.get(x["group"].lower(), x["group"]), x["victim"], x.get("country") or ""])
+
+
+CVE = re.compile(r"CVE-\d{4}-\d{4,7}", re.I)
+
+
+def add_kev(rows):
+    """CVEs named in the summary, and for those in CISA's Known Exploited Vulnerabilities list the
+    earliest date CISA added one and whether CISA marks any as used in ransomware campaigns."""
+    kev = {v["cveID"]: v for v in json.load(open(RAW / "kev" / "kev.json", encoding="utf-8"))["vulnerabilities"]}
+    for r in rows:
+        cves = sorted({c.upper() for c in CVE.findall(r["summary"])})
+        hits = [kev[c] for c in cves if c in kev]
+        r["cves"] = ";".join(cves)
+        r["kev_added"] = min((v["dateAdded"] for v in hits), default="")
+        r["kev_ransomware"] = ("Known" if any(v.get("knownRansomwareCampaignUse") == "Known" for v in hits)
+                               else "Unknown" if hits else "")
+
+
+# Matching a notice to a claim, as settled in the mission's "Decide how a notice matches a claim".
+NOTICE_WINDOW_DAYS = 90
+LEGAL_SUFFIX = re.compile(r"\b(inc|incorporated|corp|corporation|co|company|llc|ltd|limited|lp|llp|plc|pllc|pc|pa|"
+                          r"group|holdings|the|of|and|dba)\b")
+
+
+def name_key(s):
+    """Lower-case, drop brackets, a domain ending and legal suffixes; "L.L.P." counts as "llp"."""
+    s = re.sub(r"\(.*?\)", " ", s.lower()).split(" d/b/a ")[0]
+    s = re.sub(r"^www\.", "", s)
+    s = re.sub(r"\.(com|net|org|io|co|us)\b.*", "", s)
+    s = " ".join(re.sub(r"[^a-z0-9 ]", " ", s).split())
+    while True:  # join runs of single letters: "l l p" -> "llp"
+        t = re.sub(r"\b([a-z]) ([a-z])\b", r"\1\2", s)
+        if t == s:
+            break
+        s = t
+    return " ".join(LEGAL_SUFFIX.sub(" ", s).split())
+
+
+def names_match(a, b):
+    """Exact after cleaning (5 characters or more), or one name's words all inside the other's, two or more shared."""
+    if len(a) < 5 or len(b) < 5:
+        return False
+    if a == b:
+        return True
+    wa, wb = set(a.split()), set(b.split())
+    small, big = (wa, wb) if len(wa) <= len(wb) else (wb, wa)
+    return len(small) >= 2 and small <= big
+
+
+UNIT_GB = {"k": 1e-6, "m": 1e-3, "g": 1, "t": 1e3}
+
+
+def size_gb(stated):
+    """The group's stated size in GB, when it gives a number and a unit; otherwise blank."""
+    m = re.match(r"~?\s*([\d.,]+)\s*\+?\s*([kmgt])(i?b)?\b", stated.strip(), re.I)
+    if not m:
+        return ""
+    try:
+        n = float(m.group(1).replace(",", "")) * UNIT_GB[m.group(2).lower()]
+    except ValueError:
+        return ""
+    return f"{n:.3f}".rstrip("0").rstrip(".")
+
+
+def add_data_size(rows):
+    """ransomware.live's data_size, as the group stated it. Hackmageddon rows take it from
+    the ransomware.live post with the same victim name, when there is one."""
+    stated = {}
+    for x in rl_posted():
+        if (x.get("data_size") or "").strip():
+            if norm(x["victim"]):
+                stated.setdefault(norm(x["victim"]), x["data_size"].strip())
+    for r in rows:
+        r["data_size"] = r.get("data_size") or (stated.get(norm(r["victim"]) or None, "") if r["source"] != "ransomware.live" else "")
+        r["data_size_gb"] = size_gb(r["data_size"])
+
+
+def add_notices(rows):
+    """Tie each row to the official notices or filings in confirmations.csv that name it within
+    NOTICE_WINDOW_DAYS either way. A matched leak-site claim stops being claim-only."""
+    notices = [(name_key(n["organisation"]), n) for n in csv.DictReader(open(HERE / "confirmations.csv", encoding="utf-8"))]
+    for r in rows:
+        r.update(notice_sources="", notice_date="", notice_gap_days="", notice_url="", confirmed_by_notice="no",
+                 notice_attack="", notice_data_types="")
+        if r["advisory"] == "yes":
+            continue
+        k, day = name_key(r["victim"]), date.fromisoformat(r["date"])
+        hits = []
+        for nk, n in notices:
+            gap = (date.fromisoformat(n["notice_date"]) - day).days
+            if abs(gap) <= NOTICE_WINDOW_DAYS and names_match(k, nk):
+                hits.append((abs(gap), gap, n))
+        if not hits:
+            continue
+        hits.sort(key=lambda h: (h[0], h[2]["notice_date"], h[2]["source"]))
+        _, gap, nearest = hits[0]
+        r["notice_sources"] = ";".join(sorted({h[2]["source"] for h in hits}))
+        r["notice_date"] = nearest["notice_date"]
+        r["notice_gap_days"] = str(gap)
+        r["notice_url"] = nearest["url"]
+        # every matching notice's tags, so a California letter adds data types to an HHS report
+        for col, key in (("notice_attack", "attack"), ("notice_data_types", "data_types")):
+            tags = []
+            for h in hits:
+                tags += [t for t in (h[2].get(key) or "").split(";") if t and t not in tags]
+            r[col] = ";".join(tags)
+        if r["claim_only"] == "yes":
+            r["confirmed_by_notice"] = "yes"
+            r["claim_only"] = "no"
+
+
+def main():
+    hm = from_hackmageddon()
+    known = {}
+    for r in hm:
+        if norm(r["victim"]):
+            known.setdefault(norm(r["victim"]), []).append(r["date"])
+    rl = from_ransomware_live(known)
+    for r in hm + rl:
+        r["group"] = GROUP_ALIAS.get(r["group"].lower(), r["group"])
+        r["group"] = {"INC Ransom group": "INC Ransom", "INC": "INC Ransom"}.get(r["group"], r["group"])
+        r["advisory"] = "yes" if ADVISORY.search(r["victim"]) else "no"
+        r["month"] = r["date"][:7]
+    rows = sorted(hm + rl, key=lambda r: (r["date"], r["source"]))
+    add_kev(rows)
+    add_notices(rows)
+    add_data_size(rows)
+    with open(HERE / "incidents.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=COLUMNS)
+        w.writeheader()
+        w.writerows(rows)
+    write_postings()
+    print(f"hackmageddon {len(hm)}  ransomware.live extra {len(rl)}  total {len(rows)}  "
+          f"with a notice {sum(bool(r['notice_sources']) for r in rows)}")
+
+
+if __name__ == "__main__":
+    main()
