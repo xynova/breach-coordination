@@ -131,7 +131,6 @@ discovered_utc,group,victim,country
 2026-12-02T17:20:31Z,Aoqin,Btech C,ES
 2026-12-02T17:21:05Z,Aoqin,PrintersPlus,CA
 2026-12-02T17:28:53Z,Redwire,LifeStance Health,US
-2026-12-02T17:55:51Z,Everest,"Everest Leak: 15 Companies, 6.1 TB",
 2026-12-02T18:14:28Z,Whitearmor,Hospital Albert Einstein,BR
 2026-12-02T18:32:24Z,Qilin,Toschi Sidran Collins & Doyle,US
 2026-12-02T20:11:17Z,SilentRansomGroup,G...,
@@ -231,7 +230,6 @@ discovered_utc,group,victim,country
 2026-12-04T12:09:35Z,pear,Longstead at The Corcoran Group,US
 2026-12-04T12:10:11Z,pear,DK & CK Management Co.,US
 2026-12-04T12:34:42Z,Everest,Toyota,JP
-2026-12-04T12:35:20Z,Everest,Publication Has Begun: 1.5 Million Files From a Large US Insurance Company,
 2026-12-04T12:35:58Z,everstake,am*****s.com,
 2026-12-04T13:12:47Z,Qilin,Makro Supermayorista S.A.S.,CO
 2026-12-04T14:08:57Z,Qilin,INNER-TITE,US
@@ -278,7 +276,6 @@ discovered_utc,group,victim,country
 2026-12-04T18:34:22Z,h4x0r LAaB,MUFON,US
 2026-12-04T18:34:43Z,h4x0r LAaB,Mooney S.P.A. - MyMooney,IT
 2026-12-04T18:43:22Z,N0n,Company #315,GB
-2026-12-04T18:45:19Z,N0n,Company #318,GB
 2026-12-04T18:45:56Z,N0n,Company #319,GB
 2026-12-04T18:46:33Z,N0n,Company #320,GB
 2026-12-04T18:47:10Z,N0n,Company #321,GB
@@ -695,3 +692,145 @@ discovered_utc,group,victim,country
 2026-12-10T19:20:11Z,2027 Dataleaks,Farah & Farah,US
 2026-12-10T19:57:39Z,everstake,tr*****h.com,
 2026-12-10T20:16:46Z,OBSOFT,emaar.ae,AE
+2026-12-10T21:36:27Z,bravox,LBB Treuhand,DE
+2026-12-10T21:46:36Z,pear,"Pentiuk, Couvreur & Kobiljak P.C.",US
+2026-12-10T22:20:12Z,Alduin,FreedomTo,
+2026-12-10T23:22:10Z,Inception,Labcorp Holdings Inc.,US
+2026-12-11T00:50:10Z,2027 Dataleaks,Lendistry,US
+2026-12-11T00:50:32Z,2027 Dataleaks,Sellers Dorsey,
+2026-12-11T00:50:54Z,2027 Dataleaks,Ziegler,CH
+2026-12-11T00:51:26Z,2027 Dataleaks,AP Dermatology,US
+2026-12-11T00:51:59Z,2027 Dataleaks,Florida Financial Advisors,US
+2026-12-11T00:52:31Z,2027 Dataleaks,Wolfsdorf Rosenthal,DE
+2026-12-11T00:53:03Z,2027 Dataleaks,McCready Law,US
+2026-12-11T01:11:31Z,INC Ransom,NMCV Business,US
+2026-12-11T01:11:51Z,INC Ransom,Trucordia,US
+2026-12-11T01:52:39Z,OBSOFT,Emaar Properties PJSC,AE
+2026-12-11T02:03:56Z,Everest,Markel,US
+2026-12-11T04:57:55Z,TheCabal,Fnatic,GB
+2026-12-11T06:52:14Z,Kotik,villiers.ai,GB
+2026-12-11T11:51:17Z,Barracuda,Wallenpaupack Area School District,PA
+2026-12-11T12:52:36Z,Qilin,The Schiettinger,DE
+2026-12-11T12:53:37Z,rhysida,ABF Custom Manufacturing Ltd.,
+2026-12-11T13:09:33Z,Onslaught,Nestlé,CH
+2026-12-11T13:50:41Z,Barracuda,"Builders Corp., Inc.",
+2026-12-11T14:26:15Z,rhysida,Fromuth Tennis,US
+2026-12-11T14:57:51Z,Whitearmor,Spokeo,US
+2026-12-11T16:49:04Z,iah6477,contractlandstaff,GB
+2026-12-11T16:49:37Z,iah6477,apacheip,
+2026-12-11T16:52:33Z,The Gentlemen,GM Pens Corporate Office,PH
+2026-12-11T16:52:53Z,The Gentlemen,Star Concord Logistics,MY
+2026-12-11T16:53:14Z,The Gentlemen,Databit Tecnologia,BR
+2026-12-11T16:53:35Z,The Gentlemen,IT Foods,TH
+2026-12-11T16:53:55Z,The Gentlemen,Chyuan Toong Logistics,TW
+2026-12-11T16:54:16Z,The Gentlemen,Mader Systemtechnik,DE
+2026-12-11T16:54:37Z,The Gentlemen,The Liberty Bremerhaven,DE
+2026-12-11T16:54:57Z,The Gentlemen,Komart,TR
+2026-12-11T16:55:01Z,The Gentlemen,Job Connection,US
+2026-12-11T16:55:08Z,The Gentlemen,Tcc Group,TH
+2026-12-11T16:55:22Z,The Gentlemen,Langset,NO
+2026-12-11T16:55:28Z,The Gentlemen,Dorak Holding,TR
+2026-12-11T16:55:39Z,The Gentlemen,Polat Yol Yap,TR
+2026-12-11T16:55:43Z,The Gentlemen,ITS InfoCom,IN
+2026-12-11T16:55:49Z,The Gentlemen,Attention Plus Care,GB
+2026-12-11T16:56:03Z,The Gentlemen,Eagle Creek Renewable Energy,US
+2026-12-11T16:56:10Z,The Gentlemen,Right to Care NPC,ZA
+2026-12-11T16:56:24Z,The Gentlemen,AFC Industries,US
+2026-12-11T16:56:31Z,The Gentlemen,Law Offices of Brian J Breiter,US
+2026-12-11T17:48:54Z,iah6477,woodgrain,US
+2026-12-11T17:49:26Z,iah6477,wisintl,
+2026-12-11T17:49:59Z,iah6477,finishline,US
+2026-12-11T17:50:31Z,iah6477,alltech,IE
+2026-12-11T17:51:12Z,Interlock,PT Perta Life Insurance,ID
+2026-12-11T17:55:31Z,Qilin,Importadora Alvarado Vasconez Cia Limitada,EC
+2026-12-11T18:24:39Z,N0n,Arup Group Ltd,GB
+2026-12-11T18:41:50Z,anubis,KKG Legal,
+2026-12-11T19:21:26Z,emperador,Tracerfy / FastAppend,US
+2026-12-11T20:21:03Z,Dark Project,Hamilton,US
+2026-12-11T20:21:42Z,Dark Project,"BGC Group, Inc.",US
+2026-12-11T20:22:24Z,Dark Project,Trident Wines,GB
+2026-12-11T21:21:14Z,Dark Project,Project Courage & Chemical Abuse Services Agency,US
+2026-12-11T21:55:29Z,Play,Hubbard Supply,US
+2026-12-11T22:41:59Z,bravox,Mono Wind Casino,US
+2026-12-11T23:21:52Z,Eclipse,www.amiservice.tech,
+2026-12-12T00:34:44Z,Scarlettgroup,cegedim.com,FR
+2026-12-12T03:22:23Z,Inception,"Pizza Hut, LLC",US
+2026-12-12T04:22:05Z,Kotik,busykid.com,US
+2026-12-12T04:28:32Z,Wallstreet,Tennsco,US
+2026-12-12T05:27:48Z,Scarlettgroup,coloradodefenders.us,US
+2026-12-12T05:28:34Z,Scarlettgroup,redbridgedta.com,GB
+2026-12-12T05:32:20Z,Black X,WaterFund,KE
+2026-12-12T05:59:13Z,SilentVault,Anchor Glass Container Corporation,US
+2026-12-12T06:54:21Z,Shard,Brazosport,US
+2026-12-12T06:54:57Z,Shard,CommunityHealth,US
+2026-12-12T06:55:35Z,Shard,CONSPEC Controls,US
+2026-12-12T06:56:20Z,Shard,Santa Clara Pueblo,US
+2026-12-12T06:57:07Z,Shard,American Global Logistics,US
+2026-12-12T06:57:57Z,Shard,Circuit Tech Inc,CA
+2026-12-12T06:58:34Z,Shard,Supply Chain Services International,US
+2026-12-12T06:59:12Z,Shard,City of Moraine,US
+2026-12-12T06:59:49Z,Shard,Madrone Environmental Services,CA
+2026-12-12T07:00:28Z,Shard,Industries of the Blind,US
+2026-12-12T07:59:21Z,Redwire,Wellnite,US
+2026-12-12T07:59:58Z,Redwire,First Stop Health,US
+2026-12-12T08:00:22Z,SilentRansomGroup,Hunton Andrews Kurth,US
+2026-12-12T08:00:57Z,SilentVault,A***d,
+2026-12-12T08:15:22Z,lockbit5,aafaq.ae,AE
+2026-12-12T08:58:48Z,Akira,"Bob Rogers Travel, Inc",US
+2026-12-12T08:59:08Z,Akira,Fallon County Federal Credit Union,US
+2026-12-12T10:49:36Z,rhysida,OCR,
+2026-12-12T10:50:32Z,rhysida,Donor Alliance,US
+2026-12-12T12:15:40Z,metaencryptor,"Re-Steel Supply Company, Inc.",US
+2026-12-12T12:16:14Z,metaencryptor,Escambia River Electric Cooperative (EREC),US
+2026-12-12T12:16:46Z,metaencryptor,"SM Information Co., Ltd.",KR
+2026-12-12T12:17:17Z,metaencryptor,"Gnsoft Co., Ltd.",KR
+2026-12-12T15:11:18Z,Interlock,Directions Group,GB
+2026-12-12T15:11:50Z,Interlock,James W. Fowler,US
+2026-12-12T15:14:42Z,Qilin,Dentaurum,DE
+2026-12-12T15:52:58Z,Orova,The Bradley Law Firm,US
+2026-12-12T16:52:24Z,Orova,Pure Grown Diamonds,US
+2026-12-12T16:53:12Z,Orova,The Dazzle International,IN
+2026-12-12T16:53:59Z,Orova,Luminous FZCO,AE
+2026-12-12T16:54:44Z,Orova,Pure Cultured Diamonds LLP,IN
+2026-12-12T16:55:29Z,Orova,Grown Gems Private Limited,IN
+2026-12-12T16:56:13Z,Orova,XPRESSIONS Of Me Jewellery Trading LLC,AE
+2026-12-12T17:01:28Z,azur,State of Alberta (Canada),CA
+2026-12-12T17:53:21Z,Orova,Biztech Care Callcenters Service,AE
+2026-12-12T17:58:23Z,bravox,Druckerei Bloch AG,CH
+2026-12-12T19:38:53Z,Qilin,The Recreational Group,US
+2026-12-12T19:52:47Z,Orova,Process Technology Solutions,MX
+2026-12-12T20:50:09Z,Alduin,Charlie Crane Paris,FR
+2026-12-12T21:22:07Z,Falcon,Valmet Oyj,FI
+2026-12-12T22:32:48Z,anubis,460 Realty,US
+2026-12-12T23:22:07Z,Inception,Carvana Co.,US
+2026-12-12T23:22:26Z,Inception,Arthrex,US
+2026-12-12T23:50:11Z,Alduin,Pôle Éco-conception,FR
+2026-12-13T00:03:12Z,Scarlettgroup,marchofdimes.org,US
+2026-12-13T07:13:24Z,pear,Mississippi Department of Transportation,US
+2026-12-13T07:13:59Z,pear,"Physician Billing Solutions, LLC",US
+2026-12-13T07:14:39Z,pear,"Southern Medical Corporation, Inc.",US
+2026-12-13T07:15:16Z,pear,Waste Cost Solutions,US
+2026-12-13T07:26:00Z,Scarlettgroup,yanfeng.com,CN
+2026-12-13T07:26:56Z,Scarlettgroup,sasol.com,ZA
+2026-12-13T08:25:26Z,Gorgona,raiden.ru,RU
+2026-12-13T08:25:28Z,Gorgona,vertex-awp.ru,RU
+2026-12-13T08:25:30Z,Gorgona,tr-tech.ru,RU
+2026-12-13T08:25:33Z,Gorgona,tr-gruz.ru,RU
+2026-12-13T08:25:35Z,Gorgona,railsrv.ru,RU
+2026-12-13T08:25:37Z,Gorgona,glaza63.ru,RU
+2026-12-13T08:25:39Z,Gorgona,etrann.com,RU
+2026-12-13T08:25:40Z,Gorgona,gr*gro****.ru,
+2026-12-13T09:26:39Z,Shard,Sun City Hilton Head Community Association,US
+2026-12-13T10:13:54Z,Qilin,Hampden-Sydney College,US
+2026-12-13T11:12:03Z,M3rx,prophac.lu,LU
+2026-12-13T14:27:24Z,SoulGroup,Philippine grocery business,PH
+2026-12-13T15:13:52Z,ven0m,Kestuboua,CH
+2026-12-13T15:14:12Z,ven0m,Mybat.ch,CH
+2026-12-13T15:23:06Z,Orova,Dynamatic Technologies Limited,IN
+2026-12-13T16:14:29Z,ven0m,BTEE SA,CH
+2026-12-13T16:14:48Z,ven0m,JMCO,CH
+2026-12-13T17:09:29Z,Play,E doppler,DE
+2026-12-13T17:10:04Z,Play,Western Scale,CA
+2026-12-13T17:10:39Z,Play,Maschek Automobile GmbH,DE
+2026-12-13T17:32:48Z,Syntax,Hadef & Partners,AE
+2026-12-13T18:23:14Z,N0n,Better Properties Eastside,US

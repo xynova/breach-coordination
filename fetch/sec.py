@@ -1,6 +1,6 @@
 """Fetch 8-K filings that may disclose a cyber incident, from EDGAR full-text search.
 
-Usage, from tmp/breach-dataset:  python3 -I fetch/sec.py 2026-10-01 2026-12-11
+Usage, from tmp/breach-dataset:  python3 -I fetch/sec.py 2026-10-01 2026-12-14
 
 Writes raw/sec/efts-<start>-<end>.json (search hits) and raw/sec/docs/<adsh>.txt (the filing text
 of each Item 1.05, 7.01 or 8.01 hit), so build.py can classify without the network.
