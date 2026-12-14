@@ -7,8 +7,8 @@ posted. The null shifts each group's whole posting history by a random whole num
 (and weekday) but breaks any link between groups. p is the share of 2,000 shuffles with at
 least the observed overlap, and q is the Benjamini-Hochberg adjustment across all pairs.
 The test runs four ways: day or week shifts, with or without the hours in which four or more
-groups posted. Those crowded hours may be ransomware.live finding several sites' posts in one
-sweep rather than the groups themselves.
+groups posted, to see how much of any excess sits in a few busy hours. Those hours do not
+follow pauses in ransomware.live's record, so they are not its scraper catching up.
 
 Shared victims. A cleaned victim name (build.norm) that two or more groups posted.
 
