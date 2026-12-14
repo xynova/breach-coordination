@@ -3,7 +3,7 @@
 Usage, from tmp/breach-dataset:  python3 -I fetch/rl_groups.py 30
 
 Reads postings-by-month.csv, takes the N groups with the most posts from 1 October to
-10 December 2026, and saves raw/rl-groups/groups.json once (every group: tracking start date,
+13 December 2026, and saves raw/rl-groups/groups.json once (every group: tracking start date,
 MITRE techniques, tools) and raw/rl-groups/victims/<slug>.json (every post the group ever
 made). The API allows one call a minute, so it waits 61 seconds between calls, retries when
 told to slow down, and skips files it already has, so a stopped run can be started again.

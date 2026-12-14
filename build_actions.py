@@ -22,7 +22,7 @@ no event date is guessed.
 
 Also writes law-enforcement-by-group.csv: for each group in a primary release, and for the
 twelve groups with the most claims, its cases, the cases that only mention it, and the claims ransomware.live recorded for it
-from 1 October to 10 December 2026. Only primary releases count, and only for the groups the
+from 1 October to 13 December 2026. Only primary releases count, and only for the groups the
 case is about.
 """
 import csv
@@ -87,7 +87,8 @@ def known_groups():
     for f in ("incidents.csv", "postings-by-month.csv"):
         for r in csv.DictReader(open(HERE / f, encoding="utf-8")):
             g = r["group"].strip()
-            if g and g != "unknown" and len(g) >= 4:
+            # An all-digit name (the "2019" seller in October) would match every year in a release.
+            if g and g != "unknown" and len(g) >= 4 and not g.isdigit():
                 names.add(g)
     # Longest first, so "INC Ransom" is tried before shorter names inside it.
     return sorted(names, key=len, reverse=True)

@@ -142,7 +142,7 @@ print("## Test 4: entry vectors, confirmed incidents, before and after 8 Dec\n")
 b = Counter(r["entry_vector"] for r in CONFIRMED if r["date"] < PATCH)
 a = Counter(r["entry_vector"] for r in CONFIRMED if r["date"] >= PATCH)
 vec = ["vulnerability", "supplier", "credentials", "phishing", "unknown"]
-print(table(["vector", f"1-7 Dec (n={sum(b.values())})", f"8-10 Dec (n={sum(a.values())})"],
+print(table(["vector", f"1-7 Dec (n={sum(b.values())})", f"8-{int(DAYS[-1][8:])} Dec (n={sum(a.values())})"],
             [[v, f"{b[v]} ({b[v] / sum(b.values()):.0%})", f"{a[v]} ({a[v] / sum(a.values()):.0%})"] for v in vec]))
 print()
 print("Advisory rows (exploitation seen, no named victim):\n")

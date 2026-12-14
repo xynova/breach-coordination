@@ -1,6 +1,6 @@
 """Fetch the sample notice letters California publishes for each breach report into raw/ca-letters/.
 
-Usage, from tmp/breach-dataset:  python3 -I fetch/ca_letters.py 2026-10-01 2026-12-10
+Usage, from tmp/breach-dataset:  python3 -I fetch/ca_letters.py 2026-10-01 2026-12-13
 
 Walks oag.ca.gov's breach list (50 reports a page, newest reported first) until it passes the
 start date, opens each report in the range and saves every PDF it links to under

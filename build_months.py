@@ -19,7 +19,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 RAW = HERE / "raw"
-FIRST_DAY, LAST_DAY = "2026-10-01", "2026-12-10"   # last full day before the downloads on 11 December
+FIRST_DAY, LAST_DAY = "2026-10-01", "2026-12-13"   # last full day before the downloads on 14 December
 BATCH = 10   # a group posting this many victims within one clock hour counts as a batch
 
 GROUP_ALIAS = {

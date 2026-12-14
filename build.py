@@ -1,5 +1,5 @@
 """Build incidents.csv (one row per incident) from Hackmageddon's October, November and
-December 2026 sheets and the ransomware.live listings posted from 1 October to 10 December 2026.
+December 2026 sheets and the ransomware.live listings posted from 1 October to 13 December 2026.
 
 Claim status and entry vector come from the text rule alone, the same way for every month
 (settled in the mission's "Decide how to treat months without hand tags"). December's hand
@@ -11,6 +11,7 @@ Run from tmp/breach-dataset:  python3 -I build.py
 import csv
 import json
 import re
+import sys
 from datetime import date
 from pathlib import Path
 
@@ -40,33 +41,71 @@ SUPPLIER = {
     "171": "unnamed partner-management system operator",
     "209": "unnamed claim-photo upload vendor",
     "237": "unnamed third-party service provider",
-    "239": "Acquia (victim is the vendor; customer environments)",
-    "313": "Prodigy Solutions (victim is the vendor; county jails)",
-    "340": "Mixpanel (victim is the vendor) via unnamed open-source component",
-    "362": "unnamed website contractor",
-    "395": "NHN Cloud (victim is the vendor)",
-    "346": "NHN Cloud (victim is the vendor)",
-    "496": "NHN Cloud",
-    "456": "NHN Techorus (victim is the vendor; Cygames)",
-    "449": "HashiCorp (victim is the vendor; release pipeline)",
-    "465": "Fortra (victim is the vendor; Cobalt Strike licences)",
-    "466": "Latitude.sh (victim is the vendor; hosting customers)",
-    "402": "ExtendThemes (WordPress plugin vendor)",
-    "308": "G.SKILL (software download site)",
-    "608": "unnamed loyalty program provider",
-    "611": "unnamed booking platform",
+    "240": "Acquia (victim is the vendor; customer environments)",
+    "314": "Prodigy Solutions (victim is the vendor; county jails)",
+    "341": "Mixpanel (victim is the vendor) via unnamed open-source component",
+    "367": "unnamed website contractor",
+    "400": "NHN Cloud (victim is the vendor)",
+    "347": "NHN Cloud (victim is the vendor)",
+    "505": "NHN Cloud",
+    "461": "NHN Techorus (victim is the vendor; Cygames)",
+    "454": "HashiCorp (victim is the vendor; release pipeline)",
+    "474": "Fortra (victim is the vendor; Cobalt Strike licences)",
+    "475": "Latitude.sh (victim is the vendor; hosting customers)",
+    "407": "ExtendThemes (WordPress plugin vendor)",
+    "309": "G.SKILL (software download site)",
+    "629": "unnamed loyalty program provider",
+    "632": "unnamed booking platform",
 }
 
 # Rows the regex would misclassify. True = only a leak-site or forum claim,
 # the victim has not confirmed an incident.
 CLAIM_OVERRIDE = {
-    "443": True, "445": True, "446": True, "447": True,  # 2027 Dataleaks, "has not commented"
-    "246": True,   # Alduin leak-site batch
-    "313": True,   # Handala via Reuters, vendor has not confirmed
-    "378": True, "459": True,  # Nestle: two groups claim, Nestle investigating
+    "448": True, "450": True, "451": True, "452": True,  # 2027 Dataleaks, "has not commented"
+    "247": True,   # Alduin leak-site batch
+    "314": True,   # Handala via Reuters, vendor has not confirmed
+    "468": True,  # Nestle via The Cabal: group claim; Emperador row dropped 14 Dec, Nestle has since confirmed access
     "209": False,  # Liberty Mutual suspended the vendor's access
-    "469": False,  # Woolworths took services offline
-    "109": False, "336": False, "105": False, "154": False, "577": False,
+    "478": False,  # Woolworths took services offline
+    "109": False, "337": False, "105": False, "154": False, "589": False,
+}
+
+# Hackmageddon renumbers its sheet when it inserts rows, so the IDs above go stale.
+# Each hand-tagged ID must still name the victim it was tagged for; build.py stops if not.
+# Re-keyed to the sheet downloaded on 14 December 2026.
+HAND_TARGETS = {
+    "40": "Shivam Medisoft",
+    "64": "INIT Cloud Solutions (Deutschlandticket ",
+    "105": "Proliance Surgeons",
+    "109": "Accenture",
+    "154": "LifeStance Health",
+    "171": "New Zealand Ministry of Foreign Affairs ",
+    "209": "Liberty Mutual",
+    "237": "Crown Resorts (Crown Rewards customers)",
+    "240": "Acquia",
+    "247": "Organizations listed on Alduin's leak si",
+    "309": "G.SKILL (website and its software downlo",
+    "314": "Prodigy Solutions and US county jails (i",
+    "337": "Mooney S.p.A.",
+    "341": "Mixpanel (subset of customers)",
+    "347": "NHN Cloud (Pyeongchon KR2 region)",
+    "367": "Fina (Croatian Financial Agency)",
+    "400": "NHN Cloud (National AI Data Center, Gwan",
+    "407": "Sites running ExtendThemes plugins (Kubi",
+    "448": "Avery Healthcare",
+    "450": "4Cyte Pathology",
+    "451": "ForHealth Group Australia",
+    "452": "Cabrini Health Australia",
+    "454": "HashiCorp (GitHub repositories and CI/CD",
+    "461": "NHN Techorus (Cygames games)",
+    "468": "Nestle",
+    "474": "Fortra (Cobalt Strike)",
+    "475": "Latitude.sh (Megaport subsidiary)",
+    "478": "Woolworths Group (online shopping and Ev",
+    "505": "NHN Payco (Payco payment service)",
+    "589": "A financial services company and a high-",
+    "629": "Boost Juice (Retail Zoo loyalty program)",
+    "632": "TFE Hotels"
 }
 
 LEAK_PHRASE = re.compile(r"on (its|their) (leak|data leak|dark web|extortion)", re.I)
@@ -179,6 +218,9 @@ def from_hackmageddon():
             if not x["ID"].strip():
                 continue
             i = x["ID"].strip()
+            if hand and i in HAND_TARGETS and not x["Target"].strip().startswith(HAND_TARGETS[i]):
+                sys.exit(f"Hackmageddon ID {i} now names {x['Target'].strip()[:40]!r}, not {HAND_TARGETS[i]!r}: "
+                         "the sheet was renumbered, so re-key SUPPLIER, CLAIM_OVERRIDE and HAND_TARGETS")
             actor = x["Threat Actor"].strip()
             summ = x["Summary"].strip()
             tech = x["Technique"].strip()
@@ -216,7 +258,7 @@ def from_hackmageddon():
     return rows
 
 
-FIRST_DAY, LAST_DAY = "2026-10-01", "2026-12-10"
+FIRST_DAY, LAST_DAY = "2026-10-01", "2026-12-13"
 DEC_FIRST = "2026-12-01"
 
 

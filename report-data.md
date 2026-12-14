@@ -1,40 +1,40 @@
 ## Dataset
 
-845 rows: 628 from Hackmageddon, 217 extra from ransomware.live. 708 are claim-only, 38 are campaign or advisory rows with no named victim, 99 are victim-confirmed or press-reported incidents.
+1087 rows: 916 from Hackmageddon, 171 extra from ransomware.live. 853 are claim-only, 46 are campaign or advisory rows with no named victim, 188 are victim-confirmed or press-reported incidents.
 
 ## Test 1: incidents per day
 
-| day | 01 | 02 | 03 | 04 | 05 | 06 | 07 | 08 | 09 | 10 |
-|---|---|---|---|---|---|---|---|---|---|---|
-| all rows | 76 | 118 | 68 | 159 | 23 | 39 | 75 | 69 | 110 | 108 |
-| confirmed only | 8 | 16 | 10 | 16 | 4 | 8 | 9 | 13 | 5 | 10 |
-| AU all | 0 | 0 | 2 | 4 | 1 | 1 | 6 | 5 | 1 | 6 |
-| AU confirmed | 0 | 0 | 2 | 2 | 0 | 0 | 0 | 2 | 1 | 6 |
+| day | 01 | 02 | 03 | 04 | 05 | 06 | 07 | 08 | 09 | 10 | 11 | 12 | 13 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| all rows | 76 | 117 | 69 | 161 | 23 | 39 | 75 | 72 | 116 | 158 | 87 | 60 | 34 |
+| confirmed only | 8 | 16 | 11 | 20 | 5 | 8 | 12 | 16 | 12 | 41 | 28 | 10 | 1 |
+| AU all | 0 | 0 | 2 | 4 | 1 | 1 | 4 | 5 | 1 | 9 | 1 | 0 | 0 |
+| AU confirmed | 0 | 0 | 2 | 2 | 0 | 0 | 0 | 2 | 1 | 6 | 1 | 0 | 0 |
 
-| group | 01 | 02 | 03 | 04 | 05 | 06 | 07 | 08 | 09 | 10 | active days |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| N0n | 2 | 44 |  | 13 |  |  | 26 |  | 41 | 29 | 6 |
-| The Gentlemen | 8 | 7 |  | 27 |  |  |  |  |  | 25 | 4 |
-| Qilin | 2 | 12 | 7 | 2 | 3 | 8 | 1 | 2 | 6 | 4 | 10 |
-| M3rx |  |  |  | 32 |  |  |  |  |  | 1 | 2 |
-| Alduin |  |  |  | 28 |  |  | 1 |  |  |  | 2 |
-| Vortex |  | 18 |  |  |  |  | 3 | 5 |  |  | 3 |
-| BrainCipher |  |  |  |  |  |  |  | 22 | 1 |  | 2 |
-| 2027 Dataleaks |  |  |  |  |  | 8 | 8 | 2 | 3 | 1 | 5 |
+| group | 01 | 02 | 03 | 04 | 05 | 06 | 07 | 08 | 09 | 10 | 11 | 12 | 13 | active days |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| N0n | 2 | 44 |  | 12 |  |  | 26 |  | 41 | 24 | 1 |  | 1 | 8 |
+| The Gentlemen | 8 | 7 |  | 27 |  |  |  |  |  | 26 | 20 | 1 |  | 6 |
+| Qilin | 2 | 12 | 7 | 2 | 3 | 8 | 1 | 2 | 6 | 4 | 2 | 2 | 1 | 13 |
+| M3rx |  |  |  | 32 |  |  |  |  |  | 1 |  |  | 1 | 3 |
+| Alduin |  |  |  | 28 |  |  | 1 |  |  |  | 1 | 1 | 1 | 5 |
+| 2027 Dataleaks |  |  |  |  |  | 8 | 5 | 2 | 3 | 4 | 7 |  |  | 6 |
+| Vortex |  | 18 |  |  |  |  | 3 | 5 |  |  |  |  |  | 3 |
+| BrainCipher |  |  |  |  |  |  |  | 22 | 1 |  |  |  |  | 2 |
 
-| country | 01 | 02 | 03 | 04 | 05 | 06 | 07 | 08 | 09 | 10 |
-|---|---|---|---|---|---|---|---|---|---|---|
-| US | 28 | 58 | 29 | 27 | 10 | 14 | 29 | 23 | 23 | 39 |
-| UNKNOWN | 12 | 16 | 16 | 27 | 2 | 6 | 14 | 6 | 10 | 5 |
-| GB | 1 | 3 | 1 | 15 | 1 | 3 | 6 | 3 | 45 | 4 |
-| DE | 3 | 6 | 2 | 6 |  |  | 2 | 7 | 6 | 5 |
-| FR | 2 | 2 |  | 28 |  |  | 1 | 1 |  | 1 |
-| CA | 4 | 6 | 1 | 2 | 1 | 1 |  | 9 | 1 | 5 |
-| AU |  |  | 2 | 4 | 1 | 1 | 6 | 5 | 1 | 6 |
-| MULTIPLE | 2 | 1 | 4 | 6 | 1 | 2 | 2 | 2 | 4 | 1 |
+| country | 01 | 02 | 03 | 04 | 05 | 06 | 07 | 08 | 09 | 10 | 11 | 12 | 13 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| US | 28 | 58 | 30 | 30 | 10 | 14 | 30 | 25 | 26 | 56 | 35 | 26 | 11 |
+| UNKNOWN | 12 | 15 | 16 | 26 | 2 | 6 | 13 | 6 | 10 | 5 | 8 | 5 | 1 |
+| GB | 1 | 3 | 1 | 14 | 1 | 3 | 6 | 3 | 45 | 5 | 8 | 4 |  |
+| FR | 2 | 2 |  | 28 |  |  | 1 | 1 |  | 5 | 6 | 6 | 1 |
+| DE | 3 | 6 | 2 | 6 |  |  | 2 | 7 | 6 | 7 | 3 | 2 | 2 |
+| MULTIPLE | 2 | 1 | 4 | 6 | 1 | 2 | 3 | 2 | 7 | 10 | 4 | 1 | 1 |
+| CA | 4 | 6 | 1 | 2 | 1 | 1 |  | 10 | 1 | 6 |  | 3 | 1 |
+| CH |  |  | 2 | 4 |  | 1 | 2 | 1 | 2 | 10 |  | 2 | 4 |
 
-- Mean per day, all: 79.7 before 8 Dec, 95.7 from 8 Dec.
-- Mean per day, confirmed: 10.1 before 8 Dec, 9.3 from 8 Dec.
+- Mean per day, all: 80.0 before 8 Dec, 87.8 from 8 Dec.
+- Mean per day, confirmed: 11.4 before 8 Dec, 18.0 from 8 Dec.
 
 Largest single-hour leak-site postings (ransomware.live discovery time, UTC):
 
@@ -45,41 +45,41 @@ Largest single-hour leak-site postings (ransomware.live discovery time, UTC):
 | m3rx | 32 | 2026-12-04T02:00 |
 | safepay | 9 | 2026-12-09T21:00 |
 | h4x0r LAaB | 9 | 2026-12-04T18:00 |
+| Shard | 9 | 2026-12-12T06:00 |
 | ven0m | 8 | 2026-12-10T11:00 |
-| BrainCipher | 8 | 2026-12-08T18:00 |
-| Booba Project | 8 | 2026-12-03T13:00 |
+| Gorgona | 8 | 2026-12-13T08:00 |
 
 ## Test 2: groups and sectors
 
 | group | rows | sectors hit | top sector | share |
 |---|---|---|---|---|
-| N0n | 155 | 13 | G - Wholesale and retail trade | 39% |
-| The Gentlemen | 67 | 16 | C - Manufacturing | 18% |
-| Qilin | 47 | 11 | M - Professional, scientific and technical ac | 32% |
-| M3rx | 33 | 9 | UNKNOWN | 30% |
-| Alduin | 29 | 10 | UNKNOWN | 34% |
-| Vortex | 26 | 7 | Q - Human health and social work activities | 54% |
+| N0n | 151 | 12 | G - Wholesale and retail trade | 40% |
+| The Gentlemen | 89 | 19 | C - Manufacturing | 19% |
+| Qilin | 52 | 12 | M - Professional, scientific and technical ac | 29% |
+| M3rx | 34 | 9 | UNKNOWN | 29% |
+| Alduin | 32 | 10 | UNKNOWN | 34% |
+| 2027 Dataleaks | 29 | 6 | Q - Human health and social work activities | 45% |
+| Vortex | 26 | 8 | Q - Human health and social work activities | 50% |
 | BrainCipher | 23 | 10 | M - Professional, scientific and technical ac | 26% |
-| 2027 Dataleaks | 22 | 6 | Q - Human health and social work activities | 55% |
 
 Concentration index runs from near 0 (many groups) to 1 (one group).
 
 | sector | rows | groups | top group | concentration |
 |---|---|---|---|---|
-| UNKNOWN | 152 | 35 | N0n (46) | 0.12 |
-| G - Wholesale and retail trade | 110 | 32 | N0n (61) | 0.32 |
-| M - Professional, scientific and technical ac | 85 | 32 | Qilin (15) | 0.08 |
-| C - Manufacturing | 82 | 39 | The Gentlemen (12) | 0.06 |
-| Q - Human health and social work activities | 80 | 31 | Vortex (14) | 0.08 |
-| J - Information and communication | 63 | 28 | N0n (12) | 0.07 |
-| K - Financial and insurance activities | 35 | 17 | N0n (8) | 0.10 |
-| O - Public administration and defence | 23 | 13 | Booba Project (4) | 0.10 |
-| H - Transportation and storage | 20 | 15 | Emperador (5) | 0.11 |
-| P - Education | 16 | 10 | Booba Project (4) | 0.14 |
+| UNKNOWN | 165 | 43 | N0n (45) | 0.10 |
+| G - Wholesale and retail trade | 123 | 37 | N0n (60) | 0.25 |
+| C - Manufacturing | 110 | 46 | The Gentlemen (17) | 0.05 |
+| M - Professional, scientific and technical ac | 98 | 36 | Qilin (15) | 0.06 |
+| Q - Human health and social work activities | 91 | 33 | Vortex (13) | 0.07 |
+| J - Information and communication | 80 | 36 | N0n (11) | 0.05 |
+| K - Financial and insurance activities | 46 | 24 | N0n (8) | 0.07 |
+| O - Public administration and defence | 31 | 19 | Booba Project (4) | 0.07 |
+| H - Transportation and storage | 26 | 17 | Emperador (5) | 0.09 |
+| P - Education | 19 | 13 | Booba Project (4) | 0.11 |
 
 Health sector clusters by one group:
 
-- 2027 Dataleaks: 22 rows, AU, CA, FR, GB, UNKNOWN, US; 06 Estia Health Pty Ltd; 07 4Cyte Pathology; 07 ForHealth Group Australia; 07 Cabrini Health Australia; 07 Regis Healthcare; 07 Mind Australia; 08 Latrobe Community Health Service; 08 Albury Wodonga Health
+- 2027 Dataleaks: 29 rows, AU, CA, FR, GB, UNKNOWN, US; 06 Estia Health Pty Ltd; 07 4Cyte Pathology; 07 ForHealth Group Australia; 07 Cabrini Health Australia; 08 Latrobe Community Health Service; 08 Albury Wodonga Health; 10 Mind Australia; 10 Regis Healthcare; 10 Everlight Radiology
 - Victims claimed by more than one group: 2: hn (SilentRansomGroup, payoutsking); nestle (Emperador, The Cabal)
 
 ## Test 3: supplier links
@@ -108,13 +108,13 @@ Health sector clusters by one group:
 
 ## Test 4: entry vectors, confirmed incidents, before and after 8 Dec
 
-| vector | 1-7 Dec (n=71) | 8-10 Dec (n=28) |
+| vector | 1-7 Dec (n=80) | 8-13 Dec (n=108) |
 |---|---|---|
-| vulnerability | 10 (14%) | 7 (25%) |
-| supplier | 9 (13%) | 3 (11%) |
-| credentials | 6 (8%) | 2 (7%) |
-| phishing | 3 (4%) | 1 (4%) |
-| unknown | 43 (61%) | 15 (54%) |
+| vulnerability | 11 (14%) | 20 (19%) |
+| supplier | 12 (15%) | 16 (15%) |
+| credentials | 6 (8%) | 7 (6%) |
+| phishing | 3 (4%) | 6 (6%) |
+| unknown | 48 (60%) | 59 (55%) |
 
 Advisory rows (exploitation seen, no named victim):
 
@@ -128,6 +128,12 @@ Advisory rows (exploitation seen, no named victim):
 - 07 Dec: 123 organizations in Pakistan, China and Sri Lanka
 - 09 Dec: Organizations running classic ASP.NET on IIS
 - 09 Dec: Organizations running Ivanti ITSM
+- 09 Dec: Organizations running Fortinet FortiManager
+- 09 Dec: Organizations running Palo Alto Networks PAN-OS
+- 10 Dec: Organizations running Microsoft IIS
+- 10 Dec: Organizations running ASP.NET on IIS (NemesIIS)
+- 11 Dec: Organizations running Microsoft IIS (IIS2Bleed)
+- 12 Dec: Organizations running ASP.NET on IIS (NemesIIS)
 
 Australian confirmed incidents from 8 Dec:
 
@@ -142,9 +148,10 @@ Australian confirmed incidents from 8 Dec:
 | 10 | McPherson's (Manicare, Lady Jayne, Dr LeWinn' | data theft | unknown |  |  |
 | 10 | TFE Hotels | data theft | supplier | unnamed booking platform |  |
 | 10 | Queensland Department of Justice | disruption | unknown |  |  |
+| 11 | David Jones | data theft | unknown |  |  |
 
 ## Test 5: claimed versus confirmed
 
-- Confirmed incidents with a named group: 17 of 99: Payouts King 2, Redwire 2, Emperador 2, CyberAv3ngers 1, Netrunner 1, Matryoshka 424 1, INC Ransom 1, Vortex 1, Leakeddata 1, N0n 1, H4x0r Laab 1, Former Polish government security services ; NSO 1, The Cabal 1, KrimCo 1
-- Confirmed incidents with group unknown: 82
-- Confirmed incidents by sector: K - Financial and insurance activities 18; J - Information and communication 16; O - Public administration and defence 13; Q - Human health and social work activit 11; C - Manufacturing 6; G - Wholesale and retail trade 5
+- Confirmed incidents with a named group: 30 of 188: Payouts King 2, Redwire 2, Emperador 2, CyberAv3ngers 1, Netrunner 1, Matryoshka 424 1, INC Ransom 1, Vortex 1, Leakeddata 1, N0n 1, H4x0r Laab 1, Takahashi 1, Former Polish government security services ; NSO 1, The Cabal 1, KrimCo 1, Rhysida 1, CLOUDHAZE 1, Contracon ransomware affiliate 1, CyberSuperMan and other financially motivated groups 1, Plume Castle 1, Storm-2453 1, TeamPCP 1, Agent of an ENGIE sales partner 1, Everest 1, Booba Project 1, ScarlettGroup 1, StormBamboo 1
+- Confirmed incidents with group unknown: 158
+- Confirmed incidents by sector: J - Information and communication 31; O - Public administration and defence 29; K - Financial and insurance activities 27; Q - Human health and social work activit 16; H - Transportation and storage 13; G - Wholesale and retail trade 10
