@@ -1,6 +1,7 @@
 """Build incidents.csv (one row per incident) from Hackmageddon's October, November and
 December 2026 sheets and the ransomware.live listings posted from 1 October to 13 December 2026,
-then add the incidents CyberSecurity Hunter and Skylance list that neither has (build_news.py).
+then add the incidents CyberSecurity Hunter and Skylance list that neither has (build_news.py),
+and fill the country of rows whose source gave none (build_country.py).
 
 Claim status and entry vector come from the text rule alone, the same way for every month
 (settled in the mission's "Decide how to treat months without hand tags"). December's hand
@@ -19,10 +20,11 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))  # python3 -I leaves the script's own folder off the path
 from build_news import from_csh, from_skylance  # noqa: E402
+from build_country import fill_countries  # noqa: E402
 RAW = HERE / "raw"
 
 COLUMNS = [
-    "month", "date", "victim", "country", "sector", "group", "group_status",
+    "month", "date", "victim", "country", "country_note", "sector", "group", "group_status",
     "claim_only", "claim_only_hand", "advisory", "entry_vector", "entry_vector_hand", "hm_initial_access", "cves", "kev_added", "kev_ransomware", "supplier_name",
     "attack_type", "records_exposed", "source", "source_url",
     "second_source", "notice_sources", "notice_date", "notice_gap_days", "notice_url", "confirmed_by_notice",
@@ -512,6 +514,7 @@ def main():
     rl = from_ransomware_live(known)
     rows = hm + rl
     news = add_news(rows)
+    filled = fill_countries(rows)
     for r in rows:
         r["group"] = GROUP_ALIAS.get(r["group"].lower(), r["group"])
         r["group"] = {"INC Ransom group": "INC Ransom", "INC": "INC Ransom"}.get(r["group"], r["group"])
@@ -530,6 +533,7 @@ def main():
           + "  ".join(f"{k} {n} found, {a} added" for k, (n, a) in news.items())
           + f"  total {len(rows)}  "
           f"with a notice {sum(bool(r['notice_sources']) for r in rows)}")
+    print("country: " + "  ".join(f"{k} {n}" for k, n in sorted(filled.items(), key=lambda kv: -kv[1])))
 
 
 if __name__ == "__main__":
