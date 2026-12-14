@@ -30,6 +30,7 @@ python3 -I fetch/doj.py 2025-01-01      # Justice Department press releases on r
 python3 -I fetch/rl_groups.py 30        # ransomware.live group list and the 30 busiest groups' posting histories -> raw/rl-groups/ (about 30 minutes)
 python3 -I fetch/csh.py 2026-10-01      # CyberSecurity Hunter's "Data breaches" feed, page by page -> raw/news/csh/
 python3 -I fetch/skylance.py 2026-10-01 2026-12-13  # Skylance's English incident briefings -> raw/news/skylance/ (about 25 minutes)
+python3 -I fetch/articles.py 2026-12-01 2026-12-13  # the news report behind each December confirmed incident with no entry vector -> raw/articles/ (needs incidents.csv from step 3, so run it after build.py, then run build_entry.py; about 5 minutes)
 ```
 
 The SEC asks every client to name a contact in its requests. Before running `fetch/sec.py`, replace the placeholder address in its `UA` line with your own.
@@ -51,6 +52,7 @@ On 14 December the sheets had 454, 1,372 and 916 rows. Hackmageddon keeps adding
 ```sh
 python3 -I build_confirmations.py       # raw/sec/ + raw/ag/ + raw/hhs/ + raw/ca-letters/ -> confirmations.csv
 python3 -I build.py                     # raw/ + raw/news/ + confirmations.csv -> incidents.csv
+python3 -I build_entry.py               # raw/news/skylance/ + raw/articles/ + confirmations.csv -> entry_vector_full and entry_unknown_why in incidents.csv
 python3 -I analyse.py > report-data.md  # the five tests
 python3 -I build_months.py              # raw/backfill/ + raw/rl-2026-12.json -> postings-by-month.csv, monthly-claims.csv
 python3 -I build_actions.py             # raw/doj/ + postings-by-month.csv -> law-enforcement-actions.csv, law-enforcement-by-group.csv
@@ -71,6 +73,7 @@ The mission that planned and tracked this work, with every decision and a timest
 - `claim_only_hand`: December's hand correction (`CLAIM_OVERRIDE` in `build.py`), filled only where it differs from the rule: 2 rows, the Alduin leak-site batch and The Cabal's Nestle claim, which a person reading them called claims. A third, Emperador's Nestle claim, was dropped on 14 December: Hackmageddon's row now says Nestle confirmed attackers got in. Not used in any score.
 - `entry_vector`: taken only from Hackmageddon's technique field and the summary text. Claim-only rows are always `unknown`.
 - `entry_vector_hand`: December's hand-corrected entry vector (from `CLAIM_OVERRIDE` and `SUPPLIER`), filled only where it differs from `entry_vector`. Empty on 14 December 2026: the hand tags agree with the rule.
+- `entry_vector_full`, `entry_unknown_why`, `entry_read_from`: `build_entry.py` reads the longer text behind each confirmed incident whose summary gives no entry vector: a Skylance briefing's vector line, the attack tags `build_confirmations.py` read from the nearest official notice, or the news report the row links to (`raw/articles/`, December only). In a news report only sentences about how access was gained count, and sentences that give advice or speculate are skipped. `entry_vector_full` is the vector after that reading (the same as `entry_vector` wherever the summary named one). For a confirmed incident still unknown, `entry_unknown_why` says why: `still investigating`, `not disclosed` (the victim has not said, or declined to comment), `not stated` (the report is silent) or `not read` (no full report could be read). Only these facts are stored, never the reports' wording.
 - `hm_initial_access`: Hackmageddon's MITRE code, kept for reference only. In 87 of 91 groups every row carries the same code, so it records the group's usual method, not evidence about the victim.
 - `cves`: CVE ids named in the summary. `kev_added` is the earliest date CISA added one of them to its Known Exploited Vulnerabilities list (`raw/kev/kev.json`, catalogue of 11 December 2026), and `kev_ransomware` is `Known` when CISA marks any as used in ransomware campaigns. Only advisory rows name CVEs, so these columns describe flaws, not victims.
 - `supplier_name`: tagged by hand in `build.py` (`SUPPLIER`), December only; October and November rows were not read by hand. "victim is the vendor" means the breached company is itself the supplier.
