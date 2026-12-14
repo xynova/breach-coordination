@@ -55,6 +55,7 @@ python3 -I analyse.py > report-data.md  # the five tests
 python3 -I build_months.py              # raw/backfill/ + raw/rl-2026-12.json -> postings-by-month.csv, monthly-claims.csv
 python3 -I build_actions.py             # raw/doj/ + postings-by-month.csv -> law-enforcement-actions.csv, law-enforcement-by-group.csv
 python3 -I build_profiles.py            # raw/rl-groups/ + postings-by-month.csv -> group-profiles.csv
+python3 -I build_coordination.py        # postings-by-month.csv -> coordination-tests.csv, coordination-pairs.csv, shared-victims.csv
 ```
 
 ### What the 14 December downloads held
@@ -114,6 +115,16 @@ The tags are found by keyword, not read by a person: a letter's wording can stil
 ## Group profiles
 
 `group-profiles.csv` describes the 30 groups with the most ransomware.live posts from 1 October to 10 December 2026, from ransomware.live's group list and each group's full posting history (read 11 December 2026). The columns are explained at the top of `build_profiles.py`. `first_post` and `months_posting` measure the life of a leak site, not of the people behind it: a group that renames starts again from zero (`lockbit5` is a new LockBit leak site, for example). `initial_access`, `data_theft` and `tools` are the MITRE techniques and tools ransomware.live gathers from published reports, in plain words; they describe the group in general, not any one attack, and are listed for 14 of the 30 groups. A blank means unknown, not none.
+
+## Coordination tests
+
+`build_coordination.py` asks whether groups post in the same hour, or name the same victims, more often than chance, using the 3,128 ransomware.live posts in `postings-by-month.csv`. The method is at the top of the script.
+
+- `coordination-tests.csv`: one row per way of running the timing test. The 45 groups with 20 or more posts form 990 pairs, which share 431 posting hours (UTC) against 339 to 349 expected by chance (p = 0.0005, the smallest 2,000 shuffles can show). Most of that excess sits in 33 hours in which four or more groups posted; without them the pairs share 311 hours against 280 to 289 expected (p = 0.03 with day shifts, 0.09 with week shifts). Those crowded hours may be ransomware.live finding several sites' posts in one sweep: 36 minutes hold posts from two or more groups. No single pair stands out after adjusting for testing 990 pairs (no q below 0.05).
+- `coordination-pairs.csv`: the pairs with p below 0.05 in each run, before adjustment. With 990 pairs, about 50 would pass that by chance alone, so these are leads, not findings.
+- `shared-victims.csv`: the 18 of 2,907 cleaned victim names that two or more groups posted. Inception and Vortex are the only pair that share more than one (ARTHREX and Henry Schein, each group first once). Five names were posted by a second group within a day, three of them involving N0n.
+
+A shared hour or victim does not show that groups work together: a group may repost an old leak, make a false claim, or rent the same ransomware as another. These tests only say where to look; confirming a link needs evidence such as shared servers, code or stolen files.
 
 ## Known gaps
 
