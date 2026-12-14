@@ -1,6 +1,6 @@
 # Cyber incident dataset, 1 October to 13 December 2026
 
-One row per incident, built to test whether the December activity looks coordinated and to compare months. `incidents.csv` holds 1 October to 13 December 2026: each month merges Hackmageddon's sheet for that month with the ransomware.live claims Hackmageddon lacks. `month` is the first column, and `analyse.py` runs its tests on December alone.
+One row per incident, built to test whether the December activity looks coordinated and to compare months. `incidents.csv` holds 1 October to 13 December 2026: each month merges Hackmageddon's sheet for that month with the ransomware.live claims Hackmageddon lacks, then adds the incidents two news trackers list that neither has: CyberSecurity Hunter (Australia and New Zealand) and Skylance's incident briefings (worldwide, mostly company notices). `month` is the first column, and `analyse.py` runs its tests on December alone.
 
 Every month is scored the same way: `claim_only` and `entry_vector` come from a text rule, never from a hand tag. Hackmageddon's coverage of leak-site claims changed between months (43 in October, 744 in November), so Hackmageddon's own row counts don't compare across months; ransomware.live's do.
 
@@ -28,6 +28,8 @@ python3 -I fetch/hhs.py                 # HHS breach portal open cases -> raw/hh
 python3 -I fetch/ca_letters.py 2026-10-01 2026-12-13  # California's sample notice letters -> raw/ca-letters/ (about 25 minutes)
 python3 -I fetch/doj.py 2025-01-01      # Justice Department press releases on ransomware or extortion -> raw/doj/ (about 35 minutes)
 python3 -I fetch/rl_groups.py 30        # ransomware.live group list and the 30 busiest groups' posting histories -> raw/rl-groups/ (about 30 minutes)
+python3 -I fetch/csh.py 2026-10-01      # CyberSecurity Hunter's "Data breaches" feed, page by page -> raw/news/csh/
+python3 -I fetch/skylance.py 2026-10-01 2026-12-13  # Skylance's English incident briefings -> raw/news/skylance/ (about 25 minutes)
 ```
 
 The SEC asks every client to name a contact in its requests. Before running `fetch/sec.py`, replace the placeholder address in its `UA` line with your own.
@@ -48,7 +50,7 @@ On 14 December the sheets had 454, 1,372 and 916 rows. Hackmageddon keeps adding
 
 ```sh
 python3 -I build_confirmations.py       # raw/sec/ + raw/ag/ + raw/hhs/ + raw/ca-letters/ -> confirmations.csv
-python3 -I build.py                     # raw/ + confirmations.csv -> incidents.csv
+python3 -I build.py                     # raw/ + raw/news/ + confirmations.csv -> incidents.csv
 python3 -I analyse.py > report-data.md  # the five tests
 python3 -I build_months.py              # raw/backfill/ + raw/rl-2026-12.json -> postings-by-month.csv, monthly-claims.csv
 python3 -I build_actions.py             # raw/doj/ + postings-by-month.csv -> law-enforcement-actions.csv, law-enforcement-by-group.csv
@@ -57,7 +59,7 @@ python3 -I build_profiles.py            # raw/rl-groups/ + postings-by-month.csv
 
 ### What the 14 December downloads held
 
-ransomware.live's December file (`rl-2026-12.json`) had 726 rows. IronSights refused with HTTP 429 and is not included. The October and November Hackmageddon sheets have the same columns as December and are merged into `incidents.csv`; their rows carry `hackmageddon-2026-10#ID` or `hackmageddon-2026-11#ID` in `source`, because each sheet numbers its rows from 1. December rows keep `hackmageddon#ID`.
+ransomware.live's December file (`rl-2026-12.json`) had 726 rows. CyberSecurity Hunter's feed had 107 items from 1 October to 13 December, and `build.py` added the 59 that no other source had. Skylance's sitemaps listed 871 English briefings dated 1 October to 13 December; 487 are notices or reported incidents that name an affected organisation, and `build.py` added the 341 that no other source had (none in October, 98 in November, 243 in December). IronSights refused with HTTP 429 and is not included. The October and November Hackmageddon sheets have the same columns as December and are merged into `incidents.csv`; their rows carry `hackmageddon-2026-10#ID` or `hackmageddon-2026-11#ID` in `source`, because each sheet numbers its rows from 1. December rows keep `hackmageddon#ID`.
 
 The mission that planned and tracked this work, with every decision and a timestamped log, is in `mission/`.
 
@@ -71,8 +73,9 @@ The mission that planned and tracked this work, with every decision and a timest
 - `cves`: CVE ids named in the summary. `kev_added` is the earliest date CISA added one of them to its Known Exploited Vulnerabilities list (`raw/kev/kev.json`, catalogue of 11 December 2026), and `kev_ransomware` is `Known` when CISA marks any as used in ransomware campaigns. Only advisory rows name CVEs, so these columns describe flaws, not victims.
 - `supplier_name`: tagged by hand in `build.py` (`SUPPLIER`), December only; October and November rows were not read by hand. "victim is the vendor" means the breached company is itself the supplier.
 - `group_status`: `claimed` (the group's own claim), `attributed` (a vendor or press attribution) or `n/a`.
-- `second_source`: empty, ready for vendor reports and ASD or CISA advisories.
-- `notice_sources`, `notice_date`, `notice_gap_days`, `notice_url`: the official notices or filings in `confirmations.csv` that name the victim within 90 days of the row's date, either way. Names match when they are the same after cleaning (lower case, no brackets, domain ending or legal suffix, at least 5 characters) or when every word of one is in the other, with two or more shared. `notice_sources` lists every matching source; the other three describe the nearest notice, and the gap is notice date minus row date. A leak-site claim with a match is no longer `claim_only`, and `confirmed_by_notice` is `yes` on it. `build.py` re-matches on every run, so late notices confirm older claims. On 14 December 2026, 45 rows matched: 23 claims (6 in December) and 22 rows already confirmed.
+- `second_source`: on Skylance rows, the primary source the briefing cites (the company's own notice or a news report). Empty elsewhere.
+- `source_status`: a news tracker's own status for the row. CyberSecurity Hunter says `Confirmed`, `Media report, unconfirmed` or `Alleged by threat actor` (the last is a leak-site claim, so `claim_only` is `yes`); Skylance says `Official Notice` or `Reported Incident`. Both count as confirmed incidents here, because the victim or the press has spoken.
+- `notice_sources`, `notice_date`, `notice_gap_days`, `notice_url`: the official notices or filings in `confirmations.csv` that name the victim within 90 days of the row's date, either way. Names match when they are the same after cleaning (lower case, no brackets, domain ending or legal suffix, at least 5 characters) or when every word of one is in the other, with two or more shared. `notice_sources` lists every matching source; the other three describe the nearest notice, and the gap is notice date minus row date. A leak-site claim with a match is no longer `claim_only`, and `confirmed_by_notice` is `yes` on it. `build.py` re-matches on every run, so late notices confirm older claims. On 14 December 2026, 46 rows matched: 23 claims (6 in December) and 23 rows already confirmed.
 - `notice_attack`, `notice_data_types`: the `attack` and `data_types` tags of every matching notice (see `confirmations.csv` below). They describe what the notices say, and sit beside `attack_type`, which is Hackmageddon's technique for its rows and `ransomware` for every ransomware.live row, because the group runs a ransomware leak site, not because the victim says files were encrypted.
 - `data_size`, `data_size_gb`: the size of stolen data the group states on its ransomware.live post, as written and in GB when it gives a number and unit. Hackmageddon rows take it from a ransomware.live post with the same victim name. 487 rows give a size; "Encrypted Only" (4 rows) means the group claims no theft.
 
@@ -117,4 +120,8 @@ The tags are found by keyword, not read by a person: a letter's wording can stil
 - Hackmageddon adds rows days after they are reported: between the 11 and 14 December downloads it added 124 rows dated 10 December. The last few days of any download are undercounts, so confirmed incidents on recent days will rise.
 - A ransomware.live claim is dropped as already in Hackmageddon when a Hackmageddon row has the same victim name, posted within 31 days. Names are compared in lower case with only letters and digits, a web address cut to its name (`homeinstead.co.uk` is `homeinstead`) and text after " (" or " - " dropped; masked names such as `A... F...` never match. So a few duplicates under different spellings may remain, and a victim two groups claimed within a month (Home Instead: Anubis on 14 November, lockbit5 on 7 December) becomes one row. N0n's anonymised "Company #N" rows may later reappear under a real name.
 - `records_exposed` is parsed from summary text and takes the largest number it finds. Woolworths' 10,000,000 on 8 December is the seller KrimCo's claim, not a confirmed count.
-- Sectors from ransomware.live are mapped onto ISIC letters in `RL_SECTOR`.
+- Sectors from ransomware.live are mapped onto ISIC letters in `RL_SECTOR`, and CyberSecurity Hunter's in `CSH_SECTOR` (`build_news.py`). Skylance rows have no sector.
+- Skylance lists no October incidents here, 98 in November and 243 in the first 13 days of December, so its rows lift recent months more than earlier ones. Compare months of confirmed incidents with that in mind.
+- News rows count as already present when another row has the same victim within 31 days: the same name, the name in brackets (`Retail Zoo (Boost Juice)` matches `Boost Juice`), one name starting the other (8 characters or more), or every word of one inside the other. The looser tests also need a shared country. Some duplicates under different names may remain.
+- News rows are dated by publication day in UTC, as ransomware.live is. Origin Energy told the ASX on 14 December Sydney time, which was 13 December in UTC.
+- Skylance's terms claim its text, so `build.py` keeps only facts from each briefing (organisation, date, country, badge, primary-source link) and stores none of its wording. Global briefings get a country only when the "Affected organization" line names one, or the name is in Japanese or Korean script; 78 rows have none.

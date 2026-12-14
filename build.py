@@ -1,5 +1,6 @@
 """Build incidents.csv (one row per incident) from Hackmageddon's October, November and
-December 2026 sheets and the ransomware.live listings posted from 1 October to 13 December 2026.
+December 2026 sheets and the ransomware.live listings posted from 1 October to 13 December 2026,
+then add the incidents CyberSecurity Hunter and Skylance list that neither has (build_news.py).
 
 Claim status and entry vector come from the text rule alone, the same way for every month
 (settled in the mission's "Decide how to treat months without hand tags"). December's hand
@@ -16,6 +17,8 @@ from datetime import date
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))  # python3 -I leaves the script's own folder off the path
+from build_news import from_csh, from_skylance  # noqa: E402
 RAW = HERE / "raw"
 
 COLUMNS = [
@@ -23,7 +26,7 @@ COLUMNS = [
     "claim_only", "claim_only_hand", "advisory", "entry_vector", "entry_vector_hand", "hm_initial_access", "cves", "kev_added", "kev_ransomware", "supplier_name",
     "attack_type", "records_exposed", "source", "source_url",
     "second_source", "notice_sources", "notice_date", "notice_gap_days", "notice_url", "confirmed_by_notice",
-    "notice_attack", "notice_data_types", "data_size", "data_size_gb", "summary",
+    "notice_attack", "notice_data_types", "data_size", "data_size_gb", "source_status", "summary",
 ]
 
 # Hackmageddon's monthly sheets, saved from the "CSV export" button on each timeline post.
@@ -463,6 +466,43 @@ def add_notices(rows):
             r["claim_only"] = "no"
 
 
+def name_forms(victim):
+    """Every match key for a victim: the whole name, and the part in brackets as a second name
+    ("Retail Zoo (Boost Juice)" -> "retailzoo", "boostjuice")."""
+    forms = {norm(victim)}
+    forms |= {norm(b) for b in re.findall(r"\(([^)]+)\)", victim)}
+    return {f for f in forms if len(f) >= 5}
+
+
+def same_victim(a, b):
+    """News rows against existing rows: the same victim within SAME_CLAIM_DAYS, when a name form
+    is equal, or one is the start of the other (8 characters or more, "flightcentre" and
+    "flightcentretravelgroup"), or one name's words all sit inside the other's (names_match).
+    The two looser tests also need a shared country, or a row with none stated."""
+    if abs((date.fromisoformat(a["date"]) - date.fromisoformat(b["date"])).days) > SAME_CLAIM_DAYS:
+        return False
+    fa, fb = name_forms(a["victim"]), name_forms(b["victim"])
+    if fa & fb:
+        return True
+    ca, cb = set(a["country"].split(";")), set(b["country"].split(";"))
+    if not (ca & cb or "UNKNOWN" in ca | cb):
+        return False
+    if any(x.startswith(y) or y.startswith(x) for x in fa for y in fb if min(len(x), len(y)) >= 8):
+        return True
+    return names_match(name_key(a["victim"]), name_key(b["victim"]))
+
+
+def add_news(rows):
+    """CyberSecurity Hunter, then Skylance, rows that no earlier row already has."""
+    added = {}
+    for name, found in (("cybersecurityhunter", from_csh(FIRST_DAY, LAST_DAY, entry_vector, attack_type, records)),
+                        ("skylance", from_skylance(FIRST_DAY, LAST_DAY, entry_vector, attack_type, records))):
+        new = [r for r in found if not any(same_victim(r, x) for x in rows)]
+        rows += new
+        added[name] = (len(found), len(new))
+    return added
+
+
 def main():
     hm = from_hackmageddon()
     known = {}
@@ -470,12 +510,14 @@ def main():
         if norm(r["victim"]):
             known.setdefault(norm(r["victim"]), []).append(r["date"])
     rl = from_ransomware_live(known)
-    for r in hm + rl:
+    rows = hm + rl
+    news = add_news(rows)
+    for r in rows:
         r["group"] = GROUP_ALIAS.get(r["group"].lower(), r["group"])
         r["group"] = {"INC Ransom group": "INC Ransom", "INC": "INC Ransom"}.get(r["group"], r["group"])
         r["advisory"] = "yes" if ADVISORY.search(r["victim"]) else "no"
         r["month"] = r["date"][:7]
-    rows = sorted(hm + rl, key=lambda r: (r["date"], r["source"]))
+    rows.sort(key=lambda r: (r["date"], r["source"]))
     add_kev(rows)
     add_notices(rows)
     add_data_size(rows)
@@ -484,7 +526,9 @@ def main():
         w.writeheader()
         w.writerows(rows)
     write_postings()
-    print(f"hackmageddon {len(hm)}  ransomware.live extra {len(rl)}  total {len(rows)}  "
+    print(f"hackmageddon {len(hm)}  ransomware.live extra {len(rl)}  "
+          + "  ".join(f"{k} {n} found, {a} added" for k, (n, a) in news.items())
+          + f"  total {len(rows)}  "
           f"with a notice {sum(bool(r['notice_sources']) for r in rows)}")
 
 

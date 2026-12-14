@@ -1,15 +1,15 @@
 ## Dataset
 
-1087 rows: 916 from Hackmageddon, 171 extra from ransomware.live. 853 are claim-only, 46 are campaign or advisory rows with no named victim, 188 are victim-confirmed or press-reported incidents.
+1355 rows: 916 from Hackmageddon, 171 extra from ransomware.live. 853 are claim-only, 46 are campaign or advisory rows with no named victim, 456 are victim-confirmed or press-reported incidents.
 
 ## Test 1: incidents per day
 
 | day | 01 | 02 | 03 | 04 | 05 | 06 | 07 | 08 | 09 | 10 | 11 | 12 | 13 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| all rows | 76 | 117 | 69 | 161 | 23 | 39 | 75 | 72 | 116 | 158 | 87 | 60 | 34 |
-| confirmed only | 8 | 16 | 11 | 20 | 5 | 8 | 12 | 16 | 12 | 41 | 28 | 10 | 1 |
-| AU all | 0 | 0 | 2 | 4 | 1 | 1 | 4 | 5 | 1 | 9 | 1 | 0 | 0 |
-| AU confirmed | 0 | 0 | 2 | 2 | 0 | 0 | 0 | 2 | 1 | 6 | 1 | 0 | 0 |
+| all rows | 96 | 136 | 94 | 186 | 32 | 44 | 100 | 91 | 138 | 194 | 121 | 82 | 41 |
+| confirmed only | 28 | 35 | 36 | 45 | 14 | 13 | 37 | 35 | 34 | 77 | 62 | 32 | 8 |
+| AU all | 0 | 0 | 3 | 7 | 1 | 1 | 5 | 6 | 3 | 13 | 4 | 3 | 2 |
+| AU confirmed | 0 | 0 | 3 | 5 | 0 | 0 | 1 | 3 | 3 | 10 | 4 | 3 | 2 |
 
 | group | 01 | 02 | 03 | 04 | 05 | 06 | 07 | 08 | 09 | 10 | 11 | 12 | 13 | active days |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -24,17 +24,17 @@
 
 | country | 01 | 02 | 03 | 04 | 05 | 06 | 07 | 08 | 09 | 10 | 11 | 12 | 13 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| US | 28 | 58 | 30 | 30 | 10 | 14 | 30 | 25 | 26 | 56 | 35 | 26 | 11 |
-| UNKNOWN | 12 | 15 | 16 | 26 | 2 | 6 | 13 | 6 | 10 | 5 | 8 | 5 | 1 |
-| GB | 1 | 3 | 1 | 14 | 1 | 3 | 6 | 3 | 45 | 5 | 8 | 4 |  |
-| FR | 2 | 2 |  | 28 |  |  | 1 | 1 |  | 5 | 6 | 6 | 1 |
-| DE | 3 | 6 | 2 | 6 |  |  | 2 | 7 | 6 | 7 | 3 | 2 | 2 |
-| MULTIPLE | 2 | 1 | 4 | 6 | 1 | 2 | 3 | 2 | 7 | 10 | 4 | 1 | 1 |
-| CA | 4 | 6 | 1 | 2 | 1 | 1 |  | 10 | 1 | 6 |  | 3 | 1 |
-| CH |  |  | 2 | 4 |  | 1 | 2 | 1 | 2 | 10 |  | 2 | 4 |
+| US | 28 | 58 | 31 | 30 | 10 | 14 | 30 | 25 | 26 | 56 | 35 | 27 | 11 |
+| UNKNOWN | 16 | 21 | 19 | 27 | 3 | 8 | 18 | 12 | 15 | 7 | 12 | 10 | 3 |
+| JP | 5 | 6 | 8 | 11 | 1 | 1 | 12 | 6 | 11 | 24 | 13 | 3 |  |
+| GB | 1 | 3 | 2 | 14 | 1 | 3 | 6 | 3 | 45 | 5 | 8 | 5 |  |
+| FR | 2 | 2 |  | 28 | 1 |  | 2 | 1 |  | 5 | 6 | 9 | 2 |
+| MULTIPLE | 3 | 2 | 5 | 8 | 1 | 2 | 3 | 2 | 8 | 10 | 7 | 1 | 1 |
+| DE | 3 | 7 | 2 | 7 |  |  | 2 | 7 | 6 | 8 | 4 | 2 | 2 |
+| KR | 1 | 4 | 2 | 7 | 3 | 3 | 5 | 4 | 4 | 9 | 5 | 2 |  |
 
-- Mean per day, all: 80.0 before 8 Dec, 87.8 from 8 Dec.
-- Mean per day, confirmed: 11.4 before 8 Dec, 18.0 from 8 Dec.
+- Mean per day, all: 98.3 before 8 Dec, 111.2 from 8 Dec.
+- Mean per day, confirmed: 29.7 before 8 Dec, 41.3 from 8 Dec.
 
 Largest single-hour leak-site postings (ransomware.live discovery time, UTC):
 
@@ -108,13 +108,13 @@ Health sector clusters by one group:
 
 ## Test 4: entry vectors, confirmed incidents, before and after 8 Dec
 
-| vector | 1-7 Dec (n=80) | 8-13 Dec (n=108) |
+| vector | 1-7 Dec (n=208) | 8-13 Dec (n=248) |
 |---|---|---|
-| vulnerability | 11 (14%) | 20 (19%) |
-| supplier | 12 (15%) | 16 (15%) |
-| credentials | 6 (8%) | 7 (6%) |
-| phishing | 3 (4%) | 6 (6%) |
-| unknown | 48 (60%) | 59 (55%) |
+| vulnerability | 55 (26%) | 76 (31%) |
+| supplier | 18 (9%) | 21 (8%) |
+| credentials | 13 (6%) | 10 (4%) |
+| phishing | 4 (2%) | 6 (2%) |
+| unknown | 118 (57%) | 135 (54%) |
 
 Advisory rows (exploitation seen, no named victim):
 
@@ -139,19 +139,34 @@ Australian confirmed incidents from 8 Dec:
 
 | day | victim | type | vector | supplier | records |
 |---|---|---|---|---|---|
+| 08 | St Vincent’s Hospital Melbourne | data theft | unknown |  |  |
 | 08 | Australia Post | data theft | unknown |  | 5000000 |
 | 08 | Woolworths Group (online shopping and Everyda | disruption | unknown |  | 10000000 |
+| 09 | SwanCare | data theft | supplier |  |  |
+| 09 | The Abnormal Beauty Company | data theft | supplier |  |  |
 | 09 | National Australia Bank (NAB) | DDoS | unknown |  |  |
+| 10 | Attorney-General’s Department | data theft | vulnerability |  |  |
+| 10 | Black Dog Institute | data theft | unknown |  |  |
+| 10 | James Cook University | data theft | unknown |  |  |
+| 10 | JB Hi-Fi | data theft | supplier |  |  |
 | 10 | Bunnings (Wesfarmers) | data theft | unknown |  | 70000 |
 | 10 | Boost Juice (Retail Zoo loyalty program) | data theft | supplier | unnamed loyalty program provid | 15000 |
 | 10 | 4WD Supacentre (Adventure Kings) | malware | unknown |  |  |
 | 10 | McPherson's (Manicare, Lady Jayne, Dr LeWinn' | data theft | unknown |  |  |
 | 10 | TFE Hotels | data theft | supplier | unnamed booking platform |  |
 | 10 | Queensland Department of Justice | disruption | unknown |  |  |
+| 11 | University of Sydney | data theft | unknown |  |  |
+| 11 | Virgin Australia | data theft | supplier |  |  |
+| 11 | Regional Australia Bank | data theft | unknown |  |  |
 | 11 | David Jones | data theft | unknown |  |  |
+| 12 | Tasmanian Government | disruption | unknown |  |  |
+| 12 | Yurika | disruption | unknown |  |  |
+| 12 | Queensland Rural and Industry Development Aut | data theft | unknown |  | 12 |
+| 13 | Origin Energy (1Bill) | disruption | unknown |  |  |
+| 13 | AFG | data theft | unknown |  |  |
 
 ## Test 5: claimed versus confirmed
 
-- Confirmed incidents with a named group: 30 of 188: Payouts King 2, Redwire 2, Emperador 2, CyberAv3ngers 1, Netrunner 1, Matryoshka 424 1, INC Ransom 1, Vortex 1, Leakeddata 1, N0n 1, H4x0r Laab 1, Takahashi 1, Former Polish government security services ; NSO 1, The Cabal 1, KrimCo 1, Rhysida 1, CLOUDHAZE 1, Contracon ransomware affiliate 1, CyberSuperMan and other financially motivated groups 1, Plume Castle 1, Storm-2453 1, TeamPCP 1, Agent of an ENGIE sales partner 1, Everest 1, Booba Project 1, ScarlettGroup 1, StormBamboo 1
-- Confirmed incidents with group unknown: 158
-- Confirmed incidents by sector: J - Information and communication 31; O - Public administration and defence 29; K - Financial and insurance activities 27; Q - Human health and social work activit 16; H - Transportation and storage 13; G - Wholesale and retail trade 10
+- Confirmed incidents with a named group: 30 of 456: Payouts King 2, Redwire 2, Emperador 2, CyberAv3ngers 1, Netrunner 1, Matryoshka 424 1, INC Ransom 1, Vortex 1, Leakeddata 1, N0n 1, H4x0r Laab 1, Takahashi 1, Former Polish government security services ; NSO 1, The Cabal 1, KrimCo 1, Rhysida 1, CLOUDHAZE 1, Contracon ransomware affiliate 1, CyberSuperMan and other financially motivated groups 1, Plume Castle 1, Storm-2453 1, TeamPCP 1, Agent of an ENGIE sales partner 1, Everest 1, Booba Project 1, ScarlettGroup 1, StormBamboo 1
+- Confirmed incidents with group unknown: 426
+- Confirmed incidents by sector: UNKNOWN 249; J - Information and communication 33; O - Public administration and defence 32; K - Financial and insurance activities 30; Q - Human health and social work activit 18; G - Wholesale and retail trade 17
