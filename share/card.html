@@ -1,7 +1,9 @@
 <!-- Render: "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --user-data-dir="$(mktemp -d)" --hide-scrollbars --force-device-scale-factor=1
      --window-size=1200,630 --virtual-time-budget=4000 --screenshot=card.png card.html
-     Words and figures come from the dashboard: its title, its h1, its figure-card labels, and the totals and means calcs
-     over incidents.csv (October 407 and 1,043; November 607 and 1,368; December 99 and 708; 10.1 and 9.3 a day). -->
+     Words and figures come from the dashboard: its title, the heading of the entry-vector card, and the vectors_n and
+     hygiene_n calcs over incidents.csv and hygiene-by-group.csv, read 15 Dec 2026 (456 confirmed December incidents,
+     236 with no way in named, 160 of those quiet; 126 quiet and 386 naming victims, 46% each block fake email).
+     The tiles are redrawn from those figures, not a screenshot of the page, which sits behind a sign-in. -->
 <!doctype html>
 <html lang="en-AU">
 <head>
@@ -10,38 +12,43 @@
 <style>
   * { box-sizing: border-box; margin: 0; }
   body { width: 1200px; height: 630px; overflow: hidden; position: relative;
-    background: #F5F2EA; color: #1F1E1B; font-family: "Inter", system-ui, sans-serif; }
+    background: #FFFFFF; color: #1A1A1A; font-family: "Inter", system-ui, sans-serif; }
   .text { position: absolute; left: 64px; top: 150px; width: 470px; }
-  .eyebrow { font: 600 16px/1 "Inter", sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #9A5B2E; }
+  .eyebrow { font: 600 16px/1 "Inter", sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #4A7FC1; }
   h1 { margin-top: 22px; font: 400 50px/1.1 "Source Serif 4", Georgia, serif; letter-spacing: -.01em; }
-  .lead { margin-top: 24px; font: 400 19px/1.45 "Inter", sans-serif; color: #5E5A52; }
-  .grid { position: absolute; left: 584px; top: 136px; width: 552px; display: grid; gap: 14px; }
-  .months { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-  .card { background: #FFFFFF; border: 1px solid #E2DDD1; border-radius: 12px; padding: 18px 20px;
-    box-shadow: 0 10px 28px rgba(60,45,20,.10); }
-  .m { font: 600 15px/1 "Inter", sans-serif; color: #1F1E1B; }
-  .lab { font: 400 13px/1.3 "Inter", sans-serif; color: #6F6A60; }
-  .big { font: 400 46px/1 "Source Serif 4", Georgia, serif; font-variant-numeric: tabular-nums; margin: 10px 0 4px; color: #C2410C; }
-  .small { margin-top: 14px; font: 500 20px/1 "Inter", sans-serif; font-variant-numeric: tabular-nums; color: #6F6A60; }
-  .per { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-  .per .big { color: #1F1E1B; font-size: 52px; }
-  .band { position: absolute; left: 0; right: 0; bottom: 0; height: 14px; background: linear-gradient(90deg, #C2410C, #E8A15A); }
+  .grid { position: absolute; left: 584px; top: 124px; width: 552px; display: grid; gap: 14px; }
+  .card { background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 12px; padding: 18px 20px;
+    box-shadow: 0 10px 28px rgba(26,26,26,.08); }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .lab { font: 400 15px/1.3 "Inter", sans-serif; color: #4B5563; }
+  .big { font: 400 56px/1 "Source Serif 4", Georgia, serif; font-variant-numeric: tabular-nums; margin: 10px 0 6px; }
+  .rose { color: #D1667F; } .blue { color: #4A7FC1; }
+  .head { font: 600 15px/1.3 "Inter", sans-serif; }
+  .bars { margin-top: 12px; display: grid; gap: 8px; }
+  .line { display: grid; grid-template-columns: 1fr 52px; gap: 10px; align-items: center; font: 500 16px/1 "Inter", sans-serif; }
+  .bar { height: 14px; border-radius: 3px; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .band { position: absolute; left: 0; right: 0; bottom: 0; height: 14px; background: linear-gradient(90deg, #D1667F, #8E6CC9, #4A7FC1); }
 </style>
 </head>
 <body>
   <div class="text">
     <div class="eyebrow">December breach coordination test</div>
-    <h1>Claims doubled, but confirmed incidents didn't jump</h1>
+    <h1>How attackers got in barely changed after the patch</h1>
   </div>
   <div class="grid">
-    <div class="months">
-      <div class="card"><div class="m">October</div><div class="big">407</div><div class="lab">Confirmed incidents</div><div class="small">1,043</div><div class="lab">Leak-site claims</div></div>
-      <div class="card"><div class="m">November</div><div class="big">607</div><div class="lab">Confirmed incidents</div><div class="small">1,368</div><div class="lab">Leak-site claims</div></div>
-      <div class="card"><div class="m">December, 1 to 10</div><div class="big">99</div><div class="lab">Confirmed incidents</div><div class="small">708</div><div class="lab">Leak-site claims</div></div>
+    <div class="row">
+      <div class="card"><div class="lab">Confirmed incidents with no way in named</div><div class="big rose">52%</div><div class="lab">236 of 456 in December</div></div>
+      <div class="card"><div class="lab">Of those, victim hasn't said or is still investigating</div><div class="big blue">160</div><div class="lab">incidents</div></div>
     </div>
-    <div class="per">
-      <div class="card"><div class="lab">Confirmed per day, 1 to 7 Dec</div><div class="big">10.1</div><div class="lab">Before the NemesIIS patch</div></div>
-      <div class="card"><div class="lab">Confirmed per day, 8 to 10 Dec</div><div class="big">9.3</div><div class="lab">From the patch on</div></div>
+    <div class="card">
+      <div class="head">Victims that block fake email</div>
+      <div class="bars">
+        <div class="line"><div class="bar" style="width:46%;background:#D1667F"></div><div class="num">46%</div></div>
+        <div class="lab" style="margin-top:-4px">126 that haven't said</div>
+        <div class="line"><div class="bar" style="width:46%;background:#4A7FC1"></div><div class="num">46%</div></div>
+        <div class="lab" style="margin-top:-4px">386 that named the way in</div>
+      </div>
     </div>
   </div>
   <div class="band"></div>
