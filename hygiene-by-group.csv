@@ -1,0 +1,7 @@
+region,group,victims,dmarc_enforced,dmarc_monitor_only,dmarc_missing,no_spf,own_mail_server,remote_access_name
+all,silent,126,58,51,17,13,10,34
+all,named,386,179,133,73,39,43,86
+Japan,silent,49,15,24,10,10,6,6
+Japan,named,159,43,80,36,21,13,17
+outside Japan,silent,77,43,27,7,3,4,28
+outside Japan,named,227,136,53,37,18,30,69
