@@ -31,6 +31,7 @@ python3 -I fetch/rl_groups.py 30        # ransomware.live group list and the 30 
 python3 -I fetch/csh.py 2026-10-01      # CyberSecurity Hunter's "Data breaches" feed, page by page -> raw/news/csh/
 python3 -I fetch/skylance.py 2026-10-01 2026-12-13  # Skylance's English incident briefings -> raw/news/skylance/ (about 25 minutes)
 python3 -I fetch/articles.py 2026-12-01 2026-12-13  # the news report behind each December confirmed incident with no entry vector -> raw/articles/ (needs incidents.csv from step 3, so run it after build.py, then run build_entry.py; about 5 minutes)
+python3 -I fetch/hygiene.py                # each confirmed victim's web domain and its public DNS records -> raw/hygiene/ (needs entry_vector_full from build_entry.py; about 10 minutes)
 ```
 
 The SEC asks every client to name a contact in its requests. Before running `fetch/sec.py`, replace the placeholder address in its `UA` line with your own.
@@ -53,6 +54,7 @@ On 14 December the sheets had 454, 1,372 and 916 rows. Hackmageddon keeps adding
 python3 -I build_confirmations.py       # raw/sec/ + raw/ag/ + raw/hhs/ + raw/ca-letters/ -> confirmations.csv
 python3 -I build.py                     # raw/ + raw/news/ + confirmations.csv -> incidents.csv
 python3 -I build_entry.py               # raw/news/skylance/ + raw/articles/ + confirmations.csv -> entry_vector_full and entry_unknown_why in incidents.csv
+python3 -I build_hygiene.py             # raw/hygiene/ -> hygiene-by-group.csv (email and remote-access settings, silent victims against those who named the way in)
 python3 -I analyse.py > report-data.md  # the five tests
 python3 -I build_months.py              # raw/backfill/ + raw/rl-2026-12.json -> postings-by-month.csv, monthly-claims.csv
 python3 -I build_actions.py             # raw/doj/ + postings-by-month.csv -> law-enforcement-actions.csv, law-enforcement-by-group.csv
@@ -141,3 +143,4 @@ A shared hour or victim does not show that groups work together: a group may rep
 - News rows are dated by publication day in UTC, as ransomware.live is. Origin Energy told the ASX on 14 December Sydney time, which was 13 December in UTC.
 - Skylance's terms claim its text, so `build.py` keeps only facts from each briefing (organisation, date, country, badge, primary-source link) and stores none of its wording. Global briefings get a country from the "Affected organization" line, Japanese or Korean script in the name, or else the briefing's other facts and body (see `country_note`); 13 rows have none.
 - 442 rows have no country (`UNKNOWN`): 105 with the victim's name masked, 11 that name only a region and 326 that give nothing to go on, mostly leak-site listings with no description. `build_country.py` reads only what each row carries and looks nothing up on the web.
+- `hygiene-by-group.csv` compares victims who named the way in with victims who stayed silent, using public DNS read on 15 December 2026, not on the day of each breach. Each victim's domain comes from a link its row carries or from Clearbit's company autocomplete; a spot check of 45 matches found a few wrong ones. Only counts are kept: the per-victim domains and records stay in `raw/hygiene/`, which git ignores, because a list of named companies with weak settings would point attackers at them. No victim server is contacted, and no scan or Shodan data is used.
