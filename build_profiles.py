@@ -5,7 +5,7 @@ Run from tmp/breach-dataset:  python3 -I build_profiles.py
 One row per group, for the groups fetch/rl_groups.py fetched (the busiest from 1 October to
 13 December 2026), busiest first.
 
-  claims_oct_dec_2026  posts from 1 October to 13 December 2026 (postings-by-month.csv)
+  claims_oct_dec_2026  posts from 1 October to 23 December 2026 (postings-by-month.csv)
   tracked_since        the day ransomware.live started tracking the group
   first_post           the earliest post in the group's history on ransomware.live; a leak
                        site's start, not the people's: a group that renames starts again
@@ -13,7 +13,7 @@ One row per group, for the groups fetch/rl_groups.py fetched (the busiest from 1
   months_posting       first_post to last_post, in months of 30.44 days
   posts_total          every post in the history
   posts_per_month      posts_total over months_posting (at least one month)
-  posts_last_90_days   posts from 12 September to 13 December 2026
+  posts_last_90_days   posts from 22 September to 23 December 2026
   busiest_month        the calendar month with the most posts, and its count
   top_countries        the three countries with the most posts, with counts
   top_sectors          the three sectors with the most posts, with counts
@@ -34,7 +34,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 RAW = HERE / "raw" / "rl-groups"
-CUTOFF = date(2026, 12, 13)
+CUTOFF = date(2026, 12, 23)
 
 PLAIN = [
     ("Valid Accounts", "stolen or bought logins"),

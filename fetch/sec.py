@@ -6,6 +6,7 @@ Writes raw/sec/efts-<start>-<end>.json (search hits) and raw/sec/docs/<adsh>.txt
 of each Item 1.05, 7.01 or 8.01 hit), so build.py can classify without the network.
 """
 import json
+import os
 import re
 import sys
 import time
@@ -14,7 +15,7 @@ import urllib.request
 from pathlib import Path
 
 RAW = Path(__file__).resolve().parent.parent / "raw" / "sec"
-UA = "breach-dataset research client admin@example.org"
+UA = os.environ.get("SEC_UA", "breach-dataset research client admin@example.org")  # SEC wants a real contact
 QUERIES = ['"Item 1.05"', '"cybersecurity incident"', '"unauthorized access"', '"ransomware"']
 # EDGAR search returns nothing when forms lists two forms, so each form is its own pass.
 FORMS = ("8-K", "8-K/A")

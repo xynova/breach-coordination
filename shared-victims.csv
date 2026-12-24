@@ -1,4 +1,5 @@
 victim,first_group,first_posted,groups_in_order,dates_in_order,groups,days_apart,country
+Nelson Mullins Riley & Scarborough,SilentRansomGroup,2026-10-05,SilentRansomGroup -> Syntax,2026-10-05 -> 2026-12-14,2,69,US
 Praxis EMR,insomnia,2026-10-05,insomnia -> Qilin -> pear,2026-10-05 -> 2026-12-01 -> 2026-12-09,3,65,US
 astranahealth.com,chaos,2026-10-09,chaos -> Falcon,2026-10-09 -> 2026-10-25,2,15,US
 Culinary Specialties,Play,2026-10-13,Play -> Aoqin,2026-10-13 -> 2026-11-16,2,34,US
@@ -9,6 +10,7 @@ Unilever,Whitearmor,2026-11-04,Whitearmor -> N0n,2026-11-04 -> 2026-12-09,2,34,G
 StrucSure Home Warranty,Play,2026-11-04,Play -> INC Ransom,2026-11-04 -> 2026-11-12,2,7,US
 ARTHREX,Vortex,2026-11-10,Vortex -> Inception,2026-11-10 -> 2026-12-12,2,32,US
 Toyota,BYOD,2026-11-10,BYOD -> Everest,2026-11-10 -> 2026-12-04,2,23,JP
+atlashp.com,Curious Worm,2026-11-11,Curious Worm -> BrainCipher,2026-11-11 -> 2026-12-15,2,34,
 AARP,N0n,2026-11-16,N0n -> The Gentlemen,2026-11-16 -> 2026-11-18,2,1,US
 "Henry Schein, Inc.",Inception,2026-11-17,Inception -> Vortex,2026-11-17 -> 2026-12-02,2,14,US
 "EKwiiK (EazyPay, ekwiik.com)",PixelLeaks,2026-11-18,PixelLeaks -> N0n,2026-11-18 -> 2026-11-20,2,1,KE
@@ -16,4 +18,9 @@ NVIDIA,The Gentlemen,2026-11-18,The Gentlemen -> INC Ransom,2026-11-18 -> 2026-1
 Ochsner Health,Vortex,2026-11-19,Vortex -> Redwire,2026-11-19 -> 2026-12-05,2,15,US
 Home Instead,anubis,2026-11-24,anubis -> lockbit5,2026-11-24 -> 2026-12-07,2,13,US
 Mattel,N0n,2026-11-25,N0n -> Inception,2026-11-25 -> 2026-11-26,2,0,US
+Accenture,INC Ransom,2026-12-02,INC Ransom -> N0n,2026-12-02 -> 2026-12-17,2,15,US
 Nestle,emperador,2026-12-06,emperador -> TheCabal,2026-12-06 -> 2026-12-07,2,1,CH
+Doordash,TheCabal,2026-12-07,TheCabal -> N0n,2026-12-07 -> 2026-12-23,2,16,US
+"Pentiuk, Couvreur & Kobiljak P.C.",pear,2026-12-10,pear -> The Gentlemen,2026-12-10 -> 2026-12-17,2,6,US
+ITS InfoCom,The Gentlemen,2026-12-11,The Gentlemen -> Qilin,2026-12-11 -> 2026-12-22,2,10,IN
+Stillman Law Office,insomnia,2026-12-21,insomnia -> Interlock,2026-12-21 -> 2026-12-21,2,0,US

@@ -1,5 +1,5 @@
 """Test whether ransomware groups post in the same hour, or name the same victims, more often
-than chance, from postings-by-month.csv (ransomware.live posts, 1 October to 13 December 2026).
+than chance, from postings-by-month.csv (ransomware.live posts, 1 October to 23 December 2026).
 
 Timing test. For each pair of groups with 20 or more posts, count the UTC hours in which both
 posted. The null shifts each group's whole posting history by a random whole number of days
@@ -28,7 +28,7 @@ sys.path.insert(0, str(HERE))  # python3 -I leaves the script's own folder off t
 from build import norm  # noqa: E402
 
 START = datetime(2026, 10, 1, tzinfo=timezone.utc)
-DAYS = 74  # 1 October to 13 December
+DAYS = 84  # 1 October to 23 December
 HOURS = DAYS * 24
 MIN_POSTS = 20
 CROWD = 4  # groups in one hour that make it "crowded"

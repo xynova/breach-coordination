@@ -26,7 +26,7 @@ from notice_text import SAYS_INVOLVED, attack_tags, data_tags, read_letter  # no
 from pdftext import pdf_text  # noqa: E402
 
 RAW = HERE / "raw"
-FIRST, LAST = "2026-10-01", "2026-12-14"   # notices kept: the months the incident data covers
+FIRST, LAST = "2026-10-01", "2026-12-24"   # notices kept: the months the incident data covers
 COLUMNS = ["source", "notice_date", "organisation", "ticker", "detail", "people_affected", "url",
            "attack", "data_types", "tagged_from"]
 

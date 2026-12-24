@@ -22,7 +22,7 @@ no event date is guessed.
 
 Also writes law-enforcement-by-group.csv: for each group in a primary release, and for the
 twelve groups with the most claims, its cases, the cases that only mention it, and the claims ransomware.live recorded for it
-from 1 October to 13 December 2026. Only primary releases count, and only for the groups the
+from 1 October to 23 December 2026. Only primary releases count, and only for the groups the
 case is about.
 """
 import csv
