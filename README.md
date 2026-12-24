@@ -34,7 +34,7 @@ python3 -I fetch/articles.py 2026-12-01 2026-12-13  # the news report behind eac
 python3 -I fetch/hygiene.py                # each confirmed victim's web domain and its public DNS records -> raw/hygiene/ (needs entry_vector_full from build_entry.py; about 10 minutes)
 ```
 
-The SEC asks every client to name a contact in its requests. Before running `fetch/sec.py`, replace the placeholder address in its `UA` line with your own.
+The SEC asks every client to name a contact in its requests. Before running `fetch/sec.py`, set the `SEC_UA` environment variable to a client name and your own email address.
 
 ### 2. Save Hackmageddon's sheets from a browser
 

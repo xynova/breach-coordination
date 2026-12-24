@@ -1,5 +1,5 @@
 shift,crowded_hours,groups,pairs,shared_hours,expected_hours,p,pairs_q_below_0_05,best_q,crowded_hours_n
-day,kept,45,990,431,338.5,0.0005,0,0.825,33
-day,dropped,45,990,311,279.9,0.0325,0,0.99,33
-week,kept,45,990,431,348.8,0.0005,0,0.99,33
-week,dropped,45,990,311,288.9,0.093,0,0.99,33
+day,kept,50,1225,509,412.7,0.0005,0,0.918,40
+day,dropped,50,1225,371,340.6,0.0505,0,0.918,40
+week,kept,50,1225,509,428.0,0.001,0,1.0,40
+week,dropped,50,1225,371,358.6,0.2534,0,0.612,40

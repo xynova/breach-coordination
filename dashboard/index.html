@@ -1,0 +1,823 @@
+<meta name='dash-one-writer'>
+<meta name='dash-form' content='freeform'>
+<!--octonaut-version--><div id="octonaut-version" data-version="2026-12-24 rev 1" style="position:fixed;right:12px;bottom:12px;z-index:2147483647;padding:4px 10px;border:1px solid #cbd5e1;border-radius:999px;background:#fff;color:#475569;font:14px/1.4 system-ui,sans-serif;pointer-events:none">Version 24 Dec 2026 · rev 1</div><!--/octonaut-version-->
+<style>
+html,body{background:#fff!important;color-scheme:light}
+.bx{--color-fg:#1a1a1a;--color-fg-muted:#4b5563;--color-panel:#fff;--color-bg:#fff;--color-border-line:#e5e7eb;--cds-border:#e5e7eb;--cds-surface-popover:#fff;--cds-chart-grid:#e5e7eb;--cds-chart-axis:#9ca3af;--cds-chart-muted:#9ca3af;--cds-chart-reference:#4b5563;color:var(--color-fg);background:#fff}
+.bx{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--cds-gap-xl);width:100%;max-width:1100px;box-sizing:border-box}
+.bx>*{min-width:0}
+.bx svg{max-width:100%}
+.bx h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:clamp(28px,4vw,40px);line-height:1.1;margin:0;text-wrap:balance}
+.bx h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0 0 var(--cds-gap-xs);text-wrap:balance}
+.bx p{margin:0}
+.bx-card p{max-width:none}
+.bx-lead{font-size:17px;margin-top:var(--cds-gap-sm)!important}
+.bx-muted{color:var(--color-fg);opacity:.8;font-size:14px;line-height:1.45}
+.bx-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);min-width:0;display:grid;gap:var(--cds-gap-sm);align-content:start}
+.bx-big{font-family:var(--font-anthropic-serif);font-weight:400;font-size:36px;line-height:1.1;font-variant-numeric:tabular-nums}
+.bx-chart{position:relative;min-height:300px}
+.bx-chart svg{display:block}
+.bx-chart text{font-size:14px;fill:var(--color-fg)}
+.bx-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:6px 10px;font-size:14px;white-space:nowrap;z-index:2}
+.bx-legend{display:flex;flex-wrap:wrap;gap:var(--cds-gap-md);font-size:14px}
+.bx-sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.bx-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:var(--cds-gap-lg)}
+.bx-rows{display:grid;gap:10px;min-height:220px;align-content:start}
+.bx-row{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 2.5em;gap:8px;align-items:center;font-size:14px}
+.bx-row2{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:8px;align-items:center;font-size:14px}
+.bx-lab{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bx-lab small{display:block;color:var(--color-fg);opacity:.8;font-size:14px}
+.bx-line{display:grid;grid-template-columns:minmax(0,1fr) 3em;gap:6px;align-items:center;font-size:14px}
+.bx-bar{height:12px;border-radius:3px;min-width:2px}
+.bx-num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bx-scroll{overflow-x:auto}
+.bx table{border-collapse:collapse;width:100%;font-size:14px}
+.bx th,.bx td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--color-border-line);vertical-align:top}
+.bx th{font-weight:var(--cds-font-weight-medium);color:var(--color-fg);font-size:14px}
+.bx td .bx-sub{display:block;font-size:14px;color:var(--color-fg);opacity:.8}
+.bx td.n,.bx th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bx td.d{white-space:nowrap}
+.bx details{font-size:15px}
+.bx summary{cursor:pointer;font-weight:var(--cds-font-weight-medium)}
+.bx details ul{padding-left:1.2em;margin:var(--cds-gap-sm) 0 0;display:grid;gap:6px}
+.bx-tall{max-height:520px;overflow-y:auto}
+.bx-flag{justify-self:start;display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:var(--cds-font-weight-medium);padding:2px 10px;border:1px solid var(--color-border-line);border-radius:999px;color:var(--color-fg)}
+.bx-flag span{font-size:18px;line-height:1}
+.bx-sups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22em),1fr));gap:var(--cds-gap-lg) var(--cds-gap-md);margin-top:var(--cds-gap-sm)}
+.bx-sup{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start}
+.bx-ico{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:34px;line-height:1;background:color-mix(in srgb,#4A7FC1 12%,#fff)}
+.bx-sbody{display:grid;gap:6px;align-content:start}
+.bx-sup .bx-big{font-size:40px}
+.bx-sup .bx-unit{font-size:15px;font-weight:var(--cds-font-weight-medium)}
+.bx-sup p{font-size:15px;line-height:1.45}
+.bx-sup a{font-size:14px;color:var(--color-fg)}
+.bx-batches{display:grid;gap:4px}
+.bx .bx-batch summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:baseline;font-weight:400;font-size:15px;list-style:none;padding:8px 0;border-bottom:1px solid var(--color-border-line)}
+.bx .bx-batch summary::-webkit-details-marker{display:none}
+.bx-batch summary .bx-bar{grid-column:1/-1}
+.bx-batch summary .bx-blab{grid-column:1/-1;font-size:14px}
+.bx-bh::before{content:'\25B8\00A0'}
+.bx-batch[open] .bx-bh::before{content:'\25BE\00A0'}
+.bx details ul.bx-vlist{display:block;columns:2 16em;column-gap:var(--cds-gap-lg);font-size:14px;margin:var(--cds-gap-sm) 0 var(--cds-gap-md)}
+.bx-vlist li{break-inside:avoid;margin-bottom:3px}
+.bx-chapters{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:4px 18px;padding:10px 0;background:var(--color-bg,var(--color-panel));border-bottom:1px solid var(--color-border-line);font-size:14px}
+.bx-chapters{gap:4px 6px!important}
+.bx-chapters a{color:var(--color-fg);text-decoration:none;white-space:nowrap;padding:4px 10px;border-radius:999px;transition:background-color .15s}
+.bx-chapters a.on{background:#4A7FC1;color:#fff;font-weight:var(--cds-font-weight-medium)}
+.bx-chapters a:hover,.bx-chapters a:focus-visible{text-decoration:underline}
+.bx h2.bx-part,.bx-card{scroll-margin-top:72px}
+.bx-intro{font-size:17px;line-height:1.5}
+.bx-search{font:inherit;font-size:15px;padding:6px 10px;width:100%;max-width:24em;box-sizing:border-box;border:1px solid var(--color-border-line);border-radius:var(--cds-radius);background:var(--color-panel);color:var(--color-fg)}
+.bx h3.bx-h3{font-size:15px;font-weight:var(--cds-font-weight-medium);margin:0 0 8px}
+.bx-crow{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) minmax(0,1fr);gap:8px 16px;align-items:center;font-size:14px}
+.bx-crows{display:grid;gap:8px}
+.bx-more summary{font-weight:400;font-size:15px}
+.bx-more[open] summary{margin-bottom:var(--cds-gap-sm)}
+.bx table.bx-grid td.c,.bx table.bx-grid th.c{text-align:center;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bx table.bx-grid th.c{white-space:normal;min-width:5.5em}
+.bx-mrow{display:grid;gap:5px}
+.bx-mlab{font-size:14px;font-weight:var(--cds-font-weight-medium)}
+.bx-mline{display:grid;grid-template-columns:minmax(0,1fr) 3.5em;gap:8px;align-items:center;font-size:14px}
+.bx-monthbar{display:flex;flex-wrap:wrap;gap:var(--cds-gap-sm) var(--cds-gap-md);align-items:center}
+.bx-monthbar p{flex-basis:100%}
+.bx h2.bx-part{font-family:var(--font-anthropic-serif);font-weight:400;font-size:28px;line-height:1.15;margin:var(--cds-gap-lg) 0 0;padding-top:var(--cds-gap-md);border-top:1px solid var(--color-border-line);flex-basis:100%}
+.bx-notes{margin:0;padding-left:1.1em;display:grid;gap:4px;font-size:14px;line-height:1.45;color:var(--color-fg);opacity:.8}
+.bx-tag{white-space:nowrap}
+.bx-tag small{color:var(--color-fg);opacity:.8;font-size:14px;margin-left:4px;font-variant-numeric:tabular-nums}
+.bx-tag.gap{color:var(--color-fg-muted);font-style:italic}
+.bx td.bx-minicloud{line-height:1.25;min-width:16em}
+.bx-minicloud .bx-tag{display:inline-block;margin:0 10px 2px 0;white-space:nowrap}
+.bx{--brand:#f79720}
+.bx-card{grid-template-columns:minmax(0,1fr)}
+.bx-band{height:8px;background:var(--brand);border-radius:4px}
+.bx-top{position:fixed;right:12px;bottom:56px;z-index:10;min-height:44px;padding:0 14px;font:inherit;font-size:14px;background:#fff;color:#1a1a1a;border:1px solid #d1d5db;border-radius:999px;cursor:pointer}
+.bx-top[hidden]{display:none}
+.bx-ver{position:fixed;right:12px;bottom:12px;z-index:10;font-size:14px;background:#fff;color:#1a1a1a;border:1px solid #d1d5db;border-radius:999px;padding:6px 12px}
+</style>
+<div class='bx' data-owner='Digizoo'>
+<div class='bx-band' aria-hidden='true'></div>
+<header id='top'>
+<h1>Ransomware groups named nearly twice as many victims this December as in October, and the rise in confirmed attacks after the NemesIIS patch is almost all one breach at Yotpo</h1>
+<p class='bx-lead'>From 1 to 23 December, ransomware groups named <b data-draw='num' data-source='monthly' data-field='f10_per_day' data-row='2' data-fmt='.1f' class='dash-skeleton'>—</b> victims a day on their <b>leak sites</b>, the websites where a group posts the organisations it says it attacked. In the same days of October and November they named <b data-draw='num' data-source='monthly' data-field='f10_per_day' data-row='0' data-fmt='.1f' class='dash-skeleton'>—</b> and <b data-draw='num' data-source='monthly' data-field='f10_per_day' data-row='1' data-fmt='.1f' class='dash-skeleton'>—</b> a day. Each of those names is a leak-site claim, which means the group has spoken but the victim has not.</p>
+<p class='bx-lead'>Microsoft patched a web server flaw known as NemesIIS on 8 December. Confirmed incidents, the attacks a victim or the press has reported, went from <b data-draw='num' data-source='means' data-field='confirmed_per_day' data-row='0' data-fmt='.1f' class='dash-skeleton'>—</b> a day before the patch to <b data-draw='num' data-source='means' data-field='confirmed_per_day' data-row='1' data-fmt='.1f' class='dash-skeleton'>—</b> a day after. <b data-draw='num' data-source='yotpo' data-field='victims' data-row='0' class='dash-skeleton'>—</b> of the later ones are victims of one breach at <b>Yotpo</b>, a marketing and reviews service that online shops use. Without them the figure after the patch is <b data-draw='num' data-source='yotpo' data-field='per_day_without' data-row='0' data-fmt='.1f' class='dash-skeleton'>—</b> a day, close to the figure before. Reports tie the flaw itself to a handful of named organisations, among them ExamSoft, Trend Micro and the US Department of Justice.</p>
+</header>
+<nav class='bx-chapters' aria-label='Chapters'><a href='#ch1'>1. What changed</a><a href='#ch2'>2. In bulk</a><a href='#ch3'>3. The groups</a><a href='#ch4'>4. Claims and attacks</a><a href='#ch5'>5. Close to home</a><a href='#ch6'>6. Check it yourself</a></nav>
+<h2 class='bx-part' id='ch1'>1. Something changed in December</h2>
+
+<section class='bx-card' id='months-card' data-embeddable>
+<h2>December still runs higher with the batches left out</h2>
+<p>Some ransomware groups post their victims in a <b>batch</b>, ten or more on their leak site within the same hour, which can lift a month's count without any more attacks happening. With those batches left out, December still averaged <b data-draw='num' data-source='monthly' data-field='f10_unbatched_per_day' data-row='2' data-fmt='.1f' class='dash-skeleton'>—</b> new victims a day, against <b data-draw='num' data-source='monthly' data-field='f10_unbatched_per_day' data-row='0' data-fmt='.1f' class='dash-skeleton'>—</b> in October and <b data-draw='num' data-source='monthly' data-field='f10_unbatched_per_day' data-row='1' data-fmt='.1f' class='dash-skeleton'>—</b> in November.</p>
+<p class='bx-muted'>New victims posted per day, over the first 23 days of each month</p>
+<div class='bx-legend'><span><i class='bx-sw' data-k='before'></i>All posts</span><span><i class='bx-sw' data-k='after'></i>With batches left out</span></div>
+<div class='bx-rows dash-skeleton' data-draw='monthbars' data-source='monthly' style='min-height:160px;gap:16px'></div>
+<details class='bx-more' open><summary>The numbers behind the bars, with each month's top group</summary><div class='bx-scroll'><table data-source='monthly' data-row-key='month'><thead><tr><th data-field='month'>Month</th><th class='n' data-field='f10_postings'>Posts, days 1 to 23</th><th class='n' data-field='f10_per_day'>Per day</th><th class='n' data-field='f10_unbatched_per_day'>Per day without batches</th><th class='n' data-field='f10_batch_share'>Share in batches</th><th class='n' data-field='f10_au'>Australian</th><th data-field='top_group'>Top group (its share)</th><th class='n' data-field='postings'>Whole month so far</th></tr></thead><tbody data-draw='monthtable'></tbody></table></div></details>
+<ul class='bx-notes'>
+<li>The counts come from ransomware.live, a site that tracks leak-site posts, because it is the one source that counted every month the same way.</li>
+<li>Each month shows only its first 23 days, because December has 23 days so far.</li>
+</ul>
+</section>
+<section class='bx-card' id='trend-card' data-embeddable>
+<h2>Leak-site claims and confirmed incidents have both climbed since October, though wider coverage explains part of the confirmed rise</h2>
+<p>In the seven days to <b data-draw='num' data-source='trend_n' data-field='last_day' data-row='0' class='dash-skeleton'>—</b>, groups named <b data-draw='num' data-source='trend_n' data-field='claims_last7' data-row='0' data-fmt='.1f' class='dash-skeleton'>—</b> victims a day on their leak sites, against <b data-draw='num' data-source='trend_n' data-field='claims_oct' data-row='0' data-fmt='.1f' class='dash-skeleton'>—</b> a day across October. Confirmed incidents averaged <b data-draw='num' data-source='trend_n' data-field='confirmed_last7' data-row='0' data-fmt='.1f' class='dash-skeleton'>—</b> a day that week, and the busiest week so far ended on <b data-draw='num' data-source='trend_n' data-field='confirmed_peak_day' data-row='0' class='dash-skeleton'>—</b> at <b data-draw='num' data-source='trend_n' data-field='confirmed_peak7' data-row='0' data-fmt='.1f' class='dash-skeleton'>—</b> a day. Part of that rise comes from wider coverage, because Skylance, a briefing site that is one of the sources for confirmed incidents, adds no October incidents here and far more for December than for November.</p>
+<div class='bx-legend'><span><i class='bx-sw' data-k='before'></i>Leak-site claims</span><span><i class='bx-sw' data-k='confirmed'></i>Confirmed incidents</span><span class='bx-muted'>Each bar is one day, and the line is the seven-day average</span></div>
+<div class='bx-chart dash-skeleton' data-draw='trend' data-source='trend' style='min-height:420px'></div>
+<ul class='bx-notes'>
+<li>The last two days are shaded grey because Hackmageddon is still adding rows for them.</li>
+<li>The dashed line marks the NemesIIS patch on 8 December. Point at a day to see the change from the day before.</li>
+</ul>
+</section>
+<section class='bx-card' id='vectors-card' data-embeddable>
+<h2>Attacks through a supplier more than doubled after the patch, mostly because of the breach at Yotpo</h2>
+<p>Each bar is the share of confirmed incidents with a given <b>entry vector</b>, the way the attacker got in, after reading the full report behind each one: <span data-draw='num' data-source='vectors_n' data-field='before' data-row='0' class='dash-skeleton'>—</span> incidents from 1 to 7 December and <span data-draw='num' data-source='vectors_n' data-field='after' data-row='0' class='dash-skeleton'>—</span> from 8 to 23 December. <b data-draw='num' data-source='vectors_n' data-field='unknown_share' data-row='0' class='dash-skeleton'>—</b>% still have no way in named, and in <b data-draw='num' data-source='vectors_n' data-field='quiet' data-row='0' class='dash-skeleton'>—</b> of those <b data-draw='num' data-source='vectors_n' data-field='unknown' data-row='0' class='dash-skeleton'>—</b> the victim <b>hasn't said or is still investigating</b>.</p>
+<p>Attacks through a supplier were <b data-draw='num' data-source='yotpo' data-field='supplier_before' data-row='0' class='dash-skeleton'>—</b>% of incidents before the patch and <b data-draw='num' data-source='yotpo' data-field='supplier_after' data-row='0' class='dash-skeleton'>—</b>% after. Leaving out Yotpo's victims, the later figure is <b data-draw='num' data-source='yotpo' data-field='supplier_without' data-row='0' class='dash-skeleton'>—</b>%.</p>
+<div class='bx-legend'><span><i class='bx-sw' data-k='before'></i>1 to 7 Dec</span><span><i class='bx-sw' data-k='after'></i>8 to 23 Dec</span></div>
+<div class='bx-rows dash-skeleton' data-draw='vectors' data-source='vectors'></div>
+<ul class='bx-notes'>
+<li>The build reads each row's summary first, then the longer report behind it: a Skylance briefing, an official notice, or the news story the row links to.</li>
+<li>Victim hasn't said means the report says the cause wasn't disclosed, or the victim declined to comment.</li>
+<li>Report couldn't be read means the news site refused automated reading.</li>
+</ul>
+</section>
+<section class='bx-card' id='hygiene-card' data-embeddable>
+<h2>Victims who keep quiet about the way in show no weaker security settings than those who name it</h2>
+<p>A victim that won't say how attackers got in might be hiding weak security, so this compares the public settings of <b data-draw='num' data-source='hygiene_n' data-field='silent' data-row='0' class='dash-skeleton'>—</b> confirmed victims that haven't said or are still investigating with <b data-draw='num' data-source='hygiene_n' data-field='named' data-row='0' class='dash-skeleton'>—</b> that named the way in, from 1 October to 23 December. <b data-draw='num' data-source='hygiene_n' data-field='silent_enf' data-row='0' class='dash-skeleton'>—</b>% of the quiet ones tell other mail servers to block <b>fake email</b> sent in their name, against <b data-draw='num' data-source='hygiene_n' data-field='named_enf' data-row='0' class='dash-skeleton'>—</b>% of the others, and <span data-draw='num' data-source='hygiene_n' data-field='verdict' data-row='0' class='dash-skeleton'>—</span></p>
+<p class='bx-muted'>Share of victims in each group with each setting</p>
+<div class='bx-legend'><span><i class='bx-sw' data-k='before'></i>Hasn't said or still investigating</span><span><i class='bx-sw' data-k='after'></i>Named the way in</span></div>
+<div class='bx-rows dash-skeleton' data-draw='hygienebars' data-source='hygiene_rows'></div>
+<details class='bx-more' open><summary>The counts behind the bars, for Japan and the rest of the world</summary><div class='bx-scroll'><table data-source='hygiene_table' data-row-key='key'><thead><tr><th data-field='who'>Victims compared</th><th data-field='email'>Fake email</th><th class='n' data-field='no_spf'>No allowed-sender list</th><th class='n' data-field='own_mail'>Own mail server</th><th class='n' data-field='remote'>Remote-access name</th></tr></thead><tbody data-draw='hygienetable'></tbody></table></div></details>
+<ul class='bx-notes'>
+<li>Fake email blocked means the victim's email protection record (DMARC) tells other mail servers to reject mail that fails its checks.</li>
+<li>Only reported means that record just asks mail servers to send reports.</li>
+<li>The allowed-sender list (SPF) names the servers that may send the victim's email.</li>
+<li>A remote-access name, such as vpn. or remote., shows the victim has a public login gateway, not that it is unpatched.</li>
+<li>The settings come from public internet records read on 15 and 24 December 2026, not on the day of each breach, and no victim's systems were contacted.</li>
+<li>Each victim's web address was matched by name, and a spot check found a few wrong matches.</li>
+<li>The page shows only group totals, because a list of named companies with weak settings would point attackers at them.</li>
+</ul>
+</section>
+<h2 class='bx-part' id='ch2'>2. Much of it arrived in bulk</h2>
+<p class='bx-intro'>A batch can be a group clearing a backlog of old victims or the result of one campaign, and the victims' countries and trades help tell which.</p>
+<div class='bx-sups dash-skeleton' data-draw='surprises' data-source='surprises' data-keys='batch'></div>
+<section class='bx-card' id='batches-card' data-embeddable>
+<h2>Batches whose victims share a country and a trade are the best leads to a shared way in</h2>
+<p>In <span data-draw='num' data-source='batches_n' data-field='month_label' data-row='0' class='dash-skeleton'>—</span>, <b data-draw='num' data-source='batches_n' data-field='share' data-row='0' class='dash-skeleton'>—</b>% of leak-site posts came in <b data-draw='num' data-source='batches_n' data-field='batches' data-row='0' class='dash-skeleton'>—</b> batches. <span data-draw='num' data-source='batches_n' data-field='pattern' data-row='0' class='dash-skeleton'>—</span></p>
+<div class='bx-legend'><span><i class='bx-sw' data-k='confirmed'></i>Same country, same trade</span><span><i class='bx-sw' data-k='before'></i>Same country or same trade</span><span><i class='bx-sw' data-k='claims'></i>Mixed</span></div>
+<div class='bx-batches dash-skeleton' data-draw='batches' data-source='batches'></div>
+<ul class='bx-notes'>
+<li>Open a batch to see its victims, with each one's country and trade where the data has them.</li>
+<li>Same country, same trade means one country and one trade each cover at least 60% of the batch. Same country or Same trade means only one of them does.</li>
+<li>A shared country and trade is a lead to check, not proof of one campaign.</li>
+</ul>
+</section>
+<h2 class='bx-part' id='ch3'>3. The groups are new and hard to pin down</h2>
+<p class='bx-intro'>Little is published about how many of the busiest groups break in, so their posting habits are the main clue to how they work and whether any work together.</p>
+<div class='bx-sups dash-skeleton' data-draw='surprises' data-source='surprises' data-keys='shared'></div>
+<section class='bx-card' id='groups-card' data-embeddable>
+<h2>Many of the busiest groups opened their leak sites this year, and little is published on how they get in</h2>
+<p>Of the <b data-draw='num' data-source='profiles_n' data-field='groups' data-row='0' class='dash-skeleton'>—</b> busiest groups, <b data-draw='num' data-source='profiles_n' data-field='young' data-row='0' class='dash-skeleton'>—</b> first posted in 2026, and they made <b data-draw='num' data-source='profiles_n' data-field='young_share' data-row='0' class='dash-skeleton'>—</b>% of those groups' posts from 1 October to 23 December. Published reports describe how <b data-draw='num' data-source='profiles_n' data-field='with_methods' data-row='0' class='dash-skeleton'>—</b> of the groups break in, and <b data-draw='num' data-source='profiles_n' data-field='young_no_methods' data-row='0' class='dash-skeleton'>—</b> of the groups that started this year have no such report.</p>
+<p class='bx-muted'>Each dot is one group, placed by when its current leak site opened and how many victims it posted from 1 October to 23 December. Point at a dot for its name.</p>
+<div class='bx-chart dash-skeleton' data-draw='groupdots' data-source='profiles' style='min-height:360px'></div>
+<details class='bx-more' open><summary>All 30 groups, with how they get in and US law enforcement</summary><div class='bx-scroll bx-tall'><table data-source='profiles' data-row-key='group'><thead><tr><th data-field='group'>Group</th><th class='n' data-field='claims'>Posts, 1 Oct to 23 Dec</th><th data-field='first_post'>Leak site</th><th data-field='gets_in'>How it gets in, and tools</th><th data-field='law'>US law enforcement since 2025</th></tr></thead><tbody data-draw='profiles'></tbody></table></div></details>
+<ul class='bx-notes'>
+<li>The US Justice Department has announced cases against <span data-draw='num' data-source='groups_law' data-field='with_action' data-row='0' class='dash-skeleton'>—</span> of the 30 since January 2025: <span data-draw='num' data-source='groups_law' data-field='actioned' data-row='0' class='dash-skeleton'>—</span>.</li>
+<li>Most US arrests and sentences in that time were of groups that posted no victims this quarter: <span data-draw='num' data-source='groups_law' data-field='quiet' data-row='0' class='dash-skeleton'>—</span>.</li>
+<li>How a group gets in comes from published reports about the group in general, not about any one attack.</li>
+</ul>
+</section>
+<section class='bx-card' id='coord-card' data-embeddable>
+<h2>Posting times show no two groups working in step, and only one pair shares more than one victim</h2>
+<p>The <b data-draw='num' data-source='coord_n' data-field='pairs' data-row='0' class='dash-skeleton'>—</b> pairs among the <b data-draw='num' data-source='coord_n' data-field='groups' data-row='0' class='dash-skeleton'>—</b> busiest groups posted in the same hour <b data-draw='num' data-source='coord_n' data-field='shared' data-row='0' class='dash-skeleton'>—</b> times from 1 October to 23 December, against about <b data-draw='num' data-source='coord_n' data-field='expected' data-row='0' data-fmt='.0f' class='dash-skeleton'>—</b> by chance. Most of that excess falls in <b data-draw='num' data-source='coord_n' data-field='crowded' data-row='0' class='dash-skeleton'>—</b> <b>crowded hours</b>, when four or more groups posted at once. Without them the gap shrinks to <b data-draw='num' data-source='coord_n' data-field='shared_dropped' data-row='0' class='dash-skeleton'>—</b> against about <b data-draw='num' data-source='coord_n' data-field='expected_dropped' data-row='0' data-fmt='.0f' class='dash-skeleton'>—</b>, and no single pair stands out.</p>
+<p class='bx-muted'>Hours in which two groups both posted, added up over every pair</p>
+<div class='bx-legend'><span><i class='bx-sw' data-k='before'></i>Seen</span><span><i class='bx-sw' data-k='claims'></i>Expected by chance</span></div>
+<div class='bx-rows dash-skeleton' data-draw='coordbars' data-source='coord_n' style='min-height:120px;gap:16px'></div>
+<p><b data-draw='num' data-source='shared_n' data-field='victims' data-row='0' class='dash-skeleton'>—</b> victims were posted by more than one group, mostly big brands claimed weeks apart, which fits a group reposting an old leak as well as two groups working together. <b data-draw='num' data-source='shared_n' data-field='repeat_pairs' data-row='0' class='dash-skeleton'>—</b> are the only pair to share more than one victim.</p>
+<details class='bx-more' open><summary>Every victim posted by more than one group</summary><div class='bx-scroll'><table data-source='shared_list' data-row-key='victim'><thead><tr><th data-field='first_posted'>First posted</th><th data-field='victim'>Victim</th><th data-field='groups'>Groups, in posting order</th><th class='n' data-field='days_apart'>Days apart</th><th data-field='country'>Country</th></tr></thead><tbody data-draw='shared'></tbody></table></div></details>
+<ul class='bx-notes'>
+<li>The crowded hours spread their posts across the hour, so they don't look like ransomware.live catching up after a pause.</li>
+<li>A shared hour or victim can also come from groups renting the same ransomware, or one group making a false claim.</li>
+<li>These are leads for someone who can compare servers, code or stolen files, not proof of a link.</li>
+</ul>
+</section>
+<h2 class='bx-part' id='ch4'>4. A claim is not the same as an attack</h2>
+<p class='bx-intro'>Most rows on this page are a group's word only, and official notices turn a few of them into confirmed attacks.</p>
+<div class='bx-sups dash-skeleton' data-draw='surprises' data-source='surprises' data-keys='records,notice'></div>
+<section class='bx-card' id='notices-card' data-embeddable>
+<h2>A few leak-site claims now have an official notice behind them</h2>
+<p><b data-draw='num' data-source='notices_n' data-field='claims' data-row='0' class='dash-skeleton'>—</b> leak-site claims from 1 October to 23 December name a victim that an official notice also names, within 90 days before or after the claim. An <b>official notice</b> here is a US regulator's breach notice or a company's filing with the SEC, the US market regulator, so the dashboard counts each match as a confirmed incident. In <b data-draw='num' data-source='notices_n' data-field='notice_first' data-row='0' class='dash-skeleton'>—</b> of them, the notice came out before the group posted its claim.</p>
+<div class='bx-legend'><span><i class='bx-sw' data-k='confirmed'></i>Victim spoke first</span><span><i class='bx-sw' data-k='before'></i>Group spoke first</span></div>
+<div class='bx-chart dash-skeleton' data-draw='noticegaps' data-source='notice_matches'></div>
+<details class='bx-more' open><summary>Every match, with the notice's source</summary><div class='bx-scroll'><table data-source='notice_matches' data-row-key='victim'><thead><tr><th data-field='date'>Claimed</th><th data-field='victim'>Victim</th><th data-field='country'>Country</th><th data-field='group'>Group</th><th data-field='sources'>Notice from</th><th data-field='notice_date'>Nearest notice</th></tr></thead><tbody data-draw='notices'></tbody></table></div></details>
+<ul class='bx-notes'>
+<li>The notices come from the SEC, the California and Washington attorneys-general and the US health department, read on 24 December 2026, except the company filings and the health department's list, read on 14 December.</li>
+<li>These sources cover only US companies and residents, and some publish weeks late, so more claims will match later.</li>
+</ul>
+</section>
+<section class='bx-card' id='countries-card' data-embeddable>
+<h2>Victims span many countries, but confirmed incidents cluster in a few</h2>
+<p>Victims in <b data-draw='num' data-source='countries_n' data-field='countries' data-row='0' class='dash-skeleton'>—</b> countries appear from 1 to 23 December, and <b data-draw='num' data-source='countries_n' data-field='with_confirmed' data-row='0' class='dash-skeleton'>—</b> of those countries have at least one confirmed incident. The bars compare the 12 countries with the most rows, with claims and confirmed incidents each on their own scale, so a long grey bar beside a short coloured one means a country that groups name often but few victims there have spoken.</p>
+<div class='bx-crows dash-skeleton' data-draw='countrybars' data-source='countries' style='min-height:300px'></div>
+<ul class='bx-notes'>
+<li><span data-draw='num' data-source='country_gaps' data-field='unknown' data-row='0' class='dash-skeleton'>—</span> rows have no country: <span data-draw='num' data-source='country_gaps' data-field='withheld' data-row='0' class='dash-skeleton'>—</span> where the group hid the victim's name, <span data-draw='num' data-source='country_gaps' data-field='region' data-row='0' class='dash-skeleton'>—</span> naming only a region, and <span data-draw='num' data-source='country_gaps' data-field='not_stated' data-row='0' class='dash-skeleton'>—</span> with nothing at all.</li>
+<li>An incident that names two countries counts once for each.</li>
+</ul>
+<details class='bx-more' open><summary>Every country, with advisories and confirmed incidents before and after the patch</summary><div class='bx-scroll bx-tall'><table data-source='countries' data-row-key='code'><thead><tr><th data-field='country'>Country</th><th class='n' data-field='rows'>All rows (share)</th><th class='n' data-field='claims'>Leak-site claims</th><th class='n' data-field='advisories'>Advisories</th><th class='n' data-field='confirmed'>Confirmed</th><th class='n' data-field='confirmed_1_7'>Confirmed 1 to 7 Dec</th><th class='n' data-field='confirmed_8_10'>Confirmed 8 to 23 Dec</th></tr></thead><tbody data-draw='countries'></tbody></table></div></details>
+</section>
+<h2 class='bx-part' id='ch5'>5. Close to home</h2>
+<p class='bx-intro'>Australian victims are a small share of the total, but one group listed a run of Australian health and care organisations within about two weeks.</p>
+<div class='bx-sups dash-skeleton' data-draw='surprises' data-source='surprises' data-keys='dataleaks'></div>
+<section class='bx-card' id='au-card' data-embeddable>
+<span class='bx-flag'><span aria-hidden='true'>🇦🇺</span> Australia only</span>
+<h2>One supplier, Yotpo, is behind many of Australia's December incidents</h2>
+<p>Victims or the press confirmed <b data-draw='num' data-source='au_summary' data-field='incidents' data-row='0' class='dash-skeleton'>—</b> Australian incidents from 1 to 23 December. The reports for <b data-draw='num' data-source='au_summary' data-field='stated_vector' data-row='0' class='dash-skeleton'>—</b> say how the attacker got in, and <b data-draw='num' data-source='au_summary' data-field='via_supplier' data-row='0' class='dash-skeleton'>—</b> say the attacker came through a <b>third-party platform</b>, a service run by another company. <b data-draw='num' data-source='yotpo' data-field='au' data-row='0' class='dash-skeleton'>—</b> of them name the same one, <b>Yotpo</b>, a marketing and reviews service that online shops use, and <b data-draw='num' data-source='yotpo' data-field='au_bazaarvoice' data-row='0' class='dash-skeleton'>—</b> name Bazaarvoice, a product review service.</p>
+<h3 class='bx-h3'><span data-draw='num' data-source='au_summary' data-field='sensitive' data-row='0' class='dash-skeleton'>—</span> exposed health, ID or money details, which are harder to change than an email address</h3>
+<p class='bx-muted'>Each bar counts the Australian confirmed incidents whose report names that kind of data. One incident can expose several kinds.</p>
+<div class='bx-legend'><span><i class='bx-sw' data-k='confirmed'></i>Health, ID or money</span><span><i class='bx-sw' data-k='before'></i>Other details</span><span><i class='bx-sw' data-k='claims'></i>Not described yet</span></div>
+<div class='bx-rows dash-skeleton' data-draw='auexposed' data-source='au_exposed'></div>
+<details class='bx-more' open><summary>Every Australian incident, with how the attacker got in</summary><div class='bx-scroll'><table data-source='au_dec' data-row-key='victim'><thead><tr><th data-field='date'>Date</th><th data-field='victim'>Victim</th><th data-field='attack_type'>What happened, and what was exposed</th><th data-field='entry_vector'>How the attacker got in</th><th class='n' data-field='records'>Records</th></tr></thead><tbody data-draw='au'></tbody></table></div></details>
+<ul class='bx-notes'>
+<li>"Not described yet" means the report names no kind of data, not that nothing was taken.</li>
+<li>Each victim's name in the table links to the report it comes from.</li>
+</ul>
+</section>
+<section class='bx-card' id='suppliers-card' data-embeddable>
+<h2>Supplier links are tagged by hand only up to 13 December</h2>
+<p class='bx-muted'>Each row is a supplier that a confirmed report names or describes, tagged by hand from the report text, with the victims linked to it. Victims reported after 13 December are not tagged yet. accesso, the company named in the original plan for this study, is not in the table, but reports added since name it for two victims: Legoland Korea Resort and SeaLife Busan Aquarium.</p>
+<div class='bx-scroll'><table data-source='suppliers' data-row-key='supplier'><thead><tr><th data-field='supplier'>Supplier</th><th class='n' data-field='victims'>Rows</th><th data-field='names'>Victims</th></tr></thead><tbody data-draw='suppliers'></tbody></table></div>
+</section>
+<h2 class='bx-part' id='ch6'>6. Check it yourself</h2>
+<p class='bx-intro'>Pick a month to see its days, its sectors and every row in it, and search for any victim, group, country or kind of data.</p>
+<div class='bx-monthbar' id='month-bar'>
+<label class='bx-muted' for='month-pick'>Showing</label>
+<select id='month-pick' class='dash-select' data-draw='monthpick' data-source='month_list' aria-label='Month'></select>
+<p class='bx-muted bx-na' hidden>Hackmageddon logged far fewer leak-site claims in October than in later months, so compare months with the monthly bars in chapter 1 rather than with the counts below.</p>
+</div>
+<section class='bx-card' id='daily-card' data-embeddable>
+<h2>Leak-site claims cause most of the swings from one day to the next</h2>
+<p>Each bar is one day of the month picked above, split into confirmed incidents, advisories and leak-site claims. About <b data-draw='num' data-source='daily_n' data-field='claims_share' data-row='0' class='dash-skeleton'>—</b>% of the change from one day to the next comes from <b>leak-site claims</b>, because groups post victims in bursts while confirmed incidents arrive more evenly. The busiest day was <b data-draw='num' data-source='daily_n' data-field='busy_day' data-row='0' class='dash-skeleton'>—</b>, with <b data-draw='num' data-source='daily_n' data-field='busy_total' data-row='0' class='dash-skeleton'>—</b> rows, <b data-draw='num' data-source='daily_n' data-field='busy_claims' data-row='0' class='dash-skeleton'>—</b> of them claims.</p>
+<div class='bx-legend'><span><i class='bx-sw' data-k='confirmed'></i>Confirmed incident</span><span><i class='bx-sw' data-k='advisory'></i>Advisory, no named victim</span><span><i class='bx-sw' data-k='claims'></i>Leak-site claim</span></div>
+<div class='bx-chart dash-skeleton' data-draw='daily' data-source='daily'></div>
+<ul class='bx-notes'>
+<li>Every row counts on the day it was reported or posted, often days after the attack.</li>
+<li>In December, the dashed line marks 8 December, when Microsoft patched NemesIIS, a flaw in its web server software.</li>
+</ul>
+</section>
+<section class='bx-card' id='sectors-card' data-embeddable>
+<h2>In most sectors, many different groups share the victims</h2>
+<p>In <b data-draw='num' data-source='sector_grid_n' data-field='spread' data-row='0' class='dash-skeleton'>—</b> of the <b data-draw='num' data-source='sector_grid_n' data-field='sectors' data-row='0' class='dash-skeleton'>—</b> sectors with the most incidents this month, no single group has more than a third of them. Each row is a sector and each column one of the busiest groups in those sectors, and a darker cell means that group has a bigger share of the sector.</p>
+<div class='bx-scroll dash-skeleton' data-draw='sectorgrid' data-source='sector_grid'></div>
+<details class='bx-more' open><summary>Every sector's group count, concentration and countries</summary><div class='bx-scroll'><table data-source='sectors' data-row-key='sector'><thead><tr><th data-field='sector'>Sector</th><th class='n' data-field='rows'>Incidents</th><th class='n' data-field='groups'>Groups</th><th data-field='top_group'>Top group (its incidents)</th><th class='n' data-field='concentration'>Concentration</th><th data-field='countries'>Countries</th></tr></thead><tbody data-draw='sectors'></tbody></table></div></details>
+<ul class='bx-notes'>
+<li>Only incidents that name both a group and a sector count.</li>
+<li>Concentration, in the table, runs from near 0 when many groups share a sector to 1 when one group has all of it.</li>
+</ul>
+<p class='bx-dec'>One December finding needs checking against another source: <span data-draw='multi' data-source='multi_claimed' class='dash-skeleton'>—</span>.</p>
+</section>
+<section class='bx-card' id='all-card' data-embeddable>
+<h2>Every incident in the month, searchable by name</h2>
+<p>All <b data-draw='num' data-source='totals_month' data-field='rows' data-row='0' class='dash-skeleton'>—</b> rows in the month are listed here, newest first. Confirmed incidents also say what data the report names as exposed. Type part of a victim, group or country name, or a kind of data such as Medicare or passport, to find rows.</p>
+<input id='all-search' class='bx-search' type='search' placeholder='For example Monash IVF' aria-label='Search incidents by victim, group or country'>
+<div class='bx-scroll bx-tall'><table data-source='all_rows' data-row-key='key'><thead><tr><th data-field='date'>Date</th><th data-field='victim'>Victim</th><th data-field='kind'>What it is, and what was exposed</th><th data-field='country'>Country</th><th data-field='group'>Group</th></tr></thead><tbody data-draw='allrows'></tbody></table></div>
+</section>
+<details id='method' open>
+<summary>How this was built, and what it cannot show</summary>
+<ul>
+<li>A leak-site claim is a row whose only evidence is a post on a group's leak site or on a criminal forum. An advisory reports attacks on a product's flaw without naming a victim.</li>
+<li>December comes from two downloads made on 24 December 2026: Hackmageddon's December timeline sheet (<span data-draw='num' data-source='sources_n' data-field='hackmageddon' data-row='0'>—</span> rows) and ransomware.live's December victims (<span data-draw='num' data-source='sources_n' data-field='rl_total' data-row='0'>—</span>). The build added the <span data-draw='num' data-source='sources_n' data-field='rl_added' data-row='0'>—</span> ransomware.live claims that Hackmageddon lacked, matching them by victim name.</li>
+<li>October and November join the two sources the same way, using the CSV file that each month's Hackmageddon timeline post offers. The build leaves a ransomware.live claim out when Hackmageddon already has the same victim within 31 days.</li>
+<li>Two news trackers add incidents that companies or the press announced before Hackmageddon listed them, such as PostHog and Origin Energy's 1Bill. CyberSecurity Hunter covers Australia and New Zealand and added <span data-draw='num' data-source='sources_n' data-field='csh_added' data-row='0'>—</span> December rows. Skylance's incident briefings cover the world, mostly company notices, and added <span data-draw='num' data-source='sources_n' data-field='skylance_added' data-row='0'>—</span>. The build adds a row only when no other source has the same victim within 31 days, and dates it by the day it was published, in UTC. Skylance lists no October incidents here and far more for December than for November, so its rows lift recent months more than earlier ones.</li>
+<li>A text rule decides whether each row is a leak-site claim, in every month, so the months compare fairly. In December a person reading two rows (the Alduin batch and The Cabal's Nestle claim) called them claims, but the dashboard counts them as the rule says and keeps the hand reading in the data only.</li>
+<li>When a source gives no country, the build reads one from the row itself: a Skylance briefing that names one country, a summary that gives an address or says "based in", or a web address ending in a country code such as .de. Country names that describe the attacker, such as "a North Korean campaign", don't count. The column country_note in the data says which rule filled each row, and the build looks nothing up on the web.</li>
+<li>The build runs the notice match again on every rebuild, so a notice that arrives late can still confirm an older claim.</li>
+<li>Entry vector comes from the technique and summary each report gives. The dashboard ignores Hackmageddon's MITRE column (a code for the attack technique), because for <span data-draw='num' data-source='profile' data-field='one_code' data-row='0'>—</span> of <span data-draw='num' data-source='profile' data-field='groups' data-row='0'>—</span> groups with claims it gives every victim the same code. So the column records each group's usual method rather than evidence from each attack.</li>
+<li>Where a confirmed incident's summary names no way in, the build reads the longer report behind it: the Skylance briefing's vector line, the attack the nearest official notice describes, or the news story the row links to, read on 15 and 24 December 2026. In a news story only sentences about how access was gained count, and sentences that give advice, speculate or describe an earlier incident are skipped. 30 of the 232 news stories couldn't be read, 25 because the site refused automated reading.</li>
+<li>Microsoft patched NemesIIS on 8 December 2026, according to the security firm Akamai, and Hackmageddon records attempts to exploit it on 9 December. That day CISA added the flaw (CVE-2026-142748, code injection in ASP.NET's dynamic compilation, reached through IIS) to its Known Exploited Vulnerabilities list, the record of flaws attackers are known to use. CISA marked it as used in ransomware campaigns. ExamSoft names it as the way in for an outage that began on 9 December.</li>
+<li>A leak-site post counts in the month it appeared, not the month the group says the attack happened. ransomware.live files posts by attack date, and about one in ten shows up a month later, so the build reads its August to December files and drops repeats.</li>
+<li>In the daily trend, claims count on the day the post appeared and confirmed incidents on the day they were reported. Each source behind confirmed incidents covers some months more fully than others.</li>
+<li>In the batches card, countries come from ransomware.live and trades from the matching row in the incidents data, so victims listed only by web address often have no trade. Times show in your own time zone.</li>
+<li>A group's leak site date is when its current site started. A group that renames starts again from zero, so lockbit5 is a new LockBit site.</li>
+<li>The timing test covers the groups with 20 or more posts. It compares the hours each pair shared with 2,000 reshuffles that move each group's whole history by whole days, which keeps each group's habits but breaks any link between groups. Moving by whole weeks gives the same conclusion. The times appear to be when ransomware.live's scraper saw each post.</li>
+<li>A claim and a notice match when the names are the same once endings such as Inc are dropped, or when every word of one appears in the other and they share at least two.</li>
+<li>IronSights' Australian breach tracker refused automated downloads, so its entries are not included.</li>
+<li>Public lists like these rarely show signs that groups work together, such as shared servers, tools or crypto wallets, or posts timed closely across groups. Finding those needs reports from ASD (the Australian Signals Directorate), CISA or security firms.</li>
+</ul>
+</details>
+</div>
+<script>
+{
+dash.calc('inc_dec', {inputs: ['incidents'], title: 'Incidents in December', description: 'Rows from 1 to 23 December 2026, for the cards about the NemesIIS patch, Australia and suppliers.', fn: (incidents) => incidents.filter((r) => r.month === '2026-12')});
+dash.calc('inc_month', {inputs: ['incidents'], title: 'Incidents in the chosen month', description: 'Rows in the month picked in chapter 6. Each month merges Hackmageddon with the ransomware.live claims it lacks.', fn: (incidents) => { const month = dash.params().month || '2026-12'; return incidents.filter((r) => r.month === month); }});
+dash.calc('month_list', {inputs: ['incidents'], title: 'Months in the data', description: 'Each month that has rows, for the month picker.', fn: (incidents) => [...new Set(incidents.map((r) => r.month))].sort().reverse().map((month) => ({month, label: new Date(month + '-15T00:00:00Z').toLocaleString('en-AU', {month: 'long', year: 'numeric', timeZone: 'UTC'})}))});
+const conf = (r) => r.claim_only === 'no' && r.advisory === 'no';
+const flag = (c) => /^[A-Z]{2}$/.test(c || '') ? String.fromCodePoint(...[...c].map((ch) => 127397 + ch.charCodeAt(0))) + ' ' : '';
+dash.calc('totals_month', {inputs: ['inc_month'], title: 'Rows in the chosen month', description: 'How many rows the month picked in chapter 6 holds.', fn: (incidents) => [{rows: incidents.length}]});
+dash.calc('daily', {inputs: ['inc_month'], title: 'Incidents per day', description: 'Each day split into confirmed incidents, advisories and leak-site claims.', fn: (incidents) => { const days = [...new Set(incidents.map((r) => r.date))].sort(); return days.map((date) => { const t = incidents.filter((r) => r.date === date); const claims = t.filter((r) => r.claim_only === 'yes').length; const advisory = t.filter((r) => r.claim_only === 'no' && r.advisory === 'yes').length; return {date, confirmed: t.length - claims - advisory, advisory, claims, total: t.length}; }); }});
+dash.calc('daily_n', {inputs: ['daily'], title: 'Daily swings, in brief', description: 'Share of the day-to-day change that comes from leak-site claims rather than confirmed incidents (sum of absolute daily changes), and the busiest day with its rows and claims, in the month picked in chapter 6.', fn: (rows) => { let c = 0, f = 0; for (let i = 1; i < rows.length; i++) { c += Math.abs(rows[i].claims - rows[i - 1].claims); f += Math.abs(rows[i].confirmed - rows[i - 1].confirmed); } const busy = d3.greatest(rows, (r) => r.total) || {}; return [{claims_share: c + f ? Math.round(c * 100 / (c + f)) : 0, busy_day: busy.date ? d3.utcFormat('%-d %B')(new Date(busy.date + 'T00:00:00Z')) : '—', busy_total: busy.total || 0, busy_claims: busy.claims || 0}]; }});
+dash.calc('means', {inputs: ['inc_dec'], title: 'Incidents per day, before and after 8 Dec', description: 'Mean per day for 1 to 7 December and for 8 to 23 December 2026.', fn: (incidents) => { const per = (lo, hi) => { const t = incidents.filter((r) => r.date >= lo && r.date <= hi); const days = new Set(t.map((r) => r.date)).size; const n = t.filter((r) => r.claim_only === 'no' && r.advisory === 'no').length; return {confirmed_per_day: Math.round(n * 10 / days) / 10, all_per_day: Math.round(t.length * 10 / days) / 10}; }; return [{period: '1 to 7 Dec', ...per('2026-12-01', '2026-12-07')}, {period: '8 to 23 Dec', ...per('2026-12-08', '2026-12-23')}]; }});
+const TRADE = {'Wholesale and retail trade': 'retail and wholesale', 'Human health and social work activities': 'health and social care', 'Professional, scientific and technical activities': 'professional services', 'Information and communication': 'IT and media', 'Financial and insurance activities': 'finance and insurance', 'Public administration and defence': 'government', 'Transportation and storage': 'transport and logistics', 'Electricity, gas, steam and air conditioning supply': 'energy', 'Accommodation and food service activities': 'hospitality', 'Arts, entertainment and recreation': 'arts and recreation', 'Agriculture, forestry and fishing': 'agriculture', 'Administrative and support service activities': 'business support', 'Other service activities': 'other services', 'Other Service Activities': 'other services', 'Real estate activities': 'real estate', 'Mining and quarrying': 'mining', 'Water supply; sewerage, waste management and remediation activities': 'water and waste', 'Activities of extraterritorial organizations and bodies': 'international bodies', 'Manufacturing': 'manufacturing', 'Education': 'education', 'Construction': 'construction'};
+const theOf = (n) => /^(United |Netherlands|Philippines|Czech|Dominican|Bahamas|Gambia)/.test(n) ? 'the ' + n : n;
+dash.calc('batches', {inputs: ['months_postings', 'incidents'], title: 'Batches of posts', description: 'Every batch in December 2026: ten or more victims one group posted on its leak site within one UTC hour. For each: first and last post time, the victims with country (from ransomware.live) and trade (the sector of the incident row with the same victim name that month), the largest country and trade with their counts, and a label: same country and trade when one country and one trade each cover at least 60% of the victims, same country or same trade when only one does, mixed otherwise.', fn: (mp, incidents) => {
+  const month = '2026-12';
+  const dn = new Intl.DisplayNames(['en'], {type: 'region'}); const cn = (c) => { if (!c) return ''; try { return dn.of(c) || c; } catch (e) { return c; } };
+  const key = (s) => String(s).toLowerCase().replace(/[^a-z0-9]/g, '');
+  const sec = new Map(); for (const r of incidents) { if (r.month !== month) continue; const t = TRADE[String(r.sector || '').split(' - ').pop()]; const k = key(r.victim); if (t && !sec.has(k)) sec.set(k, t); }
+  return d3.groups(mp.filter((p) => p.month === month), (p) => p.group + '|' + p.discovered_utc.slice(0, 13)).filter(([, v]) => v.length >= 10).map(([k, v]) => {
+    const group = k.split('|')[0], times = v.map((p) => p.discovered_utc).sort(), n = v.length;
+    const list = v.map((p) => ({victim: p.victim, country: cn(p.country), code: p.country, trade: sec.get(key(p.victim)) || ''})).sort((a, b) => a.victim.localeCompare(b.victim));
+    const top = (f) => { const c = d3.rollups(list.filter((x) => x[f]), (w) => w.length, (x) => x[f]).sort((a, b) => b[1] - a[1]); return {name: c.length ? c[0][0] : '', n: c.length ? c[0][1] : 0, distinct: c.length}; };
+    const tc = top('country'), ts = top('trade'), oneC = tc.n / n >= 0.6, oneS = ts.n / n >= 0.6;
+    const label = oneC && oneS ? 'Same country, same trade' : oneC ? 'Same country' : oneS ? 'Same trade' : 'Mixed';
+    const parts = [oneC ? tc.n + ' in ' + theOf(tc.name) : tc.distinct + (tc.distinct === 1 ? ' country' : ' countries'), oneS ? ts.n + ' in ' + ts.name : ts.distinct ? 'the largest trade, ' + ts.name + ', has ' + ts.n : 'trades not known'];
+    return {group, start: times[0], end: times[times.length - 1], victims: n, label, rank: oneC && oneS ? 3 : oneC || oneS ? 2 : 1, parts: parts.join(', '), top_country: tc.name, top_country_n: tc.n, top_trade: ts.name, top_trade_n: ts.n, list};
+  }).sort((a, b) => b.victims - a.victims || a.start.localeCompare(b.start));
+}});
+dash.calc('batches_n', {inputs: ['batches', 'months_postings'], title: 'Batches, in brief', description: 'In December 2026: the share of leak-site posts that came in batches, how many batches, and the largest batch whose victims share both a country and a trade.', fn: (b, mp) => {
+  const month = '2026-12'; const total = mp.filter((p) => p.month === month).length; const best = d3.greatest(b.filter((r) => r.rank === 3), (r) => r.victims);
+  return [{month_label: new Date(month + '-15T00:00:00Z').toLocaleString('en-AU', {month: 'long', year: 'numeric', timeZone: 'UTC'}), share: total ? Math.round(d3.sum(b, (r) => r.victims) * 100 / total) : 0, batches: b.length, pattern: best ? 'When most of a batch’s victims share a country and a trade, they may have been reached the same way, such as through one supplier. The clearest case this month is ' + best.group + '’s batch on ' + d3.utcFormat('%-d %B')(new Date(best.start)) + ': ' + best.top_trade_n + ' of its ' + best.victims + ' victims are in ' + best.top_trade + ', and ' + best.top_country_n + ' are in ' + theOf(best.top_country) + '.' : 'No batch this month has most of its victims in one country and one trade, so none points to a shared way in.'}];
+}});
+const vkey = (r) => { const v = r.entry_vector_full || r.entry_vector; return v === 'unknown' ? 'why:' + (r.entry_unknown_why || 'not read') : v; };
+const VROWS = [['vulnerability', 'Software flaw', 'named'], ['supplier', 'Through a supplier', 'named'], ['credentials', 'Stolen logins', 'named'], ['phishing', 'Phishing', 'named'], ['why:not disclosed', 'Victim hasn’t said', 'unknown'], ['why:still investigating', 'Victim still investigating', 'unknown'], ['why:not stated', 'Report doesn’t mention it', 'unknown'], ['why:not read', 'Report couldn’t be read', 'unknown']];
+dash.calc('vectors', {inputs: ['inc_dec'], title: 'Entry vectors of confirmed incidents', description: 'Percent of confirmed incidents by entry vector after reading the full report (entry_vector_full), 1 to 7 Dec and 8 to 23 Dec. Incidents still unknown are split by entry_unknown_why: not disclosed, still investigating, not stated, not read.', fn: (incidents) => { const c = incidents.filter(conf); const b = c.filter((r) => r.date < '2026-12-08'); const a = c.filter((r) => r.date >= '2026-12-08'); return VROWS.map(([vector, label, group]) => { const nb = b.filter((r) => vkey(r) === vector).length; const na = a.filter((r) => vkey(r) === vector).length; return {vector, label, group, before: nb, after: na, before_share: Math.round(nb * 100 / b.length), after_share: Math.round(na * 100 / a.length)}; }); }});
+dash.calc('vectors_n', {inputs: ['inc_dec'], title: 'Entry vectors, in brief', description: 'Confirmed incidents from 1 to 7 Dec and from 8 to 23 Dec, how many still have no entry vector after reading the full report, their share, and how many of those the victim has not disclosed or is still investigating.', fn: (incidents) => { const c = incidents.filter(conf); const u = c.filter((r) => vkey(r).startsWith('why:')); return [{before: c.filter((r) => r.date < '2026-12-08').length, after: c.filter((r) => r.date >= '2026-12-08').length, unknown: u.length, unknown_share: Math.round(u.length * 100 / c.length), quiet: u.filter((r) => vkey(r) === 'why:not disclosed' || vkey(r) === 'why:still investigating').length}]; }});
+dash.calc('sectors', {inputs: ['inc_month'], title: 'Groups per sector', description: 'Rows with a named group by sector: how many groups, the leading group, and concentration (sum of squared group shares). Unknown sectors left out.', fn: (incidents) => { const base = incidents.filter((r) => r.group !== 'unknown' && r.sector !== 'UNKNOWN'); const dn = new Intl.DisplayNames(['en'], {type: 'region'}); const cname = (c) => c === 'UNKNOWN' ? 'Unlisted' : c === 'MULTIPLE' ? 'Several countries' : flag(c) + (() => { try { return dn.of(c) || c; } catch (e) { return c; } })(); const ctry = d3.rollup(base.flatMap((r) => r.country.split(';').map((c) => ({s: r.sector.split(' - ').pop(), c: c.trim()}))), (v) => v.length, (e) => e.s, (e) => e.c); const by = d3.rollup(base, (v) => d3.rollup(v, (w) => w.length, (r) => r.group), (r) => r.sector.split(' - ').pop()); return [...by].map(([sector, g]) => { const rows = d3.sum([...g.values()]); const top = d3.greatest([...g], (e) => e[1]); return {sector, rows, groups: g.size, top_group: top[0], top_rows: top[1], concentration: Math.round(d3.sum([...g.values()], (n) => (n / rows) ** 2) * 100) / 100, countries: [...(ctry.get(sector) || [])].map(([c, n]) => ({tag: cname(c), n, gap: c === 'UNKNOWN' ? 'yes' : 'no'})).sort((a, b) => b.n - a.n || a.tag.localeCompare(b.tag))}; }).sort((a, b) => b.rows - a.rows).slice(0, 8); }});
+dash.calc('multi_claimed', {inputs: ['inc_dec'], title: 'Victims claimed by more than one group', description: 'Victims whose name appears under two or more named groups.', fn: (incidents) => { const m = new Map(); for (const r of incidents) { if (r.group === 'unknown') continue; const k = r.victim.toLowerCase().replace(/[^a-z0-9]/g, ''); if (!m.has(k)) m.set(k, {victim: r.victim, g: new Set()}); m.get(k).g.add(r.group); } return [...m.values()].filter((e) => e.g.size > 1).map((e) => ({victim: e.victim, groups: [...e.g].sort().join(' and ')})); }});
+const EXPOSED = [
+  ['Health records', /patient (records?|data|information|details|files|registrations|images)|patient-record|(health|medical|clinical|treatment)( and (health|treatment|medical))? (data|records?|information|details|files|histor)|health and treatment|prescription/],
+  ['Medicare numbers', /medicare (numbers?|details|card)/],
+  ['Passport or ID numbers', /passports?( numbers?| details| data| scans| images|,| or)|for some passports|national id|\bid (numbers?|images|cards?|documents?|scans)|licen[cs]e (numbers?|or id)|tax file|social security numbers?|\bssns?\b|\bsins\b|resident registration numbers?/],
+  ['Bank or payment details', /bank (details|accounts?|account numbers?|information)|payment (details|card|data)|account and historical transaction|account, and historical transaction|transaction (details|histor)|(full|partial|credit|debit|payment) card (numbers?|details|data)|partial card details|\bibans?\b|financial (account|information)|card records|security codes/],
+  ['Rewards card numbers', /rewards?[^;]*card numbers|card numbers[^;]*rewards?/],
+  ['Salaries', /salar(y|ies)/],
+  ['Passwords', /(, |and |including |copy |copied |exposing |with |stole |took )(hashed |encrypted |argon2-hashed |plain-?text |browser |saved |stored )?passwords/],
+  ['Dates of birth', /birth ?dates?|dates? of birth/],
+  ['Home addresses', /home address|postal (address|details)|delivery address|(?<!e-?mail |ip |work email |web )\baddresses\b/],
+  ['Names and contact details', /\bnames\b|e-?mail addresses|\bemails\b|phone numbers|phones\b|contact details|contacts\b|contact,|contact and|mobile numbers/],
+  ['Order or booking history', /order history|purchase history|order details|spending records|reservation details|stay dates|booking (references|data|details)|itinerar/],
+  ['Ticket or pass barcodes', /barcode/],
+  ['Staff details', /(staff|employee) (records|data|names|numbers|details|information|personal)|employee names|current and former (staff|employees)|of [\d,]+ (staff|employees)|job titles|salar(y|ies)/],
+];
+const SENSITIVE = new Set(['Health records', 'Medicare numbers', 'Passport or ID numbers', 'Bank or payment details', 'Salaries']);
+const NOTHING_TAKEN = /no evidence[^;.]*\b(data|information)\b[^;.]*(accessed|compromised|taken|theft|stolen|exfiltrat)|no evidence of data (theft|exfiltration|access)|no (personal )?(data|information) was (compromised|accessed|taken|stolen)|no data compromised|no personal data was compromised/;
+const exposed = (summary) => { const low = String(summary || '').toLowerCase(); const s = (' ' + low + ' ').replace(/[^,;.]*\b(not|never) (affected|involved|accessed|taken|compromised|exposed|leaked|stolen|included|impacted)\b/g, ' ').replace(/[^,;.]*\b(unaffected|untouched)\b/g, ' ').replace(/\bbut not [^;.]*/g, ' ').replace(/\b(no|without) [^;.]*/g, ' ').replace(/cancel(ling)? their bank cards[^;.]*/g, ' ').replace(/[^,;.]*obtained elsewhere/g, ' '); const items = EXPOSED.filter(([, re]) => re.test(s)).map(([k]) => k); return items.length ? items : NOTHING_TAKEN.test(low) ? ['None, the victim says'] : ['Not described yet']; };
+dash.calc('au_dec', {inputs: ['inc_dec'], title: 'Australian confirmed incidents in December', description: 'Confirmed incidents with Australia as a target country, 1 to 23 December 2026, each marked before (1 to 7 Dec) or after (8 to 23 Dec) the NemesIIS patch, newest first, with the kinds of data the report summary says were exposed (read by keyword rules from the summary text; "Not described yet" when it names none) and the report link.', fn: (incidents) => incidents.filter((r) => conf(r) && r.country.split(';').includes('AU')).map((r) => ({date: r.date, period: r.date < '2026-12-08' ? 'before' : 'after', victim: r.victim, url: r.source_url, attack_type: r.attack_type, exposed: exposed(r.summary), entry_vector: r.entry_vector_full || r.entry_vector, supplier: r.supplier_name, records: r.records_exposed ? +r.records_exposed : null})).sort((a, b) => b.date.localeCompare(a.date) || a.victim.localeCompare(b.victim))});
+dash.calc('au_summary', {inputs: ['au_dec', 'inc_dec'], title: 'Australian incidents in December, in brief', description: 'Counts of the Australian confirmed incidents from 1 to 23 December: all, before and after the 8 Dec patch, with a stated entry vector, through a supplier (in all and in each period), and with a named or claimed attacker.', fn: (t, incidents) => { const sup = (p) => t.filter((r) => r.entry_vector === 'supplier' && (!p || r.period === p)).length; const named = incidents.filter((r) => conf(r) && r.country.split(';').includes('AU') && r.group !== 'unknown').length; return [{incidents: t.length, before: t.filter((r) => r.period === 'before').length, after: t.filter((r) => r.period === 'after').length, stated_vector: t.filter((r) => r.entry_vector !== 'unknown').length, via_supplier: sup(), via_supplier_before: sup('before'), via_supplier_after: sup('after'), named_group: named, sensitive: t.filter((r) => r.exposed.some((k) => SENSITIVE.has(k))).length, not_described: t.filter((r) => r.exposed[0] === 'Not described yet').length}]; }});
+dash.calc('suppliers', {inputs: ['inc_dec'], title: 'Supplier links', description: 'Rows tagged with a supplier, grouped by supplier.', fn: (incidents) => { const m = new Map(); for (const r of incidents) { if (!r.supplier_name) continue; const k = r.supplier_name.split(' (')[0]; if (!m.has(k)) m.set(k, []); m.get(k).push(r.victim); } return [...m].map(([supplier, v]) => ({supplier, victims: v.length, names: v.join('; ')})).sort((a, b) => b.victims - a.victims || a.supplier.localeCompare(b.supplier)); }});
+dash.calc('profile', {inputs: ['inc_dec'], title: 'Groups with one MITRE code', description: 'Named groups with Hackmageddon leak-site claims, and how many get the same MITRE initial-access code on every row.', fn: (incidents) => { const m = d3.rollup(incidents.filter((r) => r.source.startsWith('hackmageddon') && r.group !== 'unknown' && r.claim_only === 'yes'), (v) => new Set(v.map((r) => r.hm_initial_access)).size, (r) => r.group); return [{groups: m.size, one_code: [...m.values()].filter((n) => n === 1).length}]; }});
+dash.calc('sources_n', {inputs: ['inc_dec', 'postings'], title: 'Rows from each source', description: 'Hackmageddon rows, ransomware.live rows, and ransomware.live claims added because Hackmageddon lacked them.', fn: (incidents, postings) => [{hackmageddon: incidents.filter((r) => r.source.startsWith('hackmageddon')).length, rl_total: postings.length, rl_added: incidents.filter((r) => r.source === 'ransomware.live').length, csh_added: incidents.filter((r) => r.source === 'cybersecurityhunter').length, skylance_added: incidents.filter((r) => r.source === 'skylance').length}]});
+dash.calc('countries', {inputs: ['inc_dec'], title: 'Incidents by target country', description: 'Rows per target country, split into leak-site claims, advisories and confirmed incidents, with confirmed incidents before and from 8 Dec. A row naming two countries counts for each; share is of all rows.', fn: (incidents) => { const names = new Intl.DisplayNames(['en'], {type: 'region'}); const nm = (c) => { if (c === 'UNKNOWN') return 'Unlisted'; if (c === 'MULTIPLE') return 'Several countries'; try { return flag(c) + (names.of(c) || c); } catch (e) { return c; } }; const m = new Map(); for (const r of incidents) { for (const code of r.country.split(';').map((s) => s.trim())) { if (!m.has(code)) m.set(code, {country: nm(code), code, rows: 0, claims: 0, advisories: 0, confirmed: 0, confirmed_1_7: 0, confirmed_8_10: 0}); const e = m.get(code); e.rows += 1; if (r.claim_only === 'yes') e.claims += 1; else if (r.advisory === 'yes') e.advisories += 1; else { e.confirmed += 1; if (r.date < '2026-12-08') e.confirmed_1_7 += 1; else e.confirmed_8_10 += 1; } } } const special = (c) => (c === 'UNKNOWN' || c === 'MULTIPLE') ? 1 : 0; const dec = true; return [...m.values()].map((e) => ({...e, share: Math.round(e.rows * 1000 / incidents.length) / 10, ...(dec ? {} : {confirmed_1_7: null, confirmed_8_10: null})})).sort((a, b) => special(a.code) - special(b.code) || b.rows - a.rows || b.confirmed - a.confirmed); }});
+dash.calc('countries_n', {inputs: ['inc_dec'], title: 'Country counts', description: 'Named target countries, how many have a confirmed incident, and the row totals behind the pies.', fn: (incidents) => { const all = new Set(), conf = new Set(); let confirmed = 0; for (const r of incidents) { const isConf = r.claim_only === 'no' && r.advisory === 'no'; if (isConf) confirmed += 1; for (const code of r.country.split(';').map((s) => s.trim())) { if (code === 'UNKNOWN' || code === 'MULTIPLE') continue; all.add(code); if (isConf) conf.add(code); } } return [{countries: all.size, with_confirmed: conf.size, total_rows: incidents.length, total_confirmed: confirmed}]; }});
+
+const col = {confirmed: '#4A7FC1', advisory: '#8E6CC9', claims: '#B4AEBF', before: '#D1667F', after: '#4A7FC1'};
+for (const s of document.querySelectorAll('.bx-sw[data-k]')) s.style.background = col[s.dataset.k];
+const done = (el, d) => { if (d.status !== 'loading') el.classList.remove('dash-skeleton'); };
+const fail = (d, what) => d.status === 'error' ? 'Could not load ' + what + '.' : '—';
+const day = (s) => d3.utcFormat('%-d %b')(new Date(s + 'T00:00:00Z'));
+
+dash.draw('num', (el) => {
+  const d = dash.data(el.dataset.source); done(el, d);
+  if (d.status !== 'ok' || !d.data.length) { el.textContent = '—'; return; }
+  const v = d.data[+(el.dataset.row || 0)][el.dataset.field];
+  el.textContent = typeof v === 'number' ? d3.format(el.dataset.fmt || ',')(v) : String(v);
+});
+
+dash.draw('multi', (el) => {
+  const d = dash.data('multi_claimed'); done(el, d);
+  if (d.status !== 'ok') { el.textContent = '—'; return; }
+  el.textContent = d.data.length ? d.data.map((r) => r.victim + ' was claimed by both ' + r.groups).join('; ') : 'no victim was claimed by two groups';
+});
+
+dash.draw('daily', {
+  mount(el) { const svg = d3.select(el).append('svg'); const tip = d3.select(el).append('div').attr('class', 'bx-tip').style('display', 'none'); return {svg, tip}; },
+  update(el, {svg, tip}) {
+    const d = dash.data('daily'); done(el, d);
+    svg.selectAll('*').remove();
+    if (d.status !== 'ok' || !d.data.length) { svg.attr('width', el.clientWidth).attr('height', 40).append('text').attr('y', 20).text(fail(d, 'the daily counts')); return; }
+    const rows = d.data, W = el.clientWidth, H = 320, m = {t: 40, r: 8, b: 30, l: 44};
+    svg.append('text').attr('x', 0).attr('y', 16).style('fill', 'var(--color-fg-muted)').text('Rows a day');
+    svg.attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', 'Incidents per day in the chosen month, split into confirmed incidents, advisories and leak-site claims');
+    const x = d3.scaleBand(rows.map((r) => r.date), [m.l, W - m.r]).padding(0.25);
+    const y = d3.scaleLinear([0, d3.max(rows, (r) => r.total)], [H - m.b, m.t]).nice();
+    svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickSize(-(W - m.l - m.r))).call((g) => { g.select('.domain').remove(); g.selectAll('line').style('stroke', 'var(--cds-chart-grid)'); });
+    svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickFormat((v) => String(+v.slice(8))).tickSizeOuter(0)).call((g) => { g.select('.domain').style('stroke', 'var(--cds-chart-axis)'); g.selectAll('line').remove(); });
+    const keys = ['confirmed', 'advisory', 'claims'];
+    svg.append('g').selectAll('g').data(d3.stack().keys(keys)(rows)).join('g').style('fill', (s) => col[s.key]).selectAll('rect').data((s) => s).join('rect').attr('x', (p) => x(p.data.date)).attr('width', x.bandwidth()).attr('y', (p) => y(p[1])).attr('height', (p) => Math.max(0, y(p[0]) - y(p[1])));
+    const half = x.step() * x.paddingInner() / 2;
+    if (x('2026-12-08') != null) {
+      const lx = x('2026-12-08') - half, right = lx + 120 > W;
+      svg.append('line').attr('x1', lx).attr('x2', lx).attr('y1', m.t - 12).attr('y2', H - m.b).style('stroke', 'var(--cds-chart-reference)').style('stroke-dasharray', '4 3');
+      svg.append('text').attr('x', right ? lx - 4 : lx + 4).attr('y', m.t - 14).attr('text-anchor', right ? 'end' : 'start').text('NemesIIS patched');
+    }
+    const names = {confirmed: 'Confirmed', advisory: 'Advisory', claims: 'Leak-site claims'};
+    svg.append('g').selectAll('rect').data(rows).join('rect').attr('x', (r) => x(r.date) - half).attr('width', x.step()).attr('y', m.t).attr('height', H - m.t - m.b).style('fill', 'transparent')
+      .on('pointermove', (ev, r) => { const [mx, my] = d3.pointer(ev, el); tip.style('display', 'block').style('left', Math.max(0, Math.min(mx + 12, W - 160)) + 'px').style('top', Math.max(0, my - 70) + 'px').text(''); tip.append('div').style('font-weight', '500').text(day(r.date)); for (const k of keys) tip.append('div').text(names[k] + ': ' + r[k]); })
+      .on('pointerleave', () => tip.style('display', 'none'));
+  }
+});
+
+dash.draw('batches', (el) => {
+  const d = dash.data('batches'); done(el, d); el.replaceChildren();
+  if (d.status !== 'ok' || !d.data.length) { el.textContent = d.status === 'ok' ? 'No group posted ten or more victims within one hour this month.' : fail(d, 'the postings'); return; }
+  const max = d3.max(d.data, (r) => r.victims);
+  d.data.forEach((r, i) => {
+    const det = document.createElement('details'); det.className = 'bx-batch'; det.open = true;
+    const sum = document.createElement('summary');
+    const head = document.createElement('span'); head.className = 'bx-bh';
+    const g = document.createElement('b'); g.textContent = r.group;
+    const t0 = new Date(r.start), t1 = new Date(r.end);
+    const when = document.createElement('span'); when.textContent = ', ' + t0.toLocaleString(undefined, {weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit'}) + ' to ' + t1.toLocaleTimeString(undefined, {hour: 'numeric', minute: '2-digit'}); when.title = r.start + ' to ' + r.end;
+    head.append(g, when);
+    const num = document.createElement('span'); num.className = 'bx-num'; num.textContent = r.victims + ' victims';
+    num.dataset.source = 'batches'; num.dataset.field = 'victims'; num.dataset.row = String(i);
+    const bar = document.createElement('div'); bar.className = 'bx-bar'; bar.style.width = (r.victims / max * 100) + '%'; bar.style.background = r.rank === 3 ? col.confirmed : r.rank === 2 ? col.before : col.claims;
+    const lab = document.createElement('span'); lab.className = 'bx-blab'; const lb = document.createElement('b'); lb.textContent = r.label; lab.append(lb, ': ' + r.parts);
+    sum.append(head, num, bar, lab);
+    const ul = document.createElement('ul'); ul.className = 'bx-vlist';
+    for (const v of r.list) { const li = document.createElement('li'); const extra = [v.country && flag(v.code) + v.country, v.trade].filter(Boolean); li.textContent = v.victim + (extra.length ? ' (' + extra.join(', ') + ')' : ''); ul.append(li); }
+    det.append(sum, ul); el.append(det);
+  });
+});
+
+dash.draw('vectors', (el) => {
+  const d = dash.data('vectors'); done(el, d); el.replaceChildren();
+  if (d.status !== 'ok' || !d.data.length) { el.textContent = fail(d, 'the entry vectors'); return; }
+  const max = d3.max(d.data, (r) => Math.max(r.before_share, r.after_share)) || 1;
+  d.data.forEach((r, i) => {
+    if (i === 0 || r.group !== d.data[i - 1].group) { const h = document.createElement('div'); h.className = 'bx-mlab'; h.style.marginTop = i ? '10px' : '0'; h.textContent = r.group === 'named' ? 'Way in named' : 'No way in named, because'; el.append(h); }
+    const row = document.createElement('div'); row.className = 'bx-row2';
+    const lab = document.createElement('div'); lab.className = 'bx-lab'; lab.textContent = r.label; lab.title = r.label;
+    const pair = document.createElement('div');
+    for (const k of ['before', 'after']) {
+      const line = document.createElement('div'); line.className = 'bx-line';
+      const bar = document.createElement('div'); bar.className = 'bx-bar'; bar.style.width = (r[k + '_share'] / max * 100) + '%'; bar.style.background = col[k];
+      const num = document.createElement('div'); num.className = 'bx-num'; num.textContent = r[k + '_share'] + '%';
+      num.dataset.source = 'vectors'; num.dataset.field = k + '_share'; num.dataset.row = String(i);
+      line.append(bar, num); pair.append(line);
+    }
+    row.append(lab, pair); el.append(row);
+  });
+});
+
+const fill = (tb, id, cols, what, order) => {
+  const d = dash.data(id); tb.replaceChildren();
+  if (d.status !== 'ok' || !d.data.length) { const td = tb.insertRow().insertCell(); td.colSpan = cols.length; td.textContent = d.status === 'loading' ? 'Loading' : d.status === 'ok' ? 'None' : fail(d, what); return; }
+  for (const r of (order ? order(d.data) : d.data)) { const tr = tb.insertRow(); for (const c of cols) { const td = tr.insertCell(); const v = r[c.f]; if (c.render) { c.render(td, v, r); continue; } td.textContent = v == null || v === '' ? '' : c.fmt ? c.fmt(v) : String(v); if (c.cls) td.className = c.cls; } }
+};
+dash.draw('sectors', (tb) => fill(tb, 'sectors', [{f: 'sector'}, {f: 'rows', cls: 'n'}, {f: 'groups', cls: 'n'}, {f: 'top_group', render: (td, v, r) => { td.textContent = v + ' (' + r.top_rows + ')'; }}, {f: 'concentration', cls: 'n', fmt: d3.format('.2f')}, {f: 'countries', render: (td, tags) => { td.className = 'bx-minicloud'; const shown = (tags || []).slice(0, 6); const size = d3.scaleSqrt([1, d3.max(shown, (t) => t.n) || 1], [14, 20]); for (const t of shown) { const s = document.createElement('span'); s.className = 'bx-tag' + (t.gap === 'yes' ? ' gap' : ''); s.style.fontSize = size(t.n) + 'px'; s.append(t.tag); const n = document.createElement('small'); n.textContent = t.n; s.append(n); td.append(s); } const rest = (tags || []).length - shown.length; if (rest > 0) { const m = document.createElement('span'); m.className = 'bx-muted'; m.textContent = '+' + rest + ' more'; td.append(m); } }}], 'the sectors'));
+const VEC = {unknown: 'Not stated', vulnerability: 'Software flaw', supplier: 'Through a supplier', credentials: 'Stolen logins', phishing: 'Phishing'};
+const cap = (s) => s ? s[0].toUpperCase() + s.slice(1) : '';
+dash.draw('au', (tb) => fill(tb, 'au_dec', [{f: 'date', render: (td, v, r) => { td.className = 'd'; lines(td, [day(v), r.period === 'before' ? 'Before the patch' : 'After the patch']); }}, {f: 'victim', render: (td, v, r) => { if (!r.url) { td.textContent = v; return; } const a = document.createElement('a'); a.href = r.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = v; a.style.color = 'inherit'; td.append(a); }}, {f: 'attack_type', render: (td, v, r) => { lines(td, [cap(v), r.exposed.join(', ')]); }}, {f: 'entry_vector', render: (td, v, r) => lines(td, [VEC[v] || cap(v)].concat(r.supplier ? [cap(r.supplier)] : []))}, {f: 'records', cls: 'n', fmt: d3.format(',')}], 'the Australian incidents'));
+dash.draw('suppliers', (tb) => fill(tb, 'suppliers', [{f: 'supplier'}, {f: 'victims', cls: 'n'}, {f: 'names'}], 'the suppliers'));
+dash.draw('countries', (tb) => fill(tb, 'countries', [{f: 'country'}, {f: 'rows', render: (td, v, r) => { td.className = 'n'; td.textContent = d3.format(',')(v) + ' (' + r.share + '%)'; }}, {f: 'claims', cls: 'n'}, {f: 'advisories', cls: 'n'}, {f: 'confirmed', cls: 'n'}, {f: 'confirmed_1_7', cls: 'n'}, {f: 'confirmed_8_10', cls: 'n'}], 'the countries'));
+
+const gapLabel = (r) => { const n = r.country_note || ''; return n === 'name withheld' ? 'Name withheld' : n.startsWith('region only') ? 'Region only' : 'Unlisted'; };
+dash.calc('country_gaps', {inputs: ['inc_dec'], title: 'Rows without a country, in brief', description: 'From 1 to 23 December 2026: rows still UNKNOWN, split into name withheld, region only and not stated, plus rows the build filled from their own text and rows it marked MULTIPLE as many organisations.', fn: (incidents) => { const u = incidents.filter((r) => r.country === 'UNKNOWN'); return [{unknown: u.length, withheld: u.filter((r) => gapLabel(r) === 'Name withheld').length, region: u.filter((r) => gapLabel(r) === 'Region only').length, not_stated: u.filter((r) => gapLabel(r) === 'Unlisted').length, filled: incidents.filter((r) => (r.country_note || '').startsWith('read from')).length, many: incidents.filter((r) => r.country_note === 'many organisations').length}]; }});
+const barLine = (val, max, colour, src, field, row) => {
+  const line = document.createElement('div'); line.className = 'bx-line';
+  const track = document.createElement('div');
+  const bar = document.createElement('div'); bar.className = 'bx-bar'; bar.style.width = (val / (max || 1) * 100) + '%'; bar.style.background = colour; if (!val) bar.style.minWidth = '0';
+  track.append(bar);
+  const num = document.createElement('div'); num.className = 'bx-num'; num.textContent = d3.format(',.0f')(val);
+  num.dataset.source = src; num.dataset.field = field; num.dataset.row = String(row);
+  line.append(track, num); return line;
+};
+dash.draw('countrybars', (el) => {
+  const d = dash.data('countries'); done(el, d); el.replaceChildren();
+  if (d.status !== 'ok' || !d.data.length) { el.textContent = fail(d, 'the countries'); return; }
+  const rows = d.data.filter((r) => r.code !== 'UNKNOWN' && r.code !== 'MULTIPLE').slice(0, 12);
+  const mc = d3.max(rows, (r) => r.claims), mf = d3.max(rows, (r) => r.confirmed);
+  const head = document.createElement('div'); head.className = 'bx-crow';
+  for (const t of ['Country', 'Leak-site claims', 'Confirmed incidents']) { const h = document.createElement('div'); h.className = 'bx-mlab'; h.textContent = t; head.append(h); }
+  el.append(head);
+  for (const r of rows) {
+    const i = d.data.indexOf(r), row = document.createElement('div'); row.className = 'bx-crow';
+    const lab = document.createElement('div'); lab.className = 'bx-lab'; lab.textContent = r.country; lab.title = r.country;
+    row.append(lab, barLine(r.claims, mc, col.claims, 'countries', 'claims', i), barLine(r.confirmed, mf, col.confirmed, 'countries', 'confirmed', i));
+    el.append(row);
+  }
+});
+
+dash.calc('au_exposed', {inputs: ['au_dec'], title: 'What the Australian incidents exposed', description: 'For the Australian confirmed incidents from 1 to 23 December 2026, how many name each kind of exposed data (one incident can name several), marked sensitive for health, ID and money details, and how many name none yet.', fn: (t) => { const c = d3.rollup(t.flatMap((r) => r.exposed), (v) => v.length, (k) => k); const none = (k) => k === 'Not described yet' || k === 'None, the victim says'; return [...c].map(([kind, n]) => ({kind, n, tone: SENSITIVE.has(kind) ? 'sensitive' : none(kind) ? 'none' : 'other'})).sort((a, b) => (a.tone === 'none') - (b.tone === 'none') || b.n - a.n || a.kind.localeCompare(b.kind)); }});
+dash.draw('auexposed', (el) => {
+  const d = dash.data('au_exposed'); done(el, d); el.replaceChildren();
+  if (d.status !== 'ok' || !d.data.length) { el.textContent = d.status === 'ok' ? 'No Australian confirmed incident this month.' : fail(d, 'the exposed data'); return; }
+  const max = d3.max(d.data, (r) => r.n);
+  d.data.forEach((r, i) => {
+    const row = document.createElement('div'); row.className = 'bx-row';
+    const lab = document.createElement('div'); lab.className = 'bx-lab'; lab.textContent = r.kind;
+    const line = barLine(r.n, max, r.tone === 'sensitive' ? col.confirmed : r.tone === 'other' ? col.before : col.claims, 'au_exposed', 'n', i);
+    row.append(lab, line.firstChild, line.lastChild); el.append(row);
+  });
+});
+
+dash.draw('coordbars', (el) => {
+  const d = dash.data('coord_n'); done(el, d); el.replaceChildren();
+  if (d.status !== 'ok' || !d.data.length) { el.textContent = fail(d, 'the timing test'); return; }
+  const r = d.data[0], max = Math.max(r.shared, r.expected, r.shared_dropped, r.expected_dropped);
+  for (const [label, fs, fe] of [['Every hour', 'shared', 'expected'], ['Without the crowded hours', 'shared_dropped', 'expected_dropped']]) {
+    const row = document.createElement('div'); row.className = 'bx-mrow';
+    const lab = document.createElement('div'); lab.className = 'bx-mlab'; lab.textContent = label;
+    const a = barLine(r[fs], max, col.before, 'coord_n', fs, 0), b = barLine(r[fe], max, col.claims, 'coord_n', fe, 0);
+    a.className = b.className = 'bx-mline';
+    row.append(lab, a, b); el.append(row);
+  }
+});
+
+dash.draw('groupdots', {
+  mount(el) { const svg = d3.select(el).append('svg'); const tip = d3.select(el).append('div').attr('class', 'bx-tip').style('display', 'none'); return {svg, tip}; },
+  update(el, {svg, tip}) {
+    const d = dash.data('profiles'); done(el, d);
+    svg.selectAll('*').remove();
+    if (d.status !== 'ok' || !d.data.length) { svg.attr('width', el.clientWidth).attr('height', 40).append('text').attr('y', 20).text(fail(d, 'the group profiles')); return; }
+    const rows = d.data.filter((r) => r.first_post), W = el.clientWidth, H = 360, m = {t: 40, r: 16, b: 52, l: 52};
+    const when = (r) => new Date(r.first_post + 'T00:00:00Z'), y26 = new Date('2026-01-01T00:00:00Z');
+    const x = d3.scaleUtc([d3.utcYear.floor(d3.min(rows, when)), new Date('2027-01-01T00:00:00Z')], [m.l, W - m.r]);
+    const y = d3.scaleLinear([0, d3.max(rows, (r) => r.claims)], [H - m.b, m.t]).nice();
+    svg.attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', 'The ' + rows.length + ' busiest groups by when their leak site opened and how many victims they posted from 1 October to 23 December 2026');
+    svg.append('rect').attr('x', x(y26)).attr('width', W - m.r - x(y26)).attr('y', m.t).attr('height', H - m.t - m.b).style('fill', 'var(--cds-chart-grid)').style('opacity', 0.5);
+    svg.append('text').attr('x', W - m.r).attr('y', m.t - 10).attr('text-anchor', 'end').style('font-weight', '500').text('Opened in 2026');
+    svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickSize(-(W - m.l - m.r))).call((g) => { g.select('.domain').remove(); g.selectAll('line').style('stroke', 'var(--cds-chart-grid)'); });
+    svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(d3.utcYear.every(W < 560 ? 2 : 1)).tickFormat(d3.utcFormat('%Y')).tickSizeOuter(0)).call((g) => { g.select('.domain').style('stroke', 'var(--cds-chart-axis)'); });
+    svg.append('text').attr('x', 0).attr('y', 16).text('Victims posted, 1 Oct to 23 Dec');
+    svg.append('text').attr('x', (m.l + W - m.r) / 2).attr('y', H - 8).attr('text-anchor', 'middle').text('When the group’s leak site opened');
+    svg.append('g').selectAll('circle').data(rows).join('circle').attr('cx', (r) => x(when(r))).attr('cy', (r) => y(r.claims)).attr('r', 6).style('fill', col.confirmed).style('stroke', 'var(--color-panel)').style('stroke-width', 1.5)
+      .on('pointermove', (ev, r) => { const [mx, my] = d3.pointer(ev, el); tip.style('display', 'block').style('left', Math.max(0, Math.min(mx + 12, W - 240)) + 'px').style('top', Math.max(0, my - 70) + 'px').text(''); tip.append('div').style('font-weight', '500').text(r.group); tip.append('div').text(r.claims + ' victims posted, 1 Oct to 23 Dec'); tip.append('div').text('Leak site since ' + d3.utcFormat('%-d %b %Y')(when(r))); })
+      .on('pointerleave', () => tip.style('display', 'none'));
+    for (const r of [...rows].sort((a, b) => b.claims - a.claims).slice(0, 5)) { const cx = x(when(r)), right = cx > W - 160; svg.append('text').attr('x', right ? cx - 10 : cx + 10).attr('y', y(r.claims) + 5).attr('text-anchor', right ? 'end' : 'start').style('pointer-events', 'none').text(r.group); }
+  }
+});
+
+dash.draw('noticegaps', {
+  mount(el) { const svg = d3.select(el).append('svg'); const tip = d3.select(el).append('div').attr('class', 'bx-tip').style('display', 'none'); return {svg, tip}; },
+  update(el, {svg, tip}) {
+    const d = dash.data('notice_matches'); done(el, d);
+    svg.selectAll('*').remove();
+    if (d.status !== 'ok' || !d.data.length) { svg.attr('width', el.clientWidth).attr('height', 40).append('text').attr('y', 20).text(d.status === 'ok' ? 'No claim has a matching notice yet.' : fail(d, 'the notice matches')); return; }
+    const rows = [...d.data].sort((a, b) => a.gap - b.gap || a.victim.localeCompare(b.victim));
+    const W = el.clientWidth, L = Math.min(200, Math.round(W * 0.4)), m = {t: 36, r: 20, b: 52, l: L}, RH = 26, H = m.t + rows.length * RH + m.b;
+    const lim = Math.max(30, d3.max(rows, (r) => Math.abs(r.gap)));
+    const x = d3.scaleLinear([-lim, lim], [m.l, W - m.r]).nice();
+    const y = (i) => m.t + i * RH + RH / 2;
+    svg.attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', 'Days from each leak-site claim to the nearest official notice naming the same victim, for ' + rows.length + ' victims');
+    svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(Math.max(3, Math.floor((W - L) / 70))).tickSize(-(H - m.t - m.b)).tickFormat((v) => v > 0 ? '+' + v : v < 0 ? '−' + Math.abs(v) : '0')).call((g) => { g.select('.domain').remove(); g.selectAll('line').style('stroke', 'var(--cds-chart-grid)'); });
+    svg.append('line').attr('x1', x(0)).attr('x2', x(0)).attr('y1', m.t - 4).attr('y2', H - m.b).style('stroke', 'var(--cds-chart-reference)').style('stroke-width', 1.5);
+    const wide = W - L > 420;
+    svg.append('text').attr('x', x(0) - 8).attr('y', m.t - 14).attr('text-anchor', 'end').text(wide ? '← Notice before the claim' : '← Notice first');
+    svg.append('text').attr('x', x(0) + 8).attr('y', m.t - 14).text(wide ? 'Notice after the claim →' : 'Claim first →');
+    svg.append('text').attr('x', (m.l + W - m.r) / 2).attr('y', H - 8).attr('text-anchor', 'middle').text('Days from the claim to the notice');
+    const maxCh = Math.max(6, Math.floor((L - 14) / 8));
+    rows.forEach((r, i) => {
+      const c = r.gap < 0 ? col.confirmed : col.before, g = svg.append('g');
+      g.append('text').attr('x', L - 10).attr('y', y(i) + 5).attr('text-anchor', 'end').text(r.victim.length > maxCh ? r.victim.slice(0, maxCh - 1) + '…' : r.victim);
+      g.append('line').attr('x1', x(0)).attr('x2', x(r.gap)).attr('y1', y(i)).attr('y2', y(i)).style('stroke', c).style('stroke-width', 3);
+      g.append('circle').attr('cx', x(r.gap)).attr('cy', y(i)).attr('r', 6).style('fill', c);
+      g.append('rect').attr('x', 0).attr('width', W).attr('y', y(i) - RH / 2).attr('height', RH).style('fill', 'transparent')
+        .on('pointermove', (ev) => { const [mx, my] = d3.pointer(ev, el); tip.style('display', 'block').style('left', Math.max(0, Math.min(mx + 12, W - 320)) + 'px').style('top', Math.max(0, my - 80) + 'px').text(''); tip.append('div').style('font-weight', '500').text(r.victim); tip.append('div').text(r.group + ' claim: ' + day(r.date)); tip.append('div').text('Notice from ' + r.sources + ': ' + day(r.notice_date)); })
+        .on('pointerleave', () => tip.style('display', 'none'));
+    });
+  }
+});
+
+const HSIG = [['dmarc_enforced', 'Fake email blocked'], ['dmarc_monitor_only', 'Fake email only reported'], ['dmarc_missing', 'No email protection'], ['no_spf', 'No allowed-sender list'], ['own_mail_server', 'Own mail server'], ['remote_access_name', 'Remote-access name']];
+dash.calc('hygiene_rows', {inputs: ['hygiene'], title: 'Security settings, quiet victims against the rest', description: 'For each DNS signal: how many victim domains show it among confirmed victims that have not said or are still investigating (silent) and among those that named the way in (named), each as a share of its group, the gap in points, and whether the gap is larger than chance would give (two-proportion test at 95%). All regions together.', fn: (rows) => { const s = rows.find((r) => r.region === 'all' && r.group === 'silent'), n = rows.find((r) => r.region === 'all' && r.group === 'named'); if (!s || !n) return []; const ns = +s.victims, nn = +n.victims; return HSIG.map(([key, label]) => { const a = +s[key], b = +n[key], ps = a / ns, pn = b / nn, p = (a + b) / (ns + nn); const lim = 1.96 * Math.sqrt(p * (1 - p) * (1 / ns + 1 / nn)); return {key, label, silent: a, named: b, silent_n: ns, named_n: nn, silent_share: Math.round(ps * 100), named_share: Math.round(pn * 100), gap: Math.round((ps - pn) * 100), beyond_chance: Math.abs(ps - pn) > lim ? 'yes' : 'no'}; }); }});
+dash.calc('hygiene_n', {inputs: ['hygiene', 'hygiene_rows'], title: 'Security settings, in brief', description: 'How many quiet and named victim domains were compared, the share of each that blocks fake email, and a sentence on whether any setting differs by more than chance would give.', fn: (rows, sig) => { const get = (g) => rows.find((r) => r.region === 'all' && r.group === g) || {}; const enf = sig.find((r) => r.key === 'dmarc_enforced') || {}; const big = sig.filter((r) => r.beyond_chance === 'yes'); const max = d3.max(sig, (r) => Math.abs(r.gap)) || 0; return [{silent: +get('silent').victims, named: +get('named').victims, silent_enf: enf.silent_share, named_enf: enf.named_share, verdict: big.length ? 'the gap in ' + big.map((r) => r.label.toLowerCase()).join(' and ') + ' is larger than chance would give, which is worth a closer look.' : 'no setting differs by more than ' + max + ' points between the groups, a gap chance alone could give for groups this size. On these signals, keeping quiet doesn’t point to weaker security.'}]; }});
+dash.calc('hygiene_table', {inputs: ['hygiene'], title: 'Security settings by region', description: 'Every row of the settings comparison, for all victims, Japan and outside Japan: domains compared, and each signal as a count with its share of the group.', fn: (rows) => { const pc = (v, n) => v + ' (' + (n ? Math.round(v * 100 / n) : 0) + '%)'; return rows.map((r) => { const n = +r.victims; return {key: r.region + '|' + r.group, who: (r.region === 'all' ? 'All regions' : r.region === 'Japan' ? flag('JP') + 'Japan' : 'Outside Japan') + ', ' + (r.group === 'silent' ? 'hasn’t said' : 'named the way in'), victims: n, email: ['Blocked: ' + pc(+r.dmarc_enforced, n), 'Only reported: ' + pc(+r.dmarc_monitor_only, n), 'None: ' + pc(+r.dmarc_missing, n)], no_spf: pc(+r.no_spf, n), own_mail: pc(+r.own_mail_server, n), remote: pc(+r.remote_access_name, n)}; }); }});
+dash.draw('hygienebars', (el) => {
+  const d = dash.data('hygiene_rows'); done(el, d); el.replaceChildren();
+  if (d.status !== 'ok' || !d.data.length) { el.textContent = fail(d, 'the settings comparison'); return; }
+  const max = d3.max(d.data, (r) => Math.max(r.silent_share, r.named_share)) || 1;
+  el.style.position = 'relative'; const tip = document.createElement('div'); tip.className = 'bx-tip'; tip.style.display = 'none'; el.append(tip);
+  d.data.forEach((r, i) => {
+    const row = document.createElement('div'); row.className = 'bx-row2';
+    const lab = document.createElement('div'); lab.className = 'bx-lab'; lab.textContent = r.label; lab.title = r.label;
+    const pair = document.createElement('div');
+    for (const [k, c] of [['silent', col.before], ['named', col.after]]) {
+      const line = document.createElement('div'); line.className = 'bx-line';
+      const bar = document.createElement('div'); bar.className = 'bx-bar'; bar.style.width = (r[k + '_share'] / max * 100) + '%'; bar.style.background = c;
+      const num = document.createElement('div'); num.className = 'bx-num'; num.textContent = r[k + '_share'] + '%';
+      num.dataset.source = 'hygiene_rows'; num.dataset.field = k + '_share'; num.dataset.row = String(i);
+      line.onpointermove = (ev) => { const b = el.getBoundingClientRect(); tip.style.display = 'block'; tip.style.left = Math.max(0, Math.min(ev.clientX - b.left + 12, b.width - 300)) + 'px'; tip.style.top = Math.max(0, ev.clientY - b.top - 48) + 'px'; tip.textContent = r.label + ', ' + (k === 'silent' ? 'hasn’t said or still investigating' : 'named the way in') + ': ' + r[k] + ' of ' + r[k + '_n'] + ' victims (' + r[k + '_share'] + '%)'; };
+      line.onpointerleave = () => { tip.style.display = 'none'; };
+      line.append(bar, num); pair.append(line);
+    }
+    row.append(lab, pair); el.append(row);
+  });
+});
+dash.draw('hygienetable', (tb) => fill(tb, 'hygiene_table', [{f: 'who', render: (td, v, r) => lines(td, [v, r.victims + ' victims compared'])}, {f: 'email', render: (td, v) => lines(td, v)}, {f: 'no_spf', cls: 'n'}, {f: 'own_mail', cls: 'n'}, {f: 'remote', cls: 'n'}], 'the settings comparison'));
+dash.calc('sector_grid', {inputs: ['inc_month'], title: 'Groups across the busiest sectors', description: 'In the month picked in chapter 6: the eight sectors with the most incidents that name a group, and for each the incidents of each of the six busiest groups across those sectors, the rest as other groups, and the largest single group share of the sector.', fn: (incidents) => {
+  const sec = (r) => r.sector.split(' - ').pop();
+  const base = incidents.filter((r) => r.group !== 'unknown' && r.sector !== 'UNKNOWN');
+  const topS = d3.rollups(base, (v) => v.length, sec).sort((a, b) => b[1] - a[1]).slice(0, 8).map((e) => e[0]);
+  const inS = base.filter((r) => topS.includes(sec(r)));
+  const topG = d3.rollups(inS, (v) => v.length, (r) => r.group).sort((a, b) => b[1] - a[1]).slice(0, 6).map((e) => e[0]);
+  return topS.map((s) => { const t = inS.filter((r) => sec(r) === s); const cells = topG.map((g) => t.filter((r) => r.group === g).length); const top = d3.max(d3.rollups(t, (v) => v.length, (r) => r.group), (e) => e[1]); const short = TRADE[s] || s; return {sector: short[0].toUpperCase() + short.slice(1), rows: t.length, groups: topG, cells, other: t.length - d3.sum(cells), top_share: Math.round(top * 100 / t.length)}; });
+}});
+dash.calc('sector_grid_n', {inputs: ['sector_grid'], title: 'Groups across the busiest sectors, in brief', description: 'How many of the busiest sectors have no group with more than a third of their incidents.', fn: (rows) => [{sectors: rows.length, spread: rows.filter((r) => r.top_share <= 33).length}]});
+dash.draw('sectorgrid', (el) => {
+  const d = dash.data('sector_grid'); done(el, d); el.replaceChildren();
+  if (d.status !== 'ok' || !d.data.length) { el.textContent = d.status === 'ok' ? 'No incident this month names both a group and a sector.' : fail(d, 'the sectors'); return; }
+  const t = document.createElement('table'); t.className = 'bx-grid';
+  const hr = t.createTHead().insertRow();
+  for (const h of ['Sector', ...d.data[0].groups, 'Other groups']) { const th = document.createElement('th'); th.textContent = h; if (h !== 'Sector') th.className = 'c'; hr.append(th); }
+  const tb = t.createTBody();
+  for (const r of d.data) {
+    const tr = tb.insertRow(); tr.insertCell().textContent = r.sector;
+    for (const [j, n] of [...r.cells, r.other].entries()) { const td = tr.insertCell(); td.className = 'c'; td.textContent = n ? String(n) : ''; td.title = n + ' of ' + r.rows + ' incidents in ' + r.sector; if (n && j < r.cells.length) td.style.background = `color-mix(in srgb, ${col.confirmed} ${Math.round(8 + n / r.rows * 40)}%, transparent)`; }
+  }
+  el.append(t);
+});
+
+
+dash.calc('monthly', {inputs: ['months_postings'], title: 'Leak-site claims by month', description: 'ransomware.live listings by posting month. Days 1 to 23 of each month: posts, posts per day, posts per day outside one-hour batches (ten or more by one group in one UTC hour), share in batches, Australian posts, and the top group with its share. Also the whole month so far and the days it covers.', fn: (rows) => { const LAST = '2026-12-23', N = 23; const label = (m) => new Date(m + '-15T00:00:00Z').toLocaleString('en-AU', {month: 'long', year: 'numeric', timeZone: 'UTC'}); const months = [...new Set(rows.map((r) => r.month))].sort(); return months.map((month) => { const all = rows.filter((r) => r.month === month); const t = all.filter((r) => +r.discovered_utc.slice(8, 10) <= N); const hours = d3.rollup(t, (v) => v.length, (r) => r.group + '|' + r.discovered_utc.slice(0, 13)); const batched = d3.sum([...hours.values()].filter((n) => n >= 10)); const groups = d3.rollups(t, (v) => v.length, (r) => r.group).sort((a, b) => b[1] - a[1]); const end = new Date(Date.UTC(+month.slice(0, 4), +month.slice(5, 7), 0)).toISOString().slice(0, 10); const days = +(end < LAST ? end : LAST).slice(8, 10); return {month: label(month), key: month, f10_postings: t.length, f10_per_day: Math.round(t.length * 10 / N) / 10, f10_unbatched_per_day: Math.round((t.length - batched) * 10 / N) / 10, f10_batch_share: Math.round(batched * 100 / t.length), f10_au: t.filter((r) => r.country === 'AU').length, top_group: groups[0][0], top_group_share: Math.round(groups[0][1] * 100 / t.length), postings: all.length, days}; }); }});
+
+dash.draw('monthbars', (el) => {
+  const d = dash.data('monthly'); done(el, d); el.replaceChildren();
+  if (d.status !== 'ok' || !d.data.length) { el.textContent = fail(d, 'the monthly counts'); return; }
+  const max = d3.max(d.data, (r) => r.f10_per_day) || 1;
+  [...d.data.entries()].reverse().forEach(([i, r]) => {
+    const row = document.createElement('div'); row.className = 'bx-mrow';
+    const lab = document.createElement('div'); lab.className = 'bx-mlab'; lab.textContent = r.month;
+    row.append(lab);
+    for (const [k, c] of [['f10_per_day', col.before], ['f10_unbatched_per_day', col.after]]) {
+      const line = document.createElement('div'); line.className = 'bx-mline';
+      const track = document.createElement('div');
+      const bar = document.createElement('div'); bar.className = 'bx-bar'; bar.style.width = (r[k] / max * 100) + '%'; bar.style.background = c;
+      track.append(bar);
+      const num = document.createElement('div'); num.className = 'bx-num'; num.textContent = d3.format('.1f')(r[k]);
+      num.dataset.source = 'monthly'; num.dataset.field = k; num.dataset.row = String(i);
+      line.append(track, num); row.append(line);
+    }
+    el.append(row);
+  });
+});
+dash.draw('monthtable', (tb) => fill(tb, 'monthly', [{f: 'month'}, {f: 'f10_postings', cls: 'n'}, {f: 'f10_per_day', cls: 'n', fmt: d3.format('.1f')}, {f: 'f10_unbatched_per_day', cls: 'n', fmt: d3.format('.1f')}, {f: 'f10_batch_share', cls: 'n', fmt: (v) => v + '%'}, {f: 'f10_au', cls: 'n'}, {f: 'top_group', render: (td, v, r) => { td.textContent = v + ' (' + r.top_group_share + '%)'; }}, {f: 'postings', render: (td, v, r) => { td.className = 'n'; td.textContent = d3.format(',')(v) + ' in ' + r.days + ' days'; }}], 'the monthly counts', (rows) => [...rows].reverse()));
+
+dash.calc('profiles', {inputs: ['group_profiles', 'law_by_group', 'incidents'], title: 'Group profiles', description: 'The 30 busiest groups from 1 October to 23 December 2026: posts in that period, how many of those claims a US regulator notice or company filing confirms, US law-enforcement actions since January 2025 with the latest date, first leak-site post, months posting, posts a month over its life, busiest month, and the entry methods and tools published reports name. Not listed means ransomware.live has none.', fn: (rows, law, incidents) => { const key = (g) => String(g).toLowerCase().replace(/[^a-z0-9]/g, ''); const byLaw = new Map(law.map((l) => [key(l.group), l])); const notices = d3.rollup(incidents.filter((i) => i.confirmed_by_notice === 'yes'), (v) => v.length, (i) => key(i.group)); const lawText = (l) => { if (!l || !(+l.doj_cases_2025_2026)) return 'None found'; const acts = l.actions.split(';').filter(Boolean).join(', '); return acts[0].toUpperCase() + acts.slice(1) + ', latest ' + d3.utcFormat('%-d %b %Y')(new Date(l.latest + 'T00:00:00Z')); }; return rows.map((r) => ({group: r.group, claims: +r.claims_oct_dec_2026, notices: notices.get(key(r.group)) || 0, law: lawText(byLaw.get(key(r.group))), first_post: r.first_post, months: +r.months_posting, per_month: +r.posts_per_month, busiest: String(r.busiest_month || '').replace(/^(\d{4})-(\d{2})/, (s, y, mo) => new Date(Date.UTC(+y, +mo - 1, 15)).toLocaleString('en-AU', {month: 'short', year: 'numeric', timeZone: 'UTC'})), gets_in: r.initial_access || 'Not listed', tools: r.tools || 'Not listed'})).sort((a, b) => b.claims - a.claims); }});
+dash.calc('groups_law', {inputs: ['profiles', 'law_by_group'], title: 'Law enforcement and notices for the busiest groups', description: 'Of the 30 busiest groups: how many have had a US law-enforcement action since January 2025 and which, and how many of their claims a US notice confirms. Also the groups with an action in that time but no claims from 1 Oct to 23 Dec 2026.', fn: (profiles, law) => { const acted = profiles.filter((r) => r.law !== 'None found'); const quiet = law.filter((l) => +l.doj_cases_2025_2026 > 0 && +l.claims_oct_dec_2026 === 0).map((l) => l.group).sort(); return [{with_action: acted.length, actioned: acted.map((r) => r.group).join(', ') || 'none', notices: d3.sum(profiles, (r) => r.notices), quiet: quiet.join(', ') || 'none'}]; }});
+dash.calc('profiles_n', {inputs: ['group_profiles'], title: 'Group profiles in brief', description: 'Of the 30 busiest groups: how many first posted in 2026 and their share of the 30 groups\' posts from 1 Oct to 23 Dec, how many have posted for three years or more, how many have published methods, and how many of the 2026 groups have none.', fn: (rows) => { const total = d3.sum(rows, (r) => +r.claims_oct_dec_2026); const young = rows.filter((r) => String(r.first_post) >= '2026'); return [{groups: rows.length, young: young.length, young_share: Math.round(d3.sum(young, (r) => +r.claims_oct_dec_2026) * 100 / total), old: rows.filter((r) => +r.months_posting >= 36).length, with_methods: rows.filter((r) => r.methods_listed === 'yes').length, young_no_methods: young.filter((r) => r.methods_listed !== 'yes').length}]; }});
+const lines = (td, items) => { for (const [i, t] of items.entries()) { const s = document.createElement('span'); if (i) s.className = 'bx-sub'; else s.style.display = 'block'; s.textContent = t; td.append(s); } };
+dash.draw('profiles', (tb) => fill(tb, 'profiles', [{f: 'group'}, {f: 'claims', render: (td, v, r) => { td.className = 'n'; lines(td, [d3.format(',')(v)].concat(r.notices ? [r.notices + ' confirmed by a notice'] : [])); }}, {f: 'first_post', render: (td, v, r) => lines(td, ['Since ' + d3.utcFormat('%-d %b %Y')(new Date(v + 'T00:00:00Z')), d3.format('.0f')(r.per_month) + ' posts a month', 'Busiest: ' + r.busiest])}, {f: 'gets_in', render: (td, v, r) => { const a = v !== 'Not listed', b = r.tools !== 'Not listed'; lines(td, a || b ? [a ? v : 'Way in not listed'].concat(b ? ['Tools: ' + r.tools] : []) : ['Not listed']); }}, {f: 'law'}], 'the group profiles'));
+
+dash.calc('coord_n', {inputs: ['coord_tests'], title: 'Same-hour posting, in brief', description: 'Pairs and groups in the timing test, shared posting hours and the number expected by chance with day shifts, with crowded hours kept and dropped, and how many crowded hours there were.', fn: (rows) => { const pick = (c) => rows.find((r) => r.shift === 'day' && r.crowded_hours === c) || {}; const k = pick('kept'), d = pick('dropped'); return [{pairs: +k.pairs, groups: +k.groups, shared: +k.shared_hours, expected: +k.expected_hours, crowded: +k.crowded_hours_n, shared_dropped: +d.shared_hours, expected_dropped: +d.expected_hours, single_pairs: d3.sum(rows, (r) => +r.pairs_q_below_0_05)}]; }});
+dash.calc('shared_list', {inputs: ['shared_victims'], title: 'Victims posted by more than one group', description: 'Each victim name two or more groups posted, newest first: groups in posting order, days from first to last post, and country.', fn: (rows) => { const dn = new Intl.DisplayNames(['en'], {type: 'region'}); return rows.map((r) => ({first_posted: r.first_posted, victim: r.victim, groups: r.groups_in_order.split(' -> ').join(', then '), days_apart: +r.days_apart, country: r.country ? flag(r.country) + (() => { try { return dn.of(r.country) || r.country; } catch (e) { return r.country; } })() : 'Unlisted'})).sort((a, b) => b.first_posted.localeCompare(a.first_posted) || a.victim.localeCompare(b.victim)); }});
+dash.calc('shared_n', {inputs: ['shared_victims'], title: 'Shared victims, in brief', description: 'Victims posted by more than one group, the group pairs that share two or more, and the victims a second group posted within a day.', fn: (rows) => { const pc = new Map(); for (const r of rows) { const gs = [...new Set(r.groups_in_order.split(' -> '))].sort(); for (let i = 0; i < gs.length; i++) for (let j = i + 1; j < gs.length; j++) { const k = gs[i] + ' and ' + gs[j]; pc.set(k, (pc.get(k) || 0) + 1); } } const rep = [...pc].filter(([, n]) => n >= 2).map(([k]) => k); return [{victims: rows.length, repeat_pairs: rep.length ? rep.join('; ') : 'No groups', within_day: rows.filter((r) => +r.days_apart <= 1).length}]; }});
+dash.draw('shared', (tb) => fill(tb, 'shared_list', [{f: 'first_posted', cls: 'd', fmt: day}, {f: 'victim'}, {f: 'groups'}, {f: 'days_apart', cls: 'n'}, {f: 'country'}], 'the shared victims'));
+
+const NOTICE_FROM = {'sec-8k-item-1.05': 'SEC 8-K Item 1.05', 'sec-8k-item-8.01': 'SEC 8-K Item 8.01', 'ca-ag': 'California AG', 'wa-ag': 'Washington AG', 'hhs-ocr': 'HHS'};
+dash.calc('notice_matches', {inputs: ['incidents'], title: 'Claims an official notice confirms', description: 'Leak-site claims from 1 Oct to 23 Dec 2026 whose victim a US regulator notice or company filing names within 90 days either way: who filed, the nearest notice date, and days from claim to that notice.', fn: (incidents) => incidents.filter((r) => r.confirmed_by_notice === 'yes').map((r) => ({date: r.date, victim: r.victim, country: r.country.split(';').map((c) => c === 'UNKNOWN' ? 'Unlisted' : c === 'MULTIPLE' ? 'Several countries' : flag(c) + (() => { try { return new Intl.DisplayNames(['en'], {type: 'region'}).of(c) || c; } catch (e) { return c; } })()).join(', '), group: r.group, sources: r.notice_sources.split(';').map((s) => NOTICE_FROM[s] || s).join(', '), notice_date: r.notice_date, gap: +r.notice_gap_days})).sort((a, b) => b.date.localeCompare(a.date) || a.victim.localeCompare(b.victim))});
+dash.calc('notices_n', {inputs: ['notice_matches'], title: 'Claims an official notice confirms, in brief', description: 'How many claims a notice confirms, and in how many the notice came before the claim.', fn: (matches) => [{claims: matches.length, notice_first: matches.filter((r) => r.gap < 0).length}]});
+dash.draw('notices', (tb) => fill(tb, 'notice_matches', [{f: 'date', cls: 'd', fmt: day}, {f: 'victim'}, {f: 'country'}, {f: 'group'}, {f: 'sources'}, {f: 'notice_date', render: (td, v, r) => { const g = r.gap; lines(td, [day(v), g === 0 ? 'Same day as the claim' : Math.abs(g) + (Math.abs(g) === 1 ? ' day ' : ' days ') + (g > 0 ? 'after the claim' : 'before the claim')]); }}], 'the notice matches'));
+
+dash.calc('trend', {inputs: ['months_postings', 'incidents'], title: 'Claims and confirmed incidents per day', description: 'Each day from 1 October 2026: ransomware.live leak-site posts by posting day, confirmed incidents by reporting date, the change from the day before and the average of the seven days to that day for each, and whether Hackmageddon may still add rows for the day (the last two days).', fn: (months_postings, incidents) => { const cl = d3.rollup(months_postings, (v) => v.length, (r) => r.discovered_utc.slice(0, 10)); const cf = d3.rollup(incidents.filter((r) => r.claim_only === 'no' && r.advisory === 'no'), (v) => v.length, (r) => r.date); const last = d3.max(months_postings, (r) => r.discovered_utc.slice(0, 10)); const days = d3.utcDays(new Date('2026-10-01T00:00:00Z'), d3.utcDay.offset(new Date(last + 'T00:00:00Z'), 1)).map((d) => d.toISOString().slice(0, 10)); const rows = days.map((date) => ({date, claims: cl.get(date) || 0, confirmed: cf.get(date) || 0})); const avg = (k, i) => i < 6 ? null : Math.round(d3.sum(rows.slice(i - 6, i + 1), (r) => r[k]) * 10 / 7) / 10; return rows.map((r, i) => ({...r, claims_change: i ? r.claims - rows[i - 1].claims : null, confirmed_change: i ? r.confirmed - rows[i - 1].confirmed : null, claims_avg7: avg('claims', i), confirmed_avg7: avg('confirmed', i), filling: i >= rows.length - 2 ? 'yes' : 'no'})); }});
+dash.calc('trend_n', {inputs: ['trend'], title: 'Daily trend in brief', description: 'Seven-day averages on the last day in the data, the mean claims a day across October, and the highest seven-day average of confirmed incidents with the day that week ended.', fn: (trend) => { const fmt = (s) => d3.utcFormat('%-d %b')(new Date(s + 'T00:00:00Z')); const end = trend[trend.length - 1]; const peak = d3.greatest(trend.filter((r) => r.confirmed_avg7 != null), (r) => r.confirmed_avg7); return [{last_day: fmt(end.date), claims_last7: end.claims_avg7, claims_oct: Math.round(d3.mean(trend.filter((r) => r.date < '2026-11-01'), (r) => r.claims) * 10) / 10, confirmed_last7: end.confirmed_avg7, confirmed_peak7: peak.confirmed_avg7, confirmed_peak_day: fmt(peak.date)}]; }});
+dash.draw('trend', {
+  mount(el) { const svg = d3.select(el).append('svg'); const tip = d3.select(el).append('div').attr('class', 'bx-tip').style('display', 'none'); return {svg, tip}; },
+  update(el, {svg, tip}) {
+    const d = dash.data('trend'); done(el, d);
+    svg.selectAll('*').remove();
+    if (d.status !== 'ok' || !d.data.length) { svg.attr('width', el.clientWidth).attr('height', 40).append('text').attr('y', 20).text(fail(d, 'the daily trend')); return; }
+    const rows = d.data, W = el.clientWidth, PH = 170, GAP = 38, m = {t: 24, r: 8, b: 28, l: 44}, H = m.t + PH * 2 + GAP + m.b;
+    svg.attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', 'Daily leak-site claims and confirmed incidents from ' + day(rows[0].date) + ' to ' + day(rows[rows.length - 1].date) + ', each with its seven-day average');
+    const x = d3.scaleBand(rows.map((r) => r.date), [m.l, W - m.r]).padding(0.15);
+    const half = x.step() * x.paddingInner() / 2;
+    const filling = rows.filter((r) => r.filling === 'yes');
+    const panels = [{k: 'claims', label: 'Leak-site claims a day', c: col.before, top: m.t}, {k: 'confirmed', label: 'Confirmed incidents a day', c: col.confirmed, top: m.t + PH + GAP}];
+    for (const p of panels) {
+      const y = d3.scaleLinear([0, d3.max(rows, (r) => r[p.k]) || 1], [p.top + PH, p.top + 16]).nice();
+      const g = svg.append('g');
+      g.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickSize(-(W - m.l - m.r))).call((a) => { a.select('.domain').remove(); a.selectAll('line').style('stroke', 'var(--cds-chart-grid)'); });
+      g.append('text').attr('x', m.l).attr('y', p.top + 4).style('fill', 'var(--color-fg)').style('font-weight', '500').text(p.label);
+      if (filling.length) g.append('rect').attr('x', x(filling[0].date) - half).attr('width', x.step() * filling.length).attr('y', p.top + 16).attr('height', PH - 16).style('fill', 'var(--cds-chart-grid)').style('opacity', 0.6);
+      g.append('g').selectAll('rect').data(rows).join('rect').attr('x', (r) => x(r.date)).attr('width', x.bandwidth()).attr('y', (r) => y(r[p.k])).attr('height', (r) => Math.max(0, y(0) - y(r[p.k]))).style('fill', p.c).style('opacity', 0.35);
+      g.append('path').datum(rows.filter((r) => r[p.k + '_avg7'] != null)).attr('d', d3.line().x((r) => x(r.date) + x.bandwidth() / 2).y((r) => y(r[p.k + '_avg7']))).style('fill', 'none').style('stroke', p.c).style('stroke-width', 2.5);
+      if (x('2026-12-08') != null) { const lx = x('2026-12-08') - half; g.append('line').attr('x1', lx).attr('x2', lx).attr('y1', p.top + 16).attr('y2', p.top + PH).style('stroke', 'var(--cds-chart-reference)').style('stroke-dasharray', '4 3'); }
+    }
+    if (x('2026-12-08') != null) svg.append('text').attr('x', x('2026-12-08') - half - 4).attr('y', m.t + 4).attr('text-anchor', 'end').text('NemesIIS patched');
+    const ticks = rows.map((r) => r.date).filter((s) => s.endsWith('-01') || s.endsWith('-15'));
+    svg.append('g').attr('transform', `translate(0,${m.t + PH * 2 + GAP})`).call(d3.axisBottom(x).tickValues(ticks).tickFormat(day).tickSizeOuter(0)).call((a) => { a.select('.domain').style('stroke', 'var(--cds-chart-axis)'); a.selectAll('line').remove(); });
+    const chg = (v) => v == null ? '' : ', ' + (v > 0 ? '+' + v : v < 0 ? '−' + Math.abs(v) : 'no change') + ' on the day before';
+    svg.append('g').selectAll('rect').data(rows).join('rect').attr('x', (r) => x(r.date) - half).attr('width', x.step()).attr('y', m.t).attr('height', PH * 2 + GAP).style('fill', 'transparent')
+      .on('pointermove', (ev, r) => { const [mx, my] = d3.pointer(ev, el); tip.style('display', 'block').style('left', Math.max(0, Math.min(mx + 12, W - 280)) + 'px').style('top', Math.max(0, my - 90) + 'px').text(''); tip.append('div').style('font-weight', '500').text(day(r.date) + (r.filling === 'yes' ? ', still filling' : '')); tip.append('div').text('Claims: ' + r.claims + chg(r.claims_change)); tip.append('div').text('Seven-day average: ' + (r.claims_avg7 == null ? 'not yet' : d3.format('.1f')(r.claims_avg7))); tip.append('div').text('Confirmed: ' + r.confirmed + chg(r.confirmed_change)); tip.append('div').text('Seven-day average: ' + (r.confirmed_avg7 == null ? 'not yet' : d3.format('.1f')(r.confirmed_avg7))); })
+      .on('pointerleave', () => tip.style('display', 'none'));
+  }
+});
+
+dash.calc('all_rows', {inputs: ['inc_month'], title: 'Every incident in the chosen month', description: 'Each row in the month picked in chapter 6, newest first: date, victim, whether it is a leak-site claim, an advisory or a confirmed incident, country names (Unlisted when none), and the group (Not named when none).', fn: (incidents) => { const dn = new Intl.DisplayNames(['en'], {type: 'region'}); const nm = (c) => c === 'UNKNOWN' ? 'Unlisted' : c === 'MULTIPLE' ? 'Several countries' : flag(c) + (() => { try { return dn.of(c) || c; } catch (e) { return c; } })(); return incidents.map((r) => { const country = r.country.split(';').map((c) => nm(c.trim())).join(', '); const group = r.group === 'unknown' ? 'Not named' : r.group; const ex = conf(r) ? exposed(r.summary) : null; return {key: r.date + '|' + r.victim + '|' + r.group + '|' + r.source, date: r.date, victim: r.victim, url: r.source_url, kind: r.claim_only === 'yes' ? 'Leak-site claim' : r.advisory === 'yes' ? 'Advisory' : 'Confirmed incident', exposed: ex ? ex.join(', ') : '', country, group, find: (r.victim + ' ' + group + ' ' + country + ' ' + (ex ? ex.join(' ') : '')).toLowerCase()}; }).sort((a, b) => b.date.localeCompare(a.date) || a.victim.localeCompare(b.victim)); }});
+dash.draw('allrows', (tb) => {
+  const inp = document.getElementById('all-search'), LIMIT = 200;
+  const render = () => {
+    const d = dash.data('all_rows'); tb.replaceChildren();
+    if (d.status !== 'ok') { const td = tb.insertRow().insertCell(); td.colSpan = 5; td.textContent = d.status === 'loading' ? 'Loading' : fail(d, 'the incidents'); return; }
+    const q = inp.value.trim().toLowerCase(); const hits = q ? d.data.filter((r) => r.find.includes(q)) : d.data;
+    const out = tb.insertRow().insertCell(); out.colSpan = 5; out.id = 'all-count'; out.className = 'bx-muted'; out.setAttribute('aria-live', 'polite');
+    out.textContent = q ? (hits.length ? d3.format(',')(hits.length) + (hits.length === 1 ? ' row matches' : ' rows match') + (hits.length > LIMIT ? ', showing the newest ' + LIMIT : '') : 'No row matches. Try part of the name, or another month.') : 'Showing the newest ' + Math.min(LIMIT, hits.length) + ' of ' + d3.format(',')(hits.length) + ' rows.';
+    for (const r of hits.slice(0, LIMIT)) { const tr = tb.insertRow(); const d0 = tr.insertCell(); d0.className = 'd'; d0.textContent = day(r.date); const v = tr.insertCell(); if (r.url) { const a = document.createElement('a'); a.href = r.url; a.target = '_blank'; a.rel = 'noopener'; a.style.color = 'inherit'; a.textContent = r.victim; v.append(a); } else v.textContent = r.victim; lines(tr.insertCell(), r.exposed ? [r.kind, r.exposed] : [r.kind]); for (const t of [r.country, r.group]) tr.insertCell().textContent = t; }
+  };
+  inp.oninput = render; render();
+});
+
+dash.calc('surprises', {inputs: ['incidents', 'months_postings', 'shared_victims', 'notice_matches'], title: 'Findings that stand out', description: 'Five single findings from 1 October 2026: the largest record count and whether it is only a leak-site claim; the notice filed longest before its leak-site claim; the victim claimed by the most groups, and the one claimed by two groups closest together; the most victims one group posted within one UTC hour, and how many of the five largest such hours fell on the same day; and the Australian victims 2027 Dataleaks listed, how many are in health or social care (sector Q), over how many days, and how many are confirmed.', fn: (incidents, postings, shared, notices) => {
+  const out = [], D = (s) => d3.utcFormat('%-d %B')(new Date(s + 'T00:00:00Z')), num = (v) => +String(v || '').replace(/,/g, '');
+  const size = (n) => n >= 1e6 ? d3.format(',')(Math.round(n / 1e6)) + ' million' : d3.format(',')(n);
+  const rec = d3.greatest(incidents.filter((r) => num(r.records_exposed) > 0), (r) => num(r.records_exposed));
+  if (rec) out.push({key: 'records', big: size(num(rec.records_exposed)), unit: 'records, the largest count since October', text: (rec.group !== 'unknown' ? rec.group + ' says it took them from ' : 'Reported taken from ') + rec.victim + ', in a post on ' + D(rec.date) + '. ' + (rec.claim_only === 'yes' ? 'So far that is only the group’s word, because ' + rec.victim + ' hasn’t confirmed an attack.' : rec.victim + ' has confirmed an attack, though not always this number.'), label: 'Find ' + rec.victim + ' in the incidents table', search: rec.victim, month: rec.month});
+  const early = d3.least(notices.filter((r) => r.gap < 0), (r) => r.gap);
+  if (early) out.push({key: 'notice', big: Math.abs(early.gap) + ' days', unit: 'between the victim’s notice and the group’s post', text: early.victim + ' filed an official breach notice on ' + D(early.notice_date) + '. ' + early.group + ' named it on its leak site ' + Math.abs(early.gap) + ' days later, so the victim spoke first.', label: 'See the other claims a notice confirms', card: 'notices-card'});
+  const most = d3.greatest(shared, (r) => +r.groups * 1000 + +r.days_apart);
+  if (most) { const gs = most.groups_in_order.split(' -> '); const fast = d3.least(shared.filter((r) => r !== most), (r) => +r.days_apart); out.push({key: 'shared', big: most.groups + ' groups', unit: 'claimed the same victim', text: gs.slice(0, -1).join(', ') + ' and then ' + gs[gs.length - 1] + ' each posted ' + most.victim + ' as their victim, over ' + most.days_apart + ' days.' + (fast ? ' ' + fast.victim + ' was posted by two groups ' + (+fast.days_apart === 0 ? 'on the same day.' : 'within ' + fast.days_apart + (+fast.days_apart === 1 ? ' day.' : ' days.')) : ''), label: 'See every victim posted by more than one group', card: 'coord-card'}); }
+  const hours = d3.rollups(postings.filter((p) => p.month >= '2026-10'), (v) => v.length, (p) => p.group + '|' + p.discovered_utc.slice(0, 13)).sort((a, b) => b[1] - a[1]);
+  if (hours.length) { const [k, n] = hours[0]; const [group, h] = k.split('|'); const same = hours.slice(0, 5).filter(([kk]) => kk.split('|')[1].slice(0, 10) === h.slice(0, 10)).length; out.push({key: 'batch', big: n + ' victims', unit: 'posted by one group in one hour', text: group + ' posted them on its leak site on ' + D(h.slice(0, 10)) + ', the most any group posted in one hour since October.' + (same > 1 ? ' ' + same + ' of the five biggest one-hour batches came on that same day.' : ''), label: 'Open the December batches below', card: 'batches-card'}); }
+  const dl = incidents.filter((r) => r.group === '2027 Dataleaks' && r.country.split(';').includes('AU'));
+  if (dl.length) { const ds = dl.map((r) => r.date).sort(); const span = Math.round((new Date(ds[ds.length - 1]) - new Date(ds[0])) / 864e5) + 1; const health = dl.filter((r) => r.sector.startsWith('Q')).length; const confirmed = dl.filter(conf).length; out.push({key: 'dataleaks', big: String(dl.length), unit: 'Australian victims of one group in ' + span + ' days', text: '2027 Dataleaks listed them from ' + D(ds[0]) + ' to ' + D(ds[ds.length - 1]) + ', and ' + (health === dl.length ? 'every one' : health + ' of them') + (health === dl.length ? ' works' : ' work') + ' in health or social care. ' + (confirmed ? confirmed + ' of them ' + (confirmed === 1 ? 'has' : 'have') + ' confirmed an attack.' : 'None of them has confirmed an attack yet.'), label: 'Find 2027 Dataleaks in the incidents table', search: '2027 Dataleaks', month: ds[0].slice(0, 7)}); }
+  return out;
+}});
+dash.draw('surprises', (el) => {
+  const d = dash.data('surprises'); done(el, d); el.replaceChildren();
+  if (d.status !== 'ok' || !d.data.length) { el.textContent = fail(d, 'the findings'); return; }
+  const keys = (el.dataset.keys || '').split(',').filter(Boolean);
+  d.data.forEach((t, i) => {
+    if (keys.length && !keys.includes(t.key)) return;
+    const box = document.createElement('div'); box.className = 'bx-sup'; const ic = document.createElement('div'); ic.className = 'bx-ico'; ic.setAttribute('aria-hidden', 'true'); ic.textContent = {records: '🗂️', notice: '📨', shared: '👥', batch: '📦', dataleaks: '🏥'}[t.key] || '•'; const body = document.createElement('div'); body.className = 'bx-sbody';
+    const big = document.createElement('div'); big.className = 'bx-big'; big.textContent = t.big; big.dataset.source = 'surprises'; big.dataset.field = 'big'; big.dataset.row = String(i);
+    const unit = document.createElement('div'); unit.className = 'bx-unit'; unit.textContent = t.unit;
+    const p = document.createElement('p'); p.textContent = t.text;
+    const a = document.createElement('a'); const target = t.search ? 'all-card' : t.card; a.href = '#' + target; a.textContent = t.label;
+    a.onclick = (ev) => { ev.preventDefault(); const cur = dash.params().month || '2026-12'; if (t.search) { const inp = document.getElementById('all-search'); inp.value = t.search; if (!t.month || t.month === cur) inp.dispatchEvent(new Event('input')); } if (t.month && t.month !== cur) dash.setParams({month: t.month}); document.getElementById(target).scrollIntoView({behavior: 'smooth', block: 'start'}); };
+    body.append(big, unit, p, a); box.append(ic, body); el.append(box);
+  });
+});
+
+for (const a of document.querySelectorAll('.bx-chapters a')) a.onclick = (ev) => { ev.preventDefault(); const t = document.getElementById(a.getAttribute('href').slice(1)); if (t) t.scrollIntoView({behavior: 'smooth', block: 'start'}); };
+{
+  const links = [...document.querySelectorAll('.bx-chapters a')], heads = links.map((a) => document.getElementById(a.getAttribute('href').slice(1)));
+  let queued = false;
+  const mark = () => {
+    queued = false;
+    let cur = -1; heads.forEach((h, i) => { if (h && h.getBoundingClientRect().top <= 100) cur = i; });
+    links.forEach((a, i) => { a.classList.toggle('on', i === cur); if (i === cur) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  };
+  document.addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(mark); } }, {capture: true, passive: true});
+  window.addEventListener('resize', mark);
+  mark();
+}
+
+dash.onData(() => {
+  const dec = (dash.params().month || '2026-12') === '2026-12';
+  for (const el of document.querySelectorAll('.bx-dec')) el.hidden = !dec;
+  for (const el of document.querySelectorAll('.bx-na')) el.hidden = dec;
+});
+dash.draw('monthpick', (sel) => {
+  const d = dash.data('month_list');
+  sel.replaceChildren(...(d.status === 'ok' ? d.data : []).map((r) => new Option(r.label, r.month)));
+  sel.value = dash.params().month || '2026-12';
+  sel.onchange = () => dash.setParams({month: sel.value});
+});
+}
+</script>
+<script>
+{
+dash.calc('yotpo', {inputs: ['incidents'], title: 'The breach at Yotpo, in brief', description: 'Confirmed December incidents whose victim or summary names Yotpo: how many, how many in Australia, confirmed incidents a day from 8 to 23 December without them, the share of incidents through a supplier before and from 8 December and from 8 December without them, and the Australian incidents that name Bazaarvoice.', fn: (incidents) => {
+  const c = incidents.filter((r) => r.month === '2026-12' && r.claim_only === 'no' && r.advisory === 'no');
+  const names = (r, w) => (r.victim + ' ' + r.summary).toLowerCase().includes(w);
+  const sup = (r) => (r.entry_vector_full || r.entry_vector) === 'supplier';
+  const before = c.filter((r) => r.date < '2026-12-08'), after = c.filter((r) => r.date >= '2026-12-08'), rest = after.filter((r) => !names(r, 'yotpo'));
+  const au = c.filter((r) => String(r.country).split(';').includes('AU'));
+  const pc = (t) => Math.round(t.filter(sup).length * 100 / (t.length || 1));
+  return [{victims: c.filter((r) => names(r, 'yotpo')).length, au: au.filter((r) => names(r, 'yotpo')).length, au_bazaarvoice: au.filter((r) => names(r, 'bazaarvoice')).length, per_day_without: Math.round(rest.length * 10 / 16) / 10, supplier_before: pc(before), supplier_after: pc(after), supplier_without: pc(rest)}];
+}});
+}
+</script>
+<div data-draw='totop'></div>
+<div data-draw='checkpanel'></div>
+<script>
+{
+// Page rules, checked on what is drawn. Add a rule's check in the same change that adds the rule (see AGENTS.md).
+window.checkRules = () => {
+  const root = document.querySelector('.bx'), out = [];
+  const rule = (name, bad) => out.push({rule: name, ok: !bad.length, detail: bad.slice(0, 5).join('; ')});
+  const seen = (el) => el.getClientRects().length > 0;
+  const say = (el) => (el.id || el.className || el.tagName) + ' "' + (el.textContent || '').trim().slice(0, 30) + '"';
+  const band = root.querySelector('.bx-band'), hex = getComputedStyle(root).getPropertyValue('--brand').trim();
+  const brand = 'rgb(' + [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(', ') + ')';
+  rule('the owner band shows at the top in the brand colour', root.dataset.owner && band && seen(band) && band.offsetHeight >= 4 && getComputedStyle(band).backgroundColor === brand && root.firstElementChild === band ? [] : ['band missing or wrong colour']);
+  const text = [...root.querySelectorAll('*')].filter((el) => seen(el) && [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()));
+  rule('all text is 14px or larger', text.filter((el) => parseFloat(getComputedStyle(el).fontSize) < 14).map(say));
+  rule('no table or list is folded away', [...root.querySelectorAll('details:not([open])')].map(say));
+  rule('every figure has drawn', [...root.querySelectorAll('[data-draw]')].filter((el) => !['totop', 'checkpanel'].includes(el.dataset.draw) && (el.textContent.trim() === '—' || el.textContent.startsWith('Could not load'))).map(say));
+  rule('the page has no em dash sentence', text.filter((el) => /\w \u2014 \w/.test(el.textContent) && !el.closest('table,.bx-vlist')).map(say));
+  rule('the page does not scroll sideways', document.documentElement.scrollWidth > window.innerWidth + 1 ? [document.documentElement.scrollWidth + 'px wide'] : []);
+  rule('every finding tile has an icon', [...root.querySelectorAll('.bx-sup')].filter((el) => !el.querySelector('.bx-ico[aria-hidden]')).map(say));
+  rule('a back to top button exists', document.querySelector('.bx-top[aria-label]') ? [] : ['missing']);
+  return out;
+};
+dash.draw('totop', (el) => {
+  if (el.firstChild) return;
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'bx-top'; b.textContent = '\u2191 Top'; b.hidden = true; b.setAttribute('aria-label', 'Back to the top of the page');
+  b.addEventListener('click', () => document.querySelector('.bx').scrollIntoView({behavior: 'smooth'}));
+  addEventListener('scroll', () => { b.hidden = document.querySelector('.bx').getBoundingClientRect().top > -400; }, {passive: true, capture: true});
+  el.append(b);
+});
+dash.draw('checkpanel', (el) => {
+  if (location.hash !== '#check') return;
+  setTimeout(() => { el.replaceChildren(...window.checkRules().map((r) => { const p = document.createElement('p'); p.textContent = (r.ok ? 'PASS ' : 'FAIL ') + r.rule + (r.ok ? '' : ': ' + r.detail); return p; })); }, 500);
+});
+}
+</script>
